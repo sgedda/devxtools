@@ -97,7 +97,7 @@ webpack(config, { isServer }) {
 
 The Playwright setup works like [tutorial #1's](/guides/msw-react-playwright-tutorial/) ([Playwright](/tools/playwright/) `webServer`, traces on retry, video on failure), with one difference: the mocked server is a production build, `npm run build:mocked && npm run start:mocked` on :3000. Tests then see the caching you ship, and nothing compiles mid-test. On a cold `next dev --webpack`, the first Server Action compiled mid-test and assertions timed out (9, 8 and 11 of 12 passed on three cold starts). The full config, with an unmocked server on :3001 and a test-proxy server on :3003, is in the [sample's playwright.config.ts](https://github.com/sgedda/devxtools-tutorials/blob/nextjs-msw-checkout/nextjs-msw-checkout/playwright.config.ts).
 
-Run everything with `npx playwright test`. It should end with `24 passed`. Each step below has a checkpoint that runs only its spec in the `mocked` project (Playwright still starts all three servers first, so expect around 15 seconds).
+Run everything with `npx playwright test`. It should end with `24 passed`. Each step below has a checkpoint that runs only its spec in the `mocked` project (Playwright still starts all three servers first, so expect it to take up to a minute).
 
 ## Step 1: Mock a Server Component fetch
 
@@ -246,7 +246,7 @@ test('a declined card shows inline recovery and the retry succeeds', { tag: '@cl
 })
 ```
 
-The same spec covers a slow payment provider (`payment-slow`, 3.5 s by default), a retryable `500`, a catalog outage that renders `error.tsx` and recovers on retry, and a `409 out_of_stock`. In Next 16, `error.tsx` receives `retry`, not `reset`. Also filter `getByRole('alert')`: Next renders an empty `role="alert"` route announcer.
+The same spec covers a slow payment provider (`payment-slow`, which the sample delays by 3.5 s unless a test sets `delayMs`), a retryable `500`, a catalog outage that renders `error.tsx` and recovers on retry, and a `409 out_of_stock`. In Next 16, `error.tsx` receives `retry`, not `reset`. Also filter `getByRole('alert')`: Next renders an empty `role="alert"` route announcer.
 
 The trade-off: overrides are **named scenarios** defined in the app's mock code (`src/mocks/scenarios.ts`), not handlers written inline in a test, because a test can't ship a function into the server. In return, tests run fully parallel against one server. With per-test scopes, `--workers=4 --repeat-each=3` passed 36/36.
 
@@ -294,7 +294,7 @@ npm run build:mocked && CATALOG_REVALIDATE=60 npm run start:mocked
 npx playwright test nextjs-step-5 --project=mocked -g "catalog reflects" --retries=0
 ```
 
-It fails with `Expected: "4 in stock"`, `Received: "5 in stock"`. Set the variable at start time only: with `CATALOG_REVALIDATE=60` during `next build`, the build fails because the catalog page becomes prerenderable and hits `Math.random()`.
+It fails with `Expected: "4 in stock"`, `Received: "5 in stock"`: the order went through, but the catalog came from the data cache. Restart without the variable, and the default `cache: 'no-store'` makes the test pass again.
 
 <StepClip src="/videos/tutorials/nextjs-msw-checkout/nextjs-step-5-confirmation-and-caching" step={5} duration={11} label="Order confirmation listing the items, then the catalog showing reduced stock after going back">Watch the confirmation list the three items, then Back to catalog: the headphones drop from 5 to 4 in stock and the dock from 30 to 28.</StepClip>
 
