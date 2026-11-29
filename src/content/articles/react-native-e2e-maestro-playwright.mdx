@@ -11,7 +11,7 @@ schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevX Tools"
 datePublished: "2026-11-29"
 dateModified: "2026-11-29"
-tested_with: "Expo SDK 58.1.0, react-native 0.88.1 (New Architecture), react 19.3.0, react-native-web 0.21.4, react-native-launch-arguments 4.1.1, @playwright/test 1.65.1 (Chromium), Maestro CLI 2.13.0, Node 22.23.5; Android 15 emulator (API 35, x86_64) and Expo Go 58.0.6. Playwright 14/14 and Maestro 4/4 passing, 3 runs each, on one local Linux machine on 2026-11-29. Not run on GitHub-hosted runners."
+tested_with: "Expo SDK 58.1.0, react-native 0.88.1 (New Architecture), react 19.3.0, react-native-web 0.21.4, react-native-launch-arguments 4.1.1, @playwright/test 1.65.1 (Chromium), Maestro CLI 2.13.0, Node 22.23.5; Android 15 emulator (API 35, x86_64) and Expo Go 58.0.6. Playwright 14/14 passing in three runs, Maestro 4/4 passing in three runs (two on the final build), on one local Linux machine on 2026-11-29. Not run on GitHub-hosted runners."
 repro_url: "https://github.com/sgedda/devxtools-tutorials/tree/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright"
 repro_label: "sgedda/devxtools-tutorials (rn-e2e-maestro-playwright)"
 tools: ["maestro", "playwright", "detox"]
@@ -21,7 +21,7 @@ tools: ["maestro", "playwright", "detox"]
 
 The versions and results are in the box above. Everything ran on one local Linux machine with KVM (8 vCPU), so all the times below are **local**, not CI. The example GitHub Actions workflow is syntax-checked but hasn't run on GitHub. We also didn't test iOS, EAS Build, a dev-client build with Metro, or physical devices.
 
-**Disclosure:** devxtools.dev is run by Sebastian, who also builds [Mockifyer](/tools/mockifyer/), the record/replay library the WanderWeird example app uses for its mocks. devxtools.dev has no relationship with Maestro, Playwright, Detox or Expo.
+**Disclosure:** devxtools.dev is run by Sebastian, who also builds [Mockifyer](/tools/mockifyer/), a record/replay mocking library. It's used by WanderWeird, a separate example app cited below; this tutorial's sample doesn't use Mockifyer. devxtools.dev has no relationship with Maestro, Playwright, Detox or Expo.
 
 ## TL;DR: Maestro native vs Playwright on Expo web
 
@@ -87,7 +87,7 @@ Both runners are only as stable as the backend. The sample has one API interface
 
 - **A local mock server** such as [Mockoon](/tools/mockoon/) or [Prism](/tools/prism/), for both runners. The emulator reaches your machine as `10.0.2.2`.
 - **[MSW](/tools/msw/) in the browser**, for the web build only.
-- **Record/replay** such as Mockifyer (disclosure above; the sample doesn't use it). Launch arguments only reach it if the app installs `react-native-launch-arguments`.
+- **Record/replay** such as Mockifyer (disclosure above; the sample doesn't use it). Launch arguments only reach it if the app installs `react-native-launch-arguments`. WanderWeird on mockifyer main (`b0f9491`) doesn't: it's only an optional peer dependency of mockifyer-core and mockifyer-fetch, so Maestro launch arguments can't reach Mockifyer there as shipped.
 
 Approaches are compared in depth in [how to mock APIs in React Native](/guides/mock-api-react-native/).
 
@@ -101,7 +101,7 @@ npm run build:web     # dist-web (mock mode) and dist-web-http (HTTP mode)
 npm run test:web
 ```
 
-**Checkpoint:** `14 passed` (2 projects × 7 tests; the clip-recording specs are skipped). Three local runs took 4.7–5.5 s, and each web export took about 7 s.
+**Checkpoint:** `14 passed` (2 projects × 7 tests; the clip-recording specs are skipped). Three local runs took 4.7–5.5 s, and building both web exports took about 7 s.
 
 Signing in is shared by every spec, through the `testID`s:
 
@@ -175,7 +175,7 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 maestro test .maestro/
 ```
 
-**Checkpoint:** `4/4 Flows Passed`. Three local runs took about 1 min 30 s each: checkout 28 s, declined card 25 s, wrong password 18 s, empty catalog 18 s. The first native build took 4 min 40 s, including Gradle, NDK and SDK downloads. `expo prebuild --clean` plus a warm rebuild took 106–110 s, and an emulator cold boot took 43 s. Building only `x86_64` (the emulator's ABI) cuts the native build time. We built the APK locally with Gradle; EAS Build wasn't tested.
+**Checkpoint:** `4/4 Flows Passed`. Three local runs (two on the final build) took about 1 min 30 s each: checkout 28 s, declined card 25 s, wrong password 18 s, empty catalog 18 s. The first native build took 4 min 40 s, including Gradle, NDK and SDK downloads. `expo prebuild --clean` plus a warm rebuild took 106–110 s, and an emulator cold boot took 43 s. Building only `x86_64` (the emulator's ABI) cuts the native build time. We built the APK locally with Gradle; EAS Build wasn't tested.
 
 The checkout flow, step for step the same as the Playwright spec:
 
@@ -233,7 +233,7 @@ The login screen prints `API: <mode> · scenario: <name>` (testID `scenario-labe
 
 <StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-3-checkout" step="Step 3 (Android)" duration={6.44} label="Maestro opening the cart and placing the order on Android">Watch the $218.00 cart turn into Order NW-1001 confirmed, the same text the web spec asserts.</StepClip>
 
-**Try breaking it:** in `.maestro/payment-declined.yaml`, merge the two checks into one selector, `id: checkout-error` plus `text: 'Your card was declined…'`. Maestro fails with `Assertion is false: ".*Your card was declined…", id: checkout-error is visible`. `checkout-error` is a `<View>` wrapping a `<Text>`, and on Android the id and the text sit on separate nodes. Playwright's `toHaveText` reads the DOM text content, so the web spec passes the same check. Assert the id and the text separately, or put the `testID` on the `<Text>`.
+**Try breaking it:** in `.maestro/payment-declined.yaml`, merge the two checks into one selector, `id: checkout-error` plus `text: 'Your card was declined…'`. Maestro fails with `Assertion is false: ".*Your card was declined\. Nothing was charged\..*", id: checkout-error is visible`. `checkout-error` is a `<View>` wrapping a `<Text>`, and on Android the id and the text sit on separate nodes. Playwright's `toHaveText` reads the DOM text content, so the web spec passes the same check. Assert the id and the text separately, or put the `testID` on the `<Text>`.
 
 <StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-4-declined-card" step="Step 4 (Android)" duration={6.16} label="Maestro placing an order with the payment-declined scenario on Android, keeping the cart">Watch the declined-card error appear above the cart on Android, with the $249.00 total still there.</StepClip>
 
@@ -289,11 +289,11 @@ The sample's [`ci/e2e.yml`](https://github.com/sgedda/devxtools-tutorials/blob/r
       maestro test .maestro/ --format junit --output maestro-report.xml
 ```
 
-The KVM step is the one the [android-emulator-runner README](https://github.com/ReactiveCircus/android-emulator-runner) documents. On cost, [GitHub's billing docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions) say standard runners are free for public repositories. Private repositories use the account's included minutes, then pay per minute. The local numbers suggest the Android job will be the expensive one: a cold native build, an emulator boot and about 1.5 min of Maestro, on a machine with twice the vCPUs of a public `ubuntu-latest` runner. The web job is `npm ci`, a 7 s export and a 5 s suite. That's why the example runs Playwright on every PR and keeps Maestro manual until you've measured what it costs you. Caching Gradle (`gradle/actions/setup-gradle`) and building only `x86_64` are the cheap wins.
+The KVM step is the one the [android-emulator-runner README](https://github.com/ReactiveCircus/android-emulator-runner) documents. On cost, [GitHub's billing docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions) say standard runners are free for public repositories. Private repositories use the account's included minutes, then pay per minute. The local numbers suggest the Android job will be the expensive one: a cold native build, an emulator boot and about 1.5 min of Maestro, on a machine with twice the vCPUs of a public `ubuntu-latest` runner. The web job is `npm ci`, 7 s for the two web exports and a 5 s suite. That's why the example runs Playwright on every PR and keeps Maestro manual until you've measured what it costs you. Caching Gradle (`gradle/actions/setup-gradle`) and building only `x86_64` are the cheap wins.
 
 ## When to use which
 
-- **Playwright on Expo web** for most journeys: every PR, every scenario (empty, declined, wrong password), traces on failure, no emulator. In the sample it does the whole journey in under a second per test.
+- **Playwright on Expo web** for most journeys: every PR, every scenario (empty, declined, wrong password), traces on failure, no emulator. In the sample it takes about 2 s for the whole journey (0.6 s in HTTP mode).
 - **Maestro on native** for the handful of journeys where the binary matters: launch, sign-in, payments, anything with native modules, the native network stack or `Platform.OS` branches. It needs no instrumentation and its YAML flows are easy to read. Budget 2–3 s per tap on an emulator.
 - **[Detox](/tools/detox/)** if you want gray-box tests that sync with the app's idle state. The cost is native test code in your app project (Detox's Android setup adds a `DetoxTest` instrumentation test), which Maestro doesn't need.
 - **Web-only apps** don't need any of this. Tutorials [#1 (React)](/guides/msw-react-playwright-tutorial/) and [#2 (Next.js)](/guides/msw-nextjs-playwright-tutorial/) cover Playwright with MSW in depth.
