@@ -1,0 +1,344 @@
+---
+title: "React Native E2E: Maestro and Playwright on Expo | DevXTools"
+description: "Run one Expo user flow two ways: Maestro on a native Android build and Playwright on the web build. Shared testIDs, stable mocks, CI costs and trade-offs."
+slug: "/guides/react-native-e2e-maestro-playwright/"
+canonical: "https://devxtools.dev/guides/react-native-e2e-maestro-playwright/"
+h1: "React Native E2E Tests with Maestro and Playwright on Expo"
+primary_keyword: "react native e2e testing expo"
+secondary_keywords: ["expo e2e testing maestro", "maestro playwright expo", "playwright expo web testing", "maestro android github actions expo", "react native web testid playwright", "maestro vs playwright react native"]
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, { name: "React Native E2E with Maestro and Playwright", url: "/guides/react-native-e2e-maestro-playwright/" }]
+schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
+author: "DevX Tools"
+datePublished: "2026-11-29"
+dateModified: "2026-11-29"
+tested_with: "Expo SDK 58.1.0, react-native 0.88.1 (New Architecture), react 19.3.0, react-native-web 0.21.4, react-native-launch-arguments 4.1.1, @playwright/test 1.65.1 (Chromium), Maestro CLI 2.13.0, Node 22.23.5; Android 15 emulator (API 35, x86_64) and Expo Go 58.0.6. Playwright 14/14 passing in three runs, Maestro 4/4 passing in three runs (two on the final build), on one local Linux machine on 2026-11-29. Not run on GitHub-hosted runners."
+repro_url: "https://github.com/sgedda/devxtools-tutorials/tree/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright"
+repro_label: "sgedda/devxtools-tutorials (rn-e2e-maestro-playwright)"
+tools: ["maestro", "playwright", "detox"]
+---
+
+**Most Expo teams end up asking the same thing: do I need an Android emulator in CI, or is Playwright on the web build enough?** The short answer is that you want both, for different reasons. This guide runs one checkout journey two ways in a small Expo sample app: [Maestro](/tools/maestro/) on a native Android release build, and [Playwright](/tools/playwright/) against the Expo web build. The two specs share the journey and the `testID`s, not a test file. Each section shows the commands to run, a short recording of the real run, and where the other tool (or [Detox](/tools/detox/)) wins.
+
+The versions and results are in the box above. Everything ran on one local Linux machine with KVM (8 vCPU), so all the times below are **local**, not CI. The example GitHub Actions workflow is syntax-checked but hasn't run on GitHub. We also didn't test iOS, EAS Build, a dev-client build with Metro, or physical devices.
+
+**Disclosure:** devxtools.dev is run by Sebastian, who also builds [Mockifyer](/tools/mockifyer/), a record/replay mocking library. It's used by WanderWeird, a separate example app cited below; this tutorial's sample doesn't use Mockifyer. devxtools.dev has no relationship with Maestro, Playwright, Detox or Expo.
+
+## TL;DR: Maestro native vs Playwright on Expo web
+
+Same journey, separate specs, shared `testID`s. Playwright on the web build is the cheap, fast check you run on every pull request. Maestro on a native build is the one that catches native bugs, and it costs an emulator.
+
+| | Playwright on Expo web | Maestro on native Android |
+| --- | --- | --- |
+| What it drives | The static web export (react-native-web) in Chromium | A release APK on an Android 15 emulator |
+| Selectors | `page.getByTestId('cart-total')` | `id: cart-total` |
+| Picks the mock scenario | `/?mockScenario=payment-declined` | `launchApp` `arguments: { mockScenario: payment-declined }` |
+| Fresh state per test | New browser context | `launchApp: { clearState: true }` |
+| Local run (sample) | 14 tests in 4.7–5.5 s | 4 flows in about 1 min 30 s |
+| CI time | Not measured for the sample | Not measured |
+| What it misses | Native HTTP stack, `Platform.OS` branches, native-only modules, Android UI | Web-only code paths; slower feedback (2–3 s per tap) |
+| Best for | Every PR: flows, states, scenarios, traces | Nightly or pre-release: the binary you ship |
+
+## What you'll build: one flow, two runners
+
+The sample is **Northwind Supply**, a small Expo app in [sgedda/devxtools-tutorials](https://github.com/sgedda/devxtools-tutorials/tree/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright). The journey: sign in, add two products, check the cart total (`$218.00`), place the order, and see `Order NW-1001 confirmed`. Two failure flows reuse it: a declined card that keeps the cart, and a wrong password. A fourth flow checks the empty catalog.
+
+- **Playwright** specs in `e2e/` drive the web export (`expo export --platform web`), served as static files.
+- **Maestro** flows in `.maestro/` drive a release APK on an emulator. A release APK embeds the JS bundle, so no Metro server is needed.
+
+The rule for both runners: **share the journey and the IDs, keep the specs separate.** Maestro reads YAML and talks to the device's accessibility layer. Playwright is TypeScript driving a browser. `.maestro/checkout.yaml` and `e2e/checkout.spec.ts` follow the same steps and assert the same texts.
+
+```bash
+git clone -b rn-e2e-maestro-playwright https://github.com/sgedda/devxtools-tutorials.git
+cd devxtools-tutorials/rn-e2e-maestro-playwright
+npm ci
+```
+
+You need Node.js 22. For the native half you also need JDK 17 or later (21 worked), the Android SDK, an x86_64 emulator with KVM (or a device), and the [Maestro CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli).
+
+## Setup: shared testIDs (and the react-native-web data-testid mapping)
+
+Text selectors break the day someone renames a button or translates the app. `testID`s don't, and both runners can use them. The sample keeps them in one file, `src/testIDs.ts`:
+
+```ts
+export const T = {
+  loginScreen: 'login-screen',
+  emailInput: 'email-input',
+  passwordInput: 'password-input',
+  signInButton: 'sign-in-button',
+  // ...
+  cartButton: 'cart-button',
+  cartScreen: 'cart-screen',
+  cartTotal: 'cart-total',
+  placeOrderButton: 'place-order-button',
+  checkoutError: 'checkout-error',
+  // ...
+  scenarioLabel: 'scenario-label',
+  signOutButton: 'sign-out-button',
+} as const
+```
+
+On Android, `testID` becomes the view's resource id, which Maestro matches with `id:`. On the web, react-native-web renders it as `data-testid`, which is Playwright's default test id attribute. In the sample's DOM the scenario label renders as `<div dir="auto" class="css-146c3p1 …" data-testid="scenario-label">API: mock · scenario: payment-declined</div>`, and no `testID` attribute is left over. So `getByTestId()` works with no config change. The sample's `playwright.config.ts` sets `testIdAttribute: 'data-testid'` anyway, just to make it explicit.
+
+YAML can't import TypeScript, so the Maestro flows repeat the strings. Keep that one file as the contract, and change it before you change either suite.
+
+## Keeping the network deterministic
+
+Both runners are only as stable as the backend. The sample has one API interface with two implementations, picked by `EXPO_PUBLIC_API_MODE`. In `mock` mode (the default), an in-app fake backend answers, with three scenarios and 400 ms of latency. In `http` mode the app calls a local HTTP mock server that serves the same fake backend. Expo [inlines `EXPO_PUBLIC_` values at build time](https://docs.expo.dev/guides/environment-variables/), so switching modes means a new web export or APK. Behind that seam you can use:
+
+- **A local mock server** such as [Mockoon](/tools/mockoon/) or [Prism](/tools/prism/), for both runners. The emulator reaches your machine as `10.0.2.2`.
+- **[MSW](/tools/msw/) in the browser**, for the web build only.
+- **Record/replay** such as Mockifyer (disclosure above; the sample doesn't use it). Launch arguments only reach it if the app installs `react-native-launch-arguments`. WanderWeird doesn't install it, so launch arguments don't reach Mockifyer there.
+
+Approaches are compared in depth in [how to mock APIs in React Native](/guides/mock-api-react-native/).
+
+## Playwright against the Expo web build
+
+The web run is where you catch broken flows and states on every pull request. Build the two web exports (mock and HTTP mode), then run the suite. Playwright's `webServer` serves both exports on :8081 and :8082 and starts the mock server on :4010:
+
+```bash
+npx playwright install chromium
+npm run build:web     # dist-web (mock mode) and dist-web-http (HTTP mode)
+npm run test:web
+```
+
+**Checkpoint:** `14 passed` (2 projects × 7 tests; the clip-recording specs are skipped). Three local runs took 4.7–5.5 s, and building both web exports took about 7 s.
+
+Signing in is shared by every spec, through the `testID`s:
+
+```ts
+export async function signIn(page: Page, scenario?: string) {
+  await page.goto(scenario ? `/?mockScenario=${scenario}` : '/')
+  await expect(page.getByTestId(T.loginScreen)).toBeVisible()
+  await page.getByTestId(T.emailInput).pressSequentially(USER.email, { delay: RECORDING ? 30 : 0 })
+  await page.getByTestId(T.passwordInput).fill(USER.password)
+  await page.getByTestId(T.signInButton).click()
+  await expect(page.getByTestId(T.catalogScreen)).toBeVisible()
+}
+```
+
+On the web, the mock scenario comes from the `?mockScenario=` URL parameter.
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-step-1-sign-in" step="Step 1 (web)" duration={6.4} label="Playwright signing in on the Expo web build with the default mock scenario">Watch the label read API: mock · scenario: default, then the email and password fill in and the catalog greets Maya.</StepClip>
+
+Then the journey itself, step for step the same as `.maestro/checkout.yaml`:
+
+```ts
+test('signs in, orders two products and sees the confirmation', async ({ page, pace }) => {
+  await signIn(page)
+  await expect(page.getByText('Welcome back, Maya.')).toBeVisible()
+  await expect(page.getByTestId(T.product('NW-KBD-01'))).toContainText('Mechanical keyboard')
+  await pace()
+
+  await page.getByTestId(T.addToCart('NW-KBD-01')).click()
+  await page.getByTestId(T.addToCart('NW-DOCK-03')).click()
+  await expect(page.getByTestId(T.cartButton)).toHaveText('View cart (2)')
+  await pace()
+
+  await page.getByTestId(T.cartButton).click()
+  await expect(page.getByTestId(T.cartScreen)).toBeVisible()
+  await expect(page.getByTestId(T.cartTotal)).toHaveText('$218.00')
+  await pace()
+
+  await page.getByTestId(T.placeOrderButton).click()
+  await expect(page.getByTestId(T.orderId)).toHaveText('Order NW-1001 confirmed')
+  await expect(page.getByText('2 items · $218.00 charged')).toBeVisible()
+  await pace(1200)
+})
+```
+
+(`pace()` only pauses while recording clips.)
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-step-2-add-to-cart" step="Step 2 (web)" duration={6.92} label="Playwright adding the keyboard and the dock to the cart by testID">Watch both Add buttons switch to Added (1) and the cart button change to View cart (2).</StepClip>
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-step-3-checkout" step="Step 3 (web)" duration={5.56} label="Playwright opening the cart, checking the $218.00 total and placing the order">Watch the cart total read $218.00, then Place order land on Order NW-1001 confirmed.</StepClip>
+
+The declined-card spec signs in with `payment-declined` and checks that the error shows while the cart survives:
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-step-4-declined-card" step="Step 4 (web)" duration={5.68} label="Playwright placing an order with the payment-declined scenario and seeing the error with the cart kept">Watch the order fail with Your card was declined. Nothing was charged., while the $249.00 cart stays in place.</StepClip>
+
+The `web-http` project runs the same specs against the HTTP-mode export, so the fetch calls really go to the mock server on :4010:
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-step-5-http-mode" step="Step 5 (web)" duration={6.64} label="Playwright running the checkout against the HTTP-mode web export and the local mock server">Watch the label read API: http this time, then the same sign-in and order complete against the HTTP mock server.</StepClip>
+
+A bigger real-world example of this runner: the WanderWeird Expo app's Playwright suite in [sgedda/mockifyer](https://github.com/sgedda/mockifyer/tree/main/e2e) runs against the Expo web build in CI. Its `e2e` job took 5–8 minutes on recent pull-request runs and 23–24 minutes on nightly runs that record video ([runs linked in Sources](#sources-checked-2026-11-29)). Its README is explicit about scope: it covers the web build, "**not** native React Native code paths".
+
+For Playwright mocking basics outside React Native (`page.route`, HAR replay), see [how to mock API calls in Playwright](/guides/mock-api-playwright/).
+
+## Maestro on a native Android build
+
+The native run is where you catch what the web run can't see: the release APK, the native network stack, Android-only `Platform.OS` branches and native modules. Maestro needs no test code inside your app: it tests the built binary at the accessibility layer ([Maestro docs](https://docs.maestro.dev/platform-support/react-native)).
+
+```bash
+npx expo prebuild --platform android
+(cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64)
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+maestro test .maestro/
+```
+
+**Checkpoint:** `4/4 Flows Passed`. Three local runs (two on the final build) took about 1 min 30 s each: checkout 28 s, declined card 25 s, wrong password 18 s, empty catalog 18 s. The first native build took 4 min 40 s, including Gradle, NDK and SDK downloads. `expo prebuild --clean` plus a warm rebuild took 106–110 s, and an emulator cold boot took 43 s. Building only `x86_64` (the emulator's ABI) cuts the native build time. We built the APK locally with Gradle; EAS Build wasn't tested.
+
+The checkout flow, step for step the same as the Playwright spec:
+
+```yaml
+appId: com.northwind.e2esample
+name: Checkout journey
+tags:
+  - journey
+---
+- launchApp:
+    clearState: true # wipe app data (the saved session) so every run starts signed out
+    arguments:
+      mockScenario: default # read in src/scenario.ts via react-native-launch-arguments
+- assertVisible:
+    id: scenario-label
+    text: '.*scenario: default'
+- runFlow: sign-in.yaml
+- assertVisible: 'Welcome back, Maya.'
+- assertVisible:
+    id: product-NW-KBD-01
+- tapOn:
+    id: add-NW-KBD-01
+- tapOn:
+    id: add-NW-DOCK-03
+- assertVisible:
+    id: cart-button
+    text: 'View cart \(2\)'
+- tapOn:
+    id: cart-button
+- assertVisible:
+    id: cart-screen
+- assertVisible:
+    id: cart-total
+    text: '\$218\.00'
+- tapOn:
+    id: place-order-button
+- assertVisible:
+    id: order-id
+    text: 'Order NW-1001 confirmed'
+- assertVisible: '2 items · \$218\.00 charged'
+```
+
+`launchApp` `arguments` ([reference](https://docs.maestro.dev/api-reference/commands/launchapp)) only reach your JavaScript if the app installs [`react-native-launch-arguments`](https://github.com/iamolegga/react-native-launch-arguments). It's a native module, so it needs a release or dev build (we only ran release builds). It worked on RN 0.88.1 with the New Architecture. The sample reads it in `src/scenario.ts`:
+
+```ts
+const { LaunchArguments } = require('react-native-launch-arguments') as typeof import('react-native-launch-arguments')
+fromRun = LaunchArguments.value<{ mockScenario?: string }>().mockScenario
+```
+
+The login screen prints `API: <mode> · scenario: <name>` (testID `scenario-label`), so each flow can assert that the scenario actually arrived. `sign-in.yaml` is a shared sub-flow. It calls `hideKeyboard` before tapping Sign in; we didn't test whether that step is needed.
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-1-sign-in" step="Step 1 (Android)" duration={9.4} label="Maestro signing in on the Android emulator, played at 2x speed">Played at 2x speed (about 19 s in real time): Maestro types the email and password into the release APK and lands on the catalog.</StepClip>
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-2-add-to-cart" step="Step 2 (Android)" duration={6.72} label="Maestro adding two products on Android with the same testIDs as the web spec">Watch Maestro tap the same two Add buttons by id and the cart button change to View cart (2).</StepClip>
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-3-checkout" step="Step 3 (Android)" duration={6.88} label="Maestro opening the cart and placing the order on Android">Watch the $218.00 cart turn into Order NW-1001 confirmed, the same text the web spec asserts.</StepClip>
+
+**Try breaking it:** in `.maestro/payment-declined.yaml`, merge the two checks into one selector, `id: checkout-error` plus `text: '.*Your card was declined\. Nothing was charged\..*'`. Maestro fails with `Assertion is false: ".*Your card was declined\. Nothing was charged\..*", id: checkout-error is visible`. `checkout-error` is a `<View>` wrapping a `<Text>`, and on Android the id and the text sit on separate nodes. Playwright's `toHaveText` reads the DOM text content, so the web spec passes the same check. Assert the id and the text separately, or put the `testID` on the `<Text>`.
+
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-4-declined-card" step="Step 4 (Android)" duration={6.92} label="Maestro placing an order with the payment-declined scenario on Android, keeping the cart">Watch the declined-card error appear above the cart on Android, with the $249.00 total still there.</StepClip>
+
+**Try breaking it:** delete `clearState: true` from `.maestro/checkout.yaml` and run it right after a normal run. In our two runs it failed at the first assertion, because the app opened straight on the catalog ("Welcome back, Maya.") with the session saved from the previous run. The cart didn't leak: `launchApp` stops the app by default, so in-memory state is gone and only what the app saves to disk survives. If your app persists nothing, removing `clearState` changes nothing. Playwright's equivalent is the fresh browser context each test gets.
+
+### HTTP mode and the 10.0.2.2 trap
+
+The sample can also build the APK in HTTP mode, so the native network stack really talks to the mock server on your machine. The emulator reaches the host at `10.0.2.2` ([Android docs](https://developer.android.com/studio/run/emulator-networking-address)). The first try showed `Could not reach http://10.0.2.2:4010.`, because release builds block plain HTTP. The sample's `app.config.ts` allows cleartext traffic only in HTTP-mode builds, so you rebuild with `--clean`:
+
+```bash
+npm run mock-server &
+EXPO_PUBLIC_API_MODE=http npx expo prebuild --platform android --clean
+(cd android && EXPO_PUBLIC_API_MODE=http ./gradlew assembleRelease -PreactNativeArchitectures=x86_64)
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+maestro test .maestro/http/
+```
+
+That passed 1/1 in 29 s. Rebuild without `EXPO_PUBLIC_API_MODE` (and with `--clean`) to go back to mock mode.
+
+### Expo Go
+
+With Expo Go there's no APK of your own, so `launchApp` can't target your app. Use `openLink` with your `exp://` URL instead. It passed 1/1 in 34 s on the third try, after two traps. `clearState` brings back Expo Go's developer-menu intro sheet, and then the dev menu itself opens on launch. The fix is the query flags `expo start --android` uses:
+
+```yaml
+- openLink: exp://10.0.2.2:8081?__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1
+```
+
+Launch arguments don't reach your JavaScript in Expo Go, so this path always runs the default scenario.
+
+## Running both in CI (GitHub Actions, KVM and emulator cost)
+
+The sample's [`ci/e2e.yml`](https://github.com/sgedda/devxtools-tutorials/blob/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright/ci/e2e.yml) is an example workflow. It runs the Playwright job on every pull request and the Maestro job on manual dispatch only. It passes actionlint 1.7.12, and its npm, Expo, Gradle, adb and Maestro commands ran locally. **It hasn't run on GitHub:** the KVM udev step and `android-emulator-runner@v2` weren't run anywhere, and no CI job times were measured. The emulator part:
+
+```yaml
+- name: Enable KVM
+  run: |
+    echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+    sudo udevadm control --reload-rules
+    sudo udevadm trigger --name-match=kvm
+
+- name: Run Maestro on an emulator
+  uses: reactivecircus/android-emulator-runner@v2
+  with:
+    api-level: 35
+    target: google_apis
+    arch: x86_64
+    profile: pixel_6
+    disable-animations: true
+    emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim -camera-back none
+    # Each line runs as its own shell command.
+    script: |
+      adb install -r android/app/build/outputs/apk/release/app-release.apk
+      maestro test .maestro/ --format junit --output maestro-report.xml
+```
+
+The KVM step is the one the [android-emulator-runner README](https://github.com/ReactiveCircus/android-emulator-runner) documents. On cost, [GitHub's billing docs](https://docs.github.com/en/billing/concepts/product-billing/github-actions) say standard runners are free for public repositories. Private repositories use the account's included minutes, then pay per minute. The local numbers suggest the Android job will be the expensive one: a cold native build, an emulator boot and about 1.5 min of Maestro, on a machine with twice the vCPUs of a public `ubuntu-latest` runner. The web job is `npm ci`, 7 s for the two web exports and a 5 s suite. That's why the example runs Playwright on every PR and keeps Maestro manual until you've measured what it costs you. Caching Gradle (`gradle/actions/setup-gradle`) and building only `x86_64` are the cheap wins.
+
+## When to use which
+
+- **Playwright on Expo web** for most journeys: every PR, every scenario (empty, declined, wrong password), traces on failure, no emulator. In the sample it takes about 2 s for the whole journey (0.6 s in HTTP mode).
+- **Maestro on native** for the handful of journeys where the binary matters: launch, sign-in, payments, anything with native modules, the native network stack or `Platform.OS` branches. It needs no instrumentation and its YAML flows are easy to read. Budget 2–3 s per tap on an emulator.
+- **[Detox](/tools/detox/)** if you want gray-box tests that sync with the app's idle state. The cost is native test code in your app project (Detox's Android setup adds a `DetoxTest` instrumentation test), which Maestro doesn't need.
+- **Web-only apps** don't need any of this. Tutorials [#1 (React)](/guides/msw-react-playwright-tutorial/) and [#2 (Next.js)](/guides/msw-nextjs-playwright-tutorial/) cover Playwright with MSW in depth.
+
+## FAQ
+
+### Can one test file drive both Maestro and Playwright?
+
+No. Maestro runs YAML flows against a device, Playwright runs TypeScript against a browser. Share the journey and the `testID`s, and keep two short specs. In the sample, `.maestro/checkout.yaml` and `e2e/checkout.spec.ts` use the same ids and expected texts.
+
+### Does Playwright on the Expo web build catch native bugs?
+
+No. It runs react-native-web in Chromium, so the native HTTP stack, `Platform.OS` branches and native-only modules are never exercised. The release-build cleartext block on Android (`Could not reach http://10.0.2.2:4010.`) is one example a web run can't see.
+
+### Do I need an Android emulator in CI?
+
+Only for the Maestro job. Playwright on the web build needs no emulator. Locally, the native side took 4 min 40 s for a first build, about 2 min for a warm rebuild, 43 s for an emulator cold boot and about 1 min 30 s for four Maestro flows. We haven't measured either job on GitHub-hosted runners.
+
+### Can I use Maestro with Expo Go?
+
+Yes. Use `openLink` with your `exp://` URL instead of `launchApp`, because your app runs inside Expo Go. Add `__expo_disable_fab=1&__expo_disable_auto_launch=1&__expo_disable_onboarding=1` to the URL so the dev menu doesn't cover the app. Launch arguments don't reach your JavaScript in Expo Go; development and release builds use `launchApp`.
+
+### Where does Detox fit?
+
+Detox needs native test code added to your app project (gray-box), Maestro doesn't (black-box). See [Detox](/tools/detox/).
+
+### How do I keep API responses stable across both runners?
+
+Put the API behind a seam picked by an `EXPO_PUBLIC_` variable, and point test builds at an in-app fake, a mock server, MSW (web only) or record/replay, as in [keeping the network deterministic](#keeping-the-network-deterministic). `EXPO_PUBLIC_` values are fixed at build time, so switching needs a rebuild. [How to mock APIs in React Native](/guides/mock-api-react-native/) compares the approaches.
+
+## Related
+
+[Maestro](/tools/maestro/) · [Playwright](/tools/playwright/) · [Detox](/tools/detox/) · [How to mock APIs in React Native](/guides/mock-api-react-native/) · [How to mock API calls in Playwright](/guides/mock-api-playwright/) · [MSW in React with Playwright](/guides/msw-react-playwright-tutorial/) · [MSW in Next.js with Playwright](/guides/msw-nextjs-playwright-tutorial/) · [Testing tools](/testing/)
+
+---
+
+## Sources (checked 2026-11-29)
+
+- Sample app, findings and example workflow: `rn-e2e-maestro-playwright/` on the `rn-e2e-maestro-playwright` branch of [sgedda/devxtools-tutorials](https://github.com/sgedda/devxtools-tutorials/tree/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright) (commit `1eb9f13`): [FINDINGS.md](https://github.com/sgedda/devxtools-tutorials/blob/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright/FINDINGS.md) · [ci/e2e.yml](https://github.com/sgedda/devxtools-tutorials/blob/rn-e2e-maestro-playwright/rn-e2e-maestro-playwright/ci/e2e.yml)
+- WanderWeird Playwright suite on sgedda/mockifyer main (`b0f9491`): [`e2e/` and its README](https://github.com/sgedda/mockifyer/tree/main/e2e) · [E2E workflow runs](https://github.com/sgedda/mockifyer/actions/workflows/e2e.yml). Pull-request runs: [#46133709284](https://github.com/sgedda/mockifyer/actions/runs/46133709284), [#46135325307](https://github.com/sgedda/mockifyer/actions/runs/46135325307), [#46136408304](https://github.com/sgedda/mockifyer/actions/runs/46136408304), [#45999896496](https://github.com/sgedda/mockifyer/actions/runs/45999896496). Nightly runs: [#45991163957](https://github.com/sgedda/mockifyer/actions/runs/45991163957), [#46137725480](https://github.com/sgedda/mockifyer/actions/runs/46137725480), [#46255732334](https://github.com/sgedda/mockifyer/actions/runs/46255732334). Disclosure: Mockifyer is Sebastian's project.
+- Maestro: [React Native support](https://docs.maestro.dev/platform-support/react-native) · [`launchApp`](https://docs.maestro.dev/api-reference/commands/launchapp) · [installing the CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli)
+- react-native-launch-arguments: https://github.com/iamolegga/react-native-launch-arguments
+- Playwright locators (`getByTestId` uses `data-testid` by default): https://playwright.dev/docs/locators
+- Expo: [environment variables](https://docs.expo.dev/guides/environment-variables/) · [web](https://docs.expo.dev/workflow/web/) · [local app development](https://docs.expo.dev/guides/local-app-development/)
+- Android emulator networking (`10.0.2.2`): https://developer.android.com/studio/run/emulator-networking-address
+- ReactiveCircus android-emulator-runner (KVM setup): https://github.com/ReactiveCircus/android-emulator-runner
+- GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- Detox project setup: https://wix.github.io/Detox/docs/introduction/project-setup
