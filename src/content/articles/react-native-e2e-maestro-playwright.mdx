@@ -87,7 +87,7 @@ Both runners are only as stable as the backend. The sample has one API interface
 
 - **A local mock server** such as [Mockoon](/tools/mockoon/) or [Prism](/tools/prism/), for both runners. The emulator reaches your machine as `10.0.2.2`.
 - **[MSW](/tools/msw/) in the browser**, for the web build only.
-- **Record/replay** such as Mockifyer (disclosure above; the sample doesn't use it). Launch arguments only reach it if the app installs `react-native-launch-arguments`. WanderWeird on mockifyer main (`b0f9491`) doesn't: it's only an optional peer dependency of mockifyer-core and mockifyer-fetch, so Maestro launch arguments can't reach Mockifyer there as shipped.
+- **Record/replay** such as Mockifyer (disclosure above; the sample doesn't use it). Launch arguments only reach it if the app installs `react-native-launch-arguments`. WanderWeird doesn't install it, so launch arguments don't reach Mockifyer there.
 
 Approaches are compared in depth in [how to mock APIs in React Native](/guides/mock-api-react-native/).
 
@@ -227,15 +227,15 @@ fromRun = LaunchArguments.value<{ mockScenario?: string }>().mockScenario
 
 The login screen prints `API: <mode> · scenario: <name>` (testID `scenario-label`), so each flow can assert that the scenario actually arrived. `sign-in.yaml` is a shared sub-flow. It calls `hideKeyboard` before tapping Sign in; we didn't test whether that step is needed.
 
-<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-1-sign-in" step="Step 1 (Android)" duration={9.64} label="Maestro signing in on the Android emulator, played at 2x speed">Played at 2x speed (about 19 s in real time): Maestro types the email and password into the release APK and lands on the catalog.</StepClip>
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-1-sign-in" step="Step 1 (Android)" duration={9.4} label="Maestro signing in on the Android emulator, played at 2x speed">Played at 2x speed (about 19 s in real time): Maestro types the email and password into the release APK and lands on the catalog.</StepClip>
 
-<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-2-add-to-cart" step="Step 2 (Android)" duration={5.56} label="Maestro adding two products on Android with the same testIDs as the web spec">Watch Maestro tap the same two Add buttons by id and the cart button change to View cart (2).</StepClip>
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-2-add-to-cart" step="Step 2 (Android)" duration={6.72} label="Maestro adding two products on Android with the same testIDs as the web spec">Watch Maestro tap the same two Add buttons by id and the cart button change to View cart (2).</StepClip>
 
-<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-3-checkout" step="Step 3 (Android)" duration={6.44} label="Maestro opening the cart and placing the order on Android">Watch the $218.00 cart turn into Order NW-1001 confirmed, the same text the web spec asserts.</StepClip>
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-3-checkout" step="Step 3 (Android)" duration={6.88} label="Maestro opening the cart and placing the order on Android">Watch the $218.00 cart turn into Order NW-1001 confirmed, the same text the web spec asserts.</StepClip>
 
-**Try breaking it:** in `.maestro/payment-declined.yaml`, merge the two checks into one selector, `id: checkout-error` plus `text: 'Your card was declined…'`. Maestro fails with `Assertion is false: ".*Your card was declined\. Nothing was charged\..*", id: checkout-error is visible`. `checkout-error` is a `<View>` wrapping a `<Text>`, and on Android the id and the text sit on separate nodes. Playwright's `toHaveText` reads the DOM text content, so the web spec passes the same check. Assert the id and the text separately, or put the `testID` on the `<Text>`.
+**Try breaking it:** in `.maestro/payment-declined.yaml`, merge the two checks into one selector, `id: checkout-error` plus `text: '.*Your card was declined\. Nothing was charged\..*'`. Maestro fails with `Assertion is false: ".*Your card was declined\. Nothing was charged\..*", id: checkout-error is visible`. `checkout-error` is a `<View>` wrapping a `<Text>`, and on Android the id and the text sit on separate nodes. Playwright's `toHaveText` reads the DOM text content, so the web spec passes the same check. Assert the id and the text separately, or put the `testID` on the `<Text>`.
 
-<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-4-declined-card" step="Step 4 (Android)" duration={6.16} label="Maestro placing an order with the payment-declined scenario on Android, keeping the cart">Watch the declined-card error appear above the cart on Android, with the $249.00 total still there.</StepClip>
+<StepClip src="/videos/tutorials/rn-e2e-maestro-playwright/rn-e2e-android-step-4-declined-card" step="Step 4 (Android)" duration={6.92} label="Maestro placing an order with the payment-declined scenario on Android, keeping the cart">Watch the declined-card error appear above the cart on Android, with the $249.00 total still there.</StepClip>
 
 **Try breaking it:** delete `clearState: true` from `.maestro/checkout.yaml` and run it right after a normal run. In our two runs it failed at the first assertion, because the app opened straight on the catalog ("Welcome back, Maya.") with the session saved from the previous run. The cart didn't leak: `launchApp` stops the app by default, so in-memory state is gone and only what the app saves to disk survives. If your app persists nothing, removing `clearState` changes nothing. Playwright's equivalent is the fresh browser context each test gets.
 
