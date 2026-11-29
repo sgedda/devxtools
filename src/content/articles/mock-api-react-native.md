@@ -281,6 +281,8 @@ In the app, read them with `react-native-launch-arguments` (4.1.1) and select ha
 1. **In-app mocks keyed by scenario:** a build with MSW, Mirage or Mockifyer included, plus the scenario from launch args. It's fast and needs no network, but it's a special build.
 2. **Mock server per test:** the app points at a mock server, and the test resets or reconfigures the server before each scenario (WireMock and Mockoon have admin APIs). Your release-like build stays closer to production.
 
+For a worked example that runs one Expo checkout flow with Maestro on a native Android build and Playwright on the web build, see [React Native E2E tests with Maestro and Playwright](/guides/react-native-e2e-maestro-playwright/).
+
 ## Debugging requests
 
 - **[Reactotron](/tools/reactotron/)** (`reactotron-react-native` 5.3.1) shows API requests and responses from the JS side, alongside state and logs.
