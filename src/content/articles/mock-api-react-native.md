@@ -8,7 +8,7 @@ h1: "How to Mock APIs in React Native with MSW"
 primary_keyword: "mock api react native"
 breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, { name: "Mock APIs in React Native", url: "/guides/mock-api-react-native/" }]
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
-author: "DevX Tools"
+author: "DevXTools"
 datePublished: "2026-10-14"
 dateModified: "2026-11-30"
 tested_with: "React Native 0.88.0, React 19.3.1, Jest 30.5.2 with @react-native/jest-preset 0.88.0, @testing-library/react-native 14.1.0, msw 2.15.0; npm registry checks for msw 3.0.3 and @msw/react-native; Node 22.23.3; 2026-10-15. Not run on a simulator or device."
@@ -207,38 +207,34 @@ Choose Mirage when your UI needs a **stateful** fake (create a todo, see it in t
 
 ## Record and replay real responses
 
-Hand-written fakes are a good place to start. That covers MSW handlers, a Mirage server, or a small fake backend built into the app (the [Maestro and Playwright tutorial](/guides/react-native-e2e-maestro-playwright/) uses one). As the app grows, they get harder to keep up:
+Hand-written fakes are a good start: MSW handlers, a Mirage server, or a small fake backend built into the app (the [Maestro and Playwright tutorial](/guides/react-native-e2e-maestro-playwright/) uses one). As the app grows they get harder to keep up:
 
-- **You write every response by hand.** Ten endpoints take an afternoon. Two hundred are an ongoing maintenance job.
-- **Fakes drift from the real API.** The backend renames a field or adds a required one. The fake keeps the old shape, so tests stay green while the real app breaks.
-- **Schema changes multiply the work.** One change to a response shape means editing every handler and fixture that returns it.
-- **Multi-service apps make it harder.** When a screen depends on a gateway that calls several services, the fake has to imitate all of them and keep them consistent with each other.
-- **Web and native have to stay in step.** If the web build and the native build use different fakes, the two test suites stop testing the same thing.
+- **Every response is written by hand.** Ten endpoints take an afternoon; two hundred are a maintenance job.
+- **Fakes drift from the real API.** The backend renames a field, the fake keeps the old shape, and tests stay green while the app breaks.
+- **Schema changes multiply the work.** One changed shape means editing every handler and fixture that returns it.
+- **Multi-service apps make it harder.** A screen behind a gateway that calls several services needs a fake for each, kept consistent.
+- **Web and native have to stay in step.** If they use different fakes, the two test suites stop testing the same thing.
 
-Record/replay works the other way round. You run the app once against a real or staging API, save each request and response, and serve the saved copies in later runs. The data shapes match what the API actually returned when you recorded.
+Record/replay works the other way round. You run the app once against a real or staging API, save each request and response, and serve the saved copies in later runs. The shapes match what the API returned when you recorded.
 
-That approach has its own costs:
+It has costs too:
 
-- **A recording step.** Someone has to run the flows against a working backend, with test accounts and data that produce the states you need. Error and empty states often still need hand edits.
-- **Sensitive data.** Recordings contain whatever the API returned, and requests can carry auth tokens. Review and scrub them before you commit them.
-- **Re-recording.** When the API changes, recordings go stale until you record again. Drift doesn't disappear; it shows up as a re-record chore instead of a silent mismatch.
-- **Another dependency** in the app or the test setup, and another file format to review.
+- **A recording step.** Someone runs the flows against a working backend with test data that produces the states you need. Error and empty states often still need hand edits.
+- **Sensitive data.** Recordings contain whatever the API returned, and requests can carry auth tokens. Scrub them before committing.
+- **Re-recording.** When the API changes, recordings go stale until you record again.
+- **Another dependency** in the app or test setup, and another file format to review.
 
-The options below are listed in no particular order of preference:
+The options, in no order of preference:
 
-- **[Mockoon](/tools/mockoon/)** can turn any logged request into a route, and its logs view has a Record button that creates routes automatically. Each route is created once per path and method. Mockoon's docs pair recording with proxy mode, and the recordings live in the Mockoon environment, outside the app.
-- **[WireMock](/tools/wiremock/)** records by proxying to a target API, through the recorder UI at `/__admin/recorder` or the JSON API. It can also snapshot requests it has already received. Either way it writes stub mappings to its `mappings` directory, and a record spec can filter requests and choose which request headers to match on.
-- **[Polly.js](/tools/pollyjs/)** records, replays and stubs HTTP in JavaScript. Its adapters cover fetch, XHR, Node HTTP, Playwright and Puppeteer. Recordings can be saved to the file system, Local Storage or a REST endpoint, and `expiresIn` marks old recordings as expired. Its docs don't cover React Native, and we didn't test it there, so expect to write your own persister setup if you try.
-- **[Mockifyer](/tools/mockifyer/)** (*built and maintained by this site's owner, Sebastian Gedda; see the disclosure at the top*). He built it for the problems listed above: apps that call several backend services, where hand-written fakes drift and the same recorded mocks have to work on web, simulators, devices and CI. It's a client-side library for `fetch` and axios with React Native and Expo support. The points below come from its README and React Native docs on `main`; we didn't test them on a device for this page:
-  - `@sgedda/mockifyer-fetch` (MIT, 1.8.108 on npm) patches `global.fetch` in React Native and Expo via `setupMockifyerForReactNative`. `@sgedda/mockifyer-axios` covers axios.
-  - In development, a "Hybrid" provider writes mocks to the device **and** to the project's `mock-data/` folder through Metro endpoints. Release builds load bundled mocks from memory.
-  - An optional local dashboard lets you browse and edit mocks. **Client lanes** give each app instance or test session its own client ID and scenario, so parallel runs don't share state.
-  - The dashboard's network log can trace a multi-service call chain (gateway → downstream services → external APIs), as long as each service runs Mockifyer so the correlation headers get added.
-  - By default, recording stores request-only stubs. Set `MOCKIFYER_RECORD_RESPONSES=true` to store full response bodies for every URL.
-  - `MOCKIFYER_MODE` controls activation: `on`, `manual` (with a runtime toggle), `launch_client` (E2E only) or `off` (store builds). A `scenario` launch argument only reaches Mockifyer if the app installs `react-native-launch-arguments`. That package is an optional peer dependency and isn't installed for you.
-  - Node and Jest use the separate `setupMockifyer` entry points.
+- **[Mockoon](/tools/mockoon/)** turns logged requests into routes, and a Record button in its logs view does it automatically, once per path and method. Its docs pair recording with proxy mode. Recordings live in the Mockoon environment, outside the app.
+- **[WireMock](/tools/wiremock/)** records by proxying to a target API (recorder UI at `/__admin/recorder` or the JSON API), or snapshots requests it already received, and writes stub mappings to its `mappings` directory.
+- **[Polly.js](/tools/pollyjs/)** records, replays and stubs HTTP in JavaScript, with adapters for fetch, XHR, Node HTTP and Puppeteer; a Playwright adapter is third-party ([`polly-adapter-playwright`](https://www.npmjs.com/package/polly-adapter-playwright)). Its docs don't cover React Native, and we didn't test it there.
+- **[Mockifyer](/tools/mockifyer/)** (*built and maintained by this site's owner; see the disclosure at the top*). From its README and React Native docs on `main`, not tested by us on a device:
+  - `@sgedda/mockifyer-fetch` (MIT, 1.8.108) patches `global.fetch` in React Native and Expo via `setupMockifyerForReactNative`; `@sgedda/mockifyer-axios` covers axios.
+  - In development, a "Hybrid" provider writes recordings to the device and to the project's `mock-data/` folder through Metro. Release builds load bundled mocks.
+  - `MOCKIFYER_MODE` controls activation (`on`, `manual`, `launch_client`, `off`). A `scenario` launch argument only works if the app installs the optional peer `react-native-launch-arguments`.
 
-Keploy is for a different job: [recording the backend API your app calls](/guides/keploy-and-mockifyer/). It records at the backend service and doesn't patch `fetch` inside React Native.
+Keploy does a different job: [recording the backend API your app calls](/guides/keploy-and-mockifyer/). It records at the backend service and doesn't patch `fetch` inside React Native.
 
 ## Pointing the app at a mock server
 
@@ -313,7 +309,7 @@ In the app, read them with `react-native-launch-arguments` (4.1.1) and select ha
 | The same handlers in Jest and in the app, today | msw 2.15 everywhere (`msw/node` + `msw/native`), until `@msw/react-native` ships |
 | A stateful fake backend in the app | Mirage JS |
 | Mocks that don't touch app code, shared with web and backend teams | A mock server (Prism from OpenAPI, Mockoon, WireMock) |
-| Realistic data captured from the real API, replayed offline | Record/replay: Mockifyer* in-app, or Mockoon/WireMock proxy recording |
+| Realistic data captured from the real API, replayed offline | Record/replay: Mockoon/WireMock proxy recording, or Mockifyer* in-app |
 | E2E scenarios | Launch arguments plus in-app mocks, or a mock server reset per test |
 
 \*Built by this site's maintainer.
@@ -336,7 +332,7 @@ Use `http://10.0.2.2:<port>`, the emulator's alias for your machine's loopback, 
 Pass a scenario via `device.launchApp({ launchArgs: { ... } })`, read it in the app with `react-native-launch-arguments`, and enable the matching in-app mocks or base URL. Or point the build at a mock server and reset it before each test through its admin API.
 
 ### What is the best mock API tool for React Native?
-There isn't one tool for every layer. MSW is the strongest default for Jest. A mock server is the most robust option for the running app and E2E right now. Mirage helps when you need a stateful fake backend. Record/replay tools such as Mockifyer (built by this site's maintainer) suit large APIs where hand-writing handlers is impractical.
+It depends on the layer. MSW is the usual default for Jest and React Native Testing Library tests. For the running app and E2E, point it at a mock server such as Prism, Mockoon or WireMock. Mirage JS suits a stateful fake backend. When hand-written fakes stop scaling, record and replay is the usual next step: Mockoon and WireMock can record by proxying, outside the app; Polly.js records in JavaScript, but its docs don't cover React Native; Mockifyer (built by this site's maintainer) is an in-app fetch/axios library with documented React Native and Expo support, not device-tested for this page.
 
 ## Related
 
@@ -358,10 +354,9 @@ Accessed 2026-10-15 unless marked otherwise.
 - Expo environment variables: https://docs.expo.dev/guides/environment-variables/
 - Mirage JS React Native quickstart: https://miragejs.com/quickstarts/react-native/development/
 - Mockifyer README and REACT_NATIVE.md (maintained by the site owner): https://github.com/sgedda/mockifyer
-- Mockifyer `recordResponses` default (request-only stubs), accessed 2026-11-30: https://github.com/sgedda/mockifyer/blob/main/packages/mockifyer-core/src/types.ts
-- Mockifyer dashboard README (network log, multi-service call chains), accessed 2026-11-30: https://github.com/sgedda/mockifyer/blob/main/packages/mockifyer-dashboard/README.md
 - npm registry, `@sgedda/mockifyer-fetch` 1.8.108, accessed 2026-11-30: https://www.npmjs.com/package/@sgedda/mockifyer-fetch
-- Polly.js docs (adapters, persisters, `expiresIn`), accessed 2026-11-30: https://netflix.github.io/pollyjs/
+- Polly.js docs (adapters), accessed 2026-11-30: https://netflix.github.io/pollyjs/
+- `polly-adapter-playwright` (third-party Polly.js adapter) on npm, accessed 2026-11-30: https://www.npmjs.com/package/polly-adapter-playwright
 - Mockoon automatic mock creation and recording, accessed 2026-11-30: https://mockoon.com/docs/latest/logging-and-recording/auto-mocking-and-recording/
 - WireMock record and playback, accessed 2026-11-30: https://wiremock.org/docs/record-playback/
 - Android emulator networking (10.0.2.2): https://developer.android.com/studio/run/emulator-networking

@@ -8,7 +8,7 @@ primary_keyword: "react native e2e testing expo"
 secondary_keywords: ["expo e2e testing maestro", "maestro playwright expo", "playwright expo web testing", "maestro android github actions expo", "react native web testid playwright", "maestro vs playwright react native"]
 breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, { name: "React Native E2E with Maestro and Playwright", url: "/guides/react-native-e2e-maestro-playwright/" }]
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
-author: "DevX Tools"
+author: "DevXTools"
 datePublished: "2026-11-29"
 dateModified: "2026-11-30"
 tested_with: "Expo SDK 58.1.0, react-native 0.88.1 (New Architecture), react 19.3.0, react-native-web 0.21.4, react-native-launch-arguments 4.1.1, @playwright/test 1.65.1 (Chromium), Maestro CLI 2.13.0, Node 22.23.5; Android 15 emulator (API 35, x86_64) and Expo Go 58.0.6. Playwright 14/14 passing in three runs, Maestro 4/4 passing in three runs (two on the final build), on one local Linux machine on 2026-11-29. Not run on GitHub-hosted runners."
@@ -89,7 +89,7 @@ Both runners are only as stable as the backend. The sample puts one API interfac
 - **[MSW](/tools/msw/) in the browser**, for the web build only.
 - **Record/replay** such as Mockifyer (disclosure above; the sample doesn't use it). Launch arguments only reach it if the app installs `react-native-launch-arguments`.
 
-When hand-written fakes stop scaling, record/replay is the usual next step; see [Record and replay real responses](/guides/mock-api-react-native/#record-and-replay-real-responses). Approaches are compared in depth in [how to mock APIs in React Native](/guides/mock-api-react-native/).
+When hand-written fakes stop scaling, record/replay is the usual next step; see [Record and replay real responses](/guides/mock-api-react-native/#record-and-replay-real-responses).
 
 ### How the sample's fake backend works
 
@@ -102,8 +102,10 @@ export function createApi(scenario: Scenario): Api {
 ```
 
 - **One fake, two transports.** `src/api/backend.ts` holds the fake as plain functions: a demo user, three products and the order rules. In `mock` mode (the default) the app calls those functions in-process after a 400 ms delay, long enough to see the loading state. In `http` mode it calls `mock-server/server.ts`, a `node:http` server on port 4010 that imports the same functions and reads the scenario from an `X-Scenario` header.
-- **Scenarios.** There are three: `default`, `empty-catalog` (no products) and `payment-declined` (checkout returns 402, "Your card was declined."). Wrong password isn't a scenario: `login` returns 401 for any wrong credentials.
+- **Scenarios.** There are three: `default`, `empty-catalog` (no products) and `payment-declined` (checkout returns 402, "Your card was declined. Nothing was charged."). Wrong password isn't a scenario: `login` returns 401 for any wrong credentials.
 - **Choosing one.** `src/scenario.ts` reads `?mockScenario=` on web and the `mockScenario` launch argument on native. Otherwise it uses `EXPO_PUBLIC_SCENARIO`, then `default`. Expo Go doesn't link the launch-arguments module, so it gets the fallback.
+
+The sample hand-codes each scenario's responses in `backend.ts`. With record/replay such as Mockifyer, you record each scenario once from real responses instead, and a Maestro launch argument (`launchApp` with `arguments: { scenario: payment-declined }`) selects which recording to replay. That needs the optional `react-native-launch-arguments` package and a native build, not Expo Go.
 
 Expo [inlines `EXPO_PUBLIC_` values at build time](https://docs.expo.dev/guides/environment-variables/), so switching modes means a new web export or APK.
 
