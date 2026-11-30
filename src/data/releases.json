@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-11-27T07:24:23.583Z",
+  "lastUpdated": "2026-11-30T07:27:06.641Z",
   "tools": {
     "appium": {
-      "version": "4.0.1",
-      "releaseDate": "2026-11-23T18:13:12.777Z",
-      "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.0.1",
+      "version": "4.0.2",
+      "releaseDate": "2026-11-27T07:35:18.584Z",
+      "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.0.2",
       "source": "npm",
-      "summary": "Gives each createSession its own plugin instances, releases the manifest lock during driver/plugin scripts, removes a session before its driver finishes deletion, and bounds BiDi subscription state.",
+      "summary": "Cleans up sessions when a createSession plugin fails.",
       "status": "reviewed"
     },
     "artillery": {
@@ -83,11 +83,11 @@
       "status": "draft"
     },
     "grafana-loki": {
-      "version": "3.7.10",
-      "releaseDate": "2026-11-13T07:51:25Z",
-      "releaseUrl": "https://github.com/grafana/loki/releases/tag/v3.7.10",
+      "version": "3.7.11",
+      "releaseDate": "2026-11-27T15:03:37Z",
+      "releaseUrl": "https://github.com/grafana/loki/releases/tag/v3.7.11",
       "source": "github",
-      "summary": "Adds configurable TLS curve preferences on the server, and updates dependencies on the 3.7.x line.",
+      "summary": "Fixes a HIGH-severity containerd advisory (containerd/v2 to 2.2.10), a compactor file-descriptor leak, and a frontend bug that closed the scheduler stream when a request could not be encoded.",
       "status": "reviewed"
     },
     "hoppscotch": {
@@ -144,11 +144,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.7.27",
-      "releaseDate": "2026-11-27T03:04:11Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.27",
+      "version": "3.7.35",
+      "releaseDate": "2026-11-30T06:56:53Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.35",
       "source": "github",
-      "summary": "3.7.23–3.7.27 resolve well-known `--proto-dir` imports, bound replay memory, backfill startup mocks after a cut, let you ignore a response field for one endpoint, and quiet normal-mode replay output.",
+      "summary": "3.7.28–3.7.35 add gRPC parity with HTTP. The agent now refuses to start without a control-plane token, and 0700 is enforced on ~/.keploy. Also fixes an eBPF kernel-crash risk on stop.",
       "status": "reviewed"
     },
     "locust": {
@@ -161,11 +161,12 @@
       "status": "reviewed"
     },
     "maestro": {
-      "version": "2.12.1",
-      "releaseDate": "2026-11-02T08:05:48Z",
-      "releaseUrl": "https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.12.1",
+      "version": "2.13.0",
+      "releaseDate": "2026-11-27T09:23:26Z",
+      "releaseUrl": "https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.13.0",
       "source": "github",
-      "summary": "Fixes `tapOn`/`openLink` sending a literal interpolated `appId` to the driver. Updates OkHttp to 4.12.1, which rejects eight compromised eMudhra intermediate CA certificates.",
+      "summary": "Breaking: check-syntax output and exit codes changed (summary line instead of OK, problems on stdout, missing file exits 2). Also always records video locally, and bumps log4j to 2.25.5.",
+      "breaking": true,
       "status": "reviewed"
     },
     "microcks": {
@@ -217,11 +218,11 @@
       "status": "reviewed"
     },
     "nock": {
-      "version": "15.0.6",
-      "releaseDate": "2026-11-05T23:36:42.235Z",
-      "releaseUrl": "https://github.com/nock/nock/releases/tag/v15.0.6",
+      "version": "15.0.7",
+      "releaseDate": "2026-11-28T14:16:18.230Z",
+      "releaseUrl": "https://github.com/nock/nock/releases/tag/v15.0.7",
       "source": "npm",
-      "summary": "Patch: supports `@mswjs/interceptors` 0.45 by streaming delayed bodies.",
+      "summary": "Preserves multiple Set-Cookie headers in the recorder.",
       "status": "reviewed"
     },
     "openapi-generator": {
@@ -325,11 +326,11 @@
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.34.3",
-      "releaseDate": "2026-11-27T00:03:14Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.3",
+      "version": "4.34.4",
+      "releaseDate": "2026-11-27T12:09:12Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.4",
       "source": "github",
-      "summary": "Speeds up fuzzing up to 1.9x, generates field values independently, and fixes `st replay` false-fixed cases, false positives, `--max-time`/`--seed` repeats, and DELETE of pre-existing resources.",
+      "summary": "Fixes false low_valid_rate warnings when --generation-unique-inputs skips earlier-phase duplicates, and a fuzzing bias that overused a parameter example or one known resource id.",
       "status": "reviewed"
     },
     "sentry": {
@@ -352,11 +353,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.812.1",
-      "releaseDate": "2026-11-26T13:51:28Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.812.1",
+      "version": "1.813.1",
+      "releaseDate": "2026-11-29T13:54:41Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.1",
       "source": "github",
-      "summary": "Masks sensitive values in error output, verifies installer downloads, writes config atomically with tighter permissions, and fixes C# union/form bodies and Terraform discriminated-union generation.",
+      "summary": "1.813.0–1.813.1 add Values helpers for generated enums, fix TypeScript typed error data and C# additionalProperties, and tighten CLI --jq and output-format checks. Removes quickstart --from sandbox.",
       "status": "reviewed"
     },
     "spectral": {

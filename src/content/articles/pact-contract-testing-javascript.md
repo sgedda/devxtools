@@ -10,14 +10,14 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, {
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevX Tools"
 datePublished: "2026-10-15"
-dateModified: "2026-10-15"
-tested_with: "@pact-foundation/pact 17.1.4 (pact_ffi 0.5.8, Pact Specification V4), @pact-foundation/pact-cli 18.1.2 (help output only), Vitest 5.0.5, msw 3.0.3, Express 5.3.0, Node 22.23.3; 2026-10-15"
+dateModified: "2026-11-30"
+tested_with: "@pact-foundation/pact 17.1.4 (pact_ffi 0.5.8, Pact Specification V4), @pact-foundation/pact-cli 19.0.0 (help output only, re-checked 2026-11-30), Vitest 5.0.5, msw 3.0.3, Express 5.3.0, Node 22.23.3; Pact JS tests 2026-10-15"
 tools: ["pact", "msw", "prism", "microcks", "wiremock", "spectral"]
 ---
 
 **Pact contract testing catches the moment your frontend's API mocks stop matching the real API, before it reaches production.** Your consumer's tests record the requests they make and the responses they rely on into a contract (a "pact"). The provider's CI replays that contract against the real service. This guide builds a complete TypeScript example, shows real failure output, and connects Pact to the MSW mocks your frontend already uses.
 
-> **Tested with** @pact-foundation/pact 17.1.4 (Pact Specification V4), Vitest 5.0.5, MSW 3.0.3 and Express 5.3.0 on Node 22.23.3 (2026-10-15). The consumer test, provider verification, failure output and MSW-from-pact helper all ran on our machine. We didn't run a Pact Broker or PactFlow: those commands come from the official docs and CLI help. devxtools.dev is independent and has no relationship with the Pact Foundation or SmartBear (PactFlow).
+> **Tested with** @pact-foundation/pact 17.1.4 (Pact Specification V4), Vitest 5.0.5, MSW 3.0.3 and Express 5.3.0 on Node 22.23.3 (2026-10-15). The consumer test, provider verification, failure output and MSW-from-pact helper all ran on our machine. We didn't run a Pact Broker or PactFlow: those commands come from the official docs and CLI help (re-checked against `@pact-foundation/pact-cli` 19.0.0 on 2026-11-30). devxtools.dev is independent and has no relationship with the Pact Foundation or SmartBear (PactFlow).
 
 ## TL;DR
 
@@ -243,7 +243,7 @@ That's the bug from the introduction, caught in the provider's CI with the name 
 Copying pact files between repos doesn't scale. The **Pact Broker** (open source, MIT, self-hosted) stores pacts and verification results per version and branch, and **PactFlow** (SmartBear) is the hosted, commercial version with extra features.
 
 ```bash
-# consumer CI — publish (flags from `pact-broker publish --help`, pact-cli 18.1.2)
+# consumer CI — publish (flags from `pact-broker publish --help`, pact-cli 19.0.0)
 npx pact-broker publish ./pacts \
   --broker-base-url "$PACT_BROKER_BASE_URL" \
   --consumer-app-version "$GIT_SHA" --branch "$GIT_BRANCH"
@@ -254,6 +254,8 @@ npx pact-broker can-i-deploy --pacticipant web-app --version "$GIT_SHA" --to-env
 # after deploying
 npx pact-broker record-deployment --pacticipant web-app --version "$GIT_SHA" --environment production
 ```
+
+In `@pact-foundation/pact-cli` 19.0.0 the hyphenated `pact-broker` command still works and prints a deprecation notice recommending `pact broker`. The flags above are still listed in the 19.0.0 help.
 
 `can-i-deploy` exits 0 or 1 depending on whether that version has successful verifications with the versions currently in the target environment, so it can gate a deploy directly. In the provider, point the `Verifier` at the broker (`pactBrokerUrl`, `consumerVersionSelectors`, `publishVerificationResult: true`, `providerVersion`, `providerVersionBranch`) instead of `pactUrls`. Broker **webhooks** can trigger the provider build when a consumer publishes a changed pact. We didn't run a broker for this page.
 
@@ -361,7 +363,7 @@ All accessed 2026-10-15.
 - Pact JS repository and npm package (17.1.4, engines node >=22, MIT): https://github.com/pact-foundation/pact-js · https://www.npmjs.com/package/@pact-foundation/pact
 - can-i-deploy: https://docs.pact.io/pact_broker/can_i_deploy
 - Pact Broker (MIT): https://github.com/pact-foundation/pact_broker
-- Pact CLI (`@pact-foundation/pact-cli` 18.1.2; `pact-broker publish` / `can-i-deploy` help output)
+- Pact CLI (`@pact-foundation/pact-cli` 19.0.0; `pact-broker publish` / `can-i-deploy` / `record-deployment` help output, re-checked 2026-11-30)
 - PactFlow pricing: https://pactflow.io/pricing/; bi-directional contract testing: https://pactflow.io/bi-directional-contract-testing/; MSW adapter: https://www.npmjs.com/package/@pactflow/pact-msw-adapter
 - Spring Cloud Contract: https://spring.io/projects/spring-cloud-contract
 - MSW docs: https://mswjs.io/docs/
