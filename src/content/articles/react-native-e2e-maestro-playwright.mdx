@@ -105,7 +105,7 @@ export function createApi(scenario: Scenario): Api {
 - **Scenarios.** There are three: `default`, `empty-catalog` (no products) and `payment-declined` (checkout returns 402, "Your card was declined. Nothing was charged."). Wrong password isn't a scenario: `login` returns 401 for any wrong credentials.
 - **Choosing one.** `src/scenario.ts` reads `?mockScenario=` on web and the `mockScenario` launch argument on native. Otherwise it uses `EXPO_PUBLIC_SCENARIO`, then `default`. Expo Go doesn't link the launch-arguments module, so it gets the fallback.
 
-The sample hand-codes each scenario's responses in `backend.ts`. With record/replay such as Mockifyer, you record each scenario once from real responses instead, and a Maestro launch argument (`launchApp` with `arguments: { scenario: payment-declined }`) selects which recording to replay. That needs the optional `react-native-launch-arguments` package and a native build, not Expo Go.
+The sample hand-codes each scenario's responses in `backend.ts`. With record/replay such as Mockifyer, you record each scenario once from real responses instead. Mockifyer's React Native setup reads a `scenario` launch argument (via the optional `react-native-launch-arguments`) to choose which recorded set to replay; we haven't verified that end to end on a device yet. In Maestro that's `launchApp` with `arguments: { scenario: payment-declined }`, and it needs a native build, not Expo Go.
 
 Expo [inlines `EXPO_PUBLIC_` values at build time](https://docs.expo.dev/guides/environment-variables/), so switching modes means a new web export or APK.
 
