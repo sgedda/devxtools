@@ -11,7 +11,7 @@ author: "DevXTools"
 datePublished: "2026-11-30"
 dateModified: "2026-11-30"
 tools: ["playwright", "postman", "mockoon", "k6", "appium", "mockifyer"]
-affiliation: "**Disclosure:** Mockifyer, listed last below, is built by Sebastian Gedda, who runs devxtools.dev. Sebastian also uses Grok Bot, one of the agents mentioned on this page. No vendor paid for a place on this page, and the order is not a ranking."
+affiliation: "**Disclosure:** Mockifyer, listed last below, is built by Sebastian Gedda, who runs devxtools.dev. Otherwise devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links. The order is not a ranking."
 ---
 
 > **Facts checked on 30 Nov 2026** against each server's official repo, docs, npm package or release page. Versions move fast, so pin one and check the changelog before you upgrade. We read the docs and source for this page; we haven't run every server end to end.
@@ -49,7 +49,7 @@ Playwright MCP gives an agent a browser and describes the page as an accessibili
 
 **Good for:** exploring a staging build, reproducing a bug, or generating locators for a test you'll commit.
 
-**Limits:** the browser opens headed by default and keeps a persistent profile, including cookies, between sessions. Use `--isolated` for throwaway sessions. Playwright's own README says `--allowed-origins` and `--blocked-origins` are not a security boundary. Playwright also recommends its CLI over MCP for coding agents working in large codebases, because the CLI uses fewer tokens. Keep your committed [Playwright Test](/tools/playwright/) suite as the source of truth; see [mocking APIs in Playwright](/guides/mock-api-playwright/) for `page.route` patterns.
+**Limits:** the browser opens headed by default and keeps a persistent profile, including cookies, between sessions. Use `--isolated` for throwaway sessions. Playwright's own README says `--allowed-origins` and `--blocked-origins` are not a security boundary. Playwright also recommends its CLI over MCP for coding agents working in large codebases, because the CLI uses fewer tokens. Keep your committed [Playwright Test](/tools/playwright/) suite as the source of truth; see [mocking APIs in Playwright](/guides/mock-api-playwright/) for `page.route` patterns. For flags, security settings and the Playwright Test Agents, see [Playwright MCP setup for test agents](/guides/playwright-mcp/).
 
 ## Postman MCP: collections, specs and mocks in your workspace
 
@@ -118,7 +118,7 @@ Two different things show up under "MCP testing":
 
 ## Which agent runs these servers?
 
-Any MCP client can: an IDE agent, a coding agent, or an always-on agent. If you're choosing between two always-on agents that both support MCP, see [Grok Bot vs Hermes Agent](/comparisons/grok-bot-vs-hermes-agent/). The main thing to check is where the agent runs. A stdio server starts on the agent's machine, so `localhost` means that machine, not necessarily your laptop.
+Any MCP client can: an IDE agent, a coding agent, or an always-on agent. If you're choosing between two always-on agents that both support MCP, see [Grok Bot vs Hermes Agent](/comparisons/grok-bot-vs-hermes-agent/). For how coding agents and always-on agents fit into a test workflow, see [using AI agents in API and E2E testing](/guides/ai-agents-for-testing/). The main thing to check is where the agent runs. A stdio server starts on the agent's machine, so `localhost` means that machine, not necessarily your laptop.
 
 ## FAQ
 

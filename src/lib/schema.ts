@@ -68,6 +68,12 @@ export const ToolSchema = z.object({
   releaseRepo: z.string().url().optional(), // GitHub repo whose releases are tracked instead of npm/PyPI/repo
   releaseLabel: z.string().optional(), // Label for the tracked release, e.g. "Sentry self-hosted"
   changelogUrl: z.string().url().optional(), // Release-notes URL template: {version}, {versionDashed}
+  mcp: z.object({ // Short, dated MCP subsection on the tool page; links to /guides/mcp-servers-api-testing/
+    text: z.string(), // Inline markdown (links, `code`, **bold**)
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // Date the facts were checked
+    sourceUrl: z.string().url(), // Official repo or docs page for the MCP server
+    sourceLabel: z.string(),
+  }).optional(),
 }).refine(
   (data) => data.languageAgnostic ? true : data.languages.length > 0,
   { message: 'languages array must have at least one item unless languageAgnostic is true' }

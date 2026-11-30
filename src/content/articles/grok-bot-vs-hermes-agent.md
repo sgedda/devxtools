@@ -10,7 +10,7 @@ schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevXTools"
 datePublished: "2026-11-30"
 dateModified: "2026-11-30"
-affiliation: "**Disclosure:** Sebastian Gedda, who runs devxtools.dev, uses Grok Bot for his own work, including research and drafting for this site. Read this page with that in mind. Every fact below links to an official SpaceXSI or Nous Research page, and we say where Hermes Agent is the better fit."
+affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
 
 > **Facts checked on 30 Nov 2026** against official docs, pricing pages, GitHub and release notes only. Both products change every week, so check prices and plan names again before you buy. We haven't run Hermes Agent for this page; its details come from Nous Research's docs and repo.
@@ -72,7 +72,7 @@ The real differences for API and test work:
 
 - **Where the commands run.** Hermes Agent runs `npm test` or `k6 run` where you installed it, which can be next to your local services. Grok Bot runs them on its cloud computer, so a mock server on `localhost` there is not your laptop's `localhost`. Grok Bot can run commands on your desktop only if you turn that on.
 - **Secrets.** Hermes Agent reads keys from your config and filters environment variables passed to MCP subprocesses. Grok Bot asks for API keys through a secret card and keeps logins in Vault. Either way, don't hand an agent production write access.
-- **CI is still the judge.** Neither agent replaces a deterministic suite. Let the agent write or fix [Playwright](/tools/playwright/) tests or [Postman](/tools/postman/) collections, then let CI decide.
+- **CI is still the judge.** Neither agent replaces a deterministic suite. Let the agent write or fix [Playwright](/tools/playwright/) tests or [Postman](/tools/postman/) collections, then let CI decide. See [using AI agents in API and E2E testing](/guides/ai-agents-for-testing/) for patterns that keep this safe.
 
 ## Choose Hermes Agent if
 

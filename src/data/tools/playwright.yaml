@@ -29,3 +29,8 @@ npmPackage: playwright
 weeklyDownloads: 113562399
 lastChecked: 2026-11-24
 isOpenSource: true
+mcp:
+  text: "Microsoft publishes Playwright MCP (`@playwright/mcp`, Apache-2.0, 0.0.86 on 2026-11-30). It lets an AI agent drive a real browser through accessibility snapshots, with opt-in tools for route mocking and test assertions. It is not a security boundary, and Microsoft suggests the Playwright CLI for coding agents in large codebases. See [Playwright MCP setup for test agents](/guides/playwright-mcp/)."
+  checked: "2026-11-30"
+  sourceUrl: https://playwright.dev/mcp/introduction
+  sourceLabel: "playwright.dev/mcp"
