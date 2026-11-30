@@ -54,6 +54,11 @@ const guides: Array<{ title: string; url: string; tools: string[] }> = [
     tools: ["pact"]
   },
   {
+    title: "MCP Servers for API Testing and Mocking",
+    url: "/guides/mcp-servers-api-testing/",
+    tools: ["playwright", "postman", "mockoon", "k6", "appium", "mockifyer"]
+  },
+  {
     title: "Keploy and Mockifyer: When to Use Which",
     url: "/guides/keploy-and-mockifyer/",
     tools: ["keploy", "mockifyer"]
