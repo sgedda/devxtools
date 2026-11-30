@@ -12,7 +12,7 @@ const jsonLd = {
       "description": "Postman alternatives, updated Nov 2026: Bruno, Hoppscotch, Insomnia, Yaak and more, compared by Git storage, offline use, CI, mocks and price.",
       "url": "https://devxtools.dev/api-development/postman-alternatives/",
       "datePublished": "2026-10-15",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-11-30",
       "author": {
         "@type": "Organization",
         "name": "DevXTools"
@@ -87,7 +87,7 @@ const jsonLd = {
           "name": "What replaces Postman mock servers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mockoon, WireMock and Prism are the common standalone replacements, and MSW covers frontend tests. Bruno (beta), Insomnia, Hoppscotch's paid plan and Apidog also have built-in mocking."
+            "text": "Mockoon, WireMock and Prism are the common standalone replacements, and MSW covers frontend tests. Bruno (beta), Insomnia, Hoppscotch's Business plan and Apidog also have built-in mocking."
           }
         }
       ]
@@ -130,7 +130,7 @@ const jsonLd = {
         </ul>
       </div>
 
-      <p class="text-sm text-zinc-600 dark:text-zinc-400"><strong>How we test.</strong> devxtools.dev is independent. We have no affiliate links and no commercial relationship with any vendor on this page. Prices and plans were checked on each vendor's official pricing page on <strong>2026-10-15</strong>. The Bruno CLI snippets were re-run on Linux on 2026-11-11 against a local test API with Bru CLI 4.3.0 on Node 20.20.2 and Node 22.23.4. Newman 6.2.3 was run on 2026-10-15 on Node 20.19. Other CLI commands come from each vendor's docs and are labelled that way. Where we quote a vendor's own comparison page, we call it a vendor claim.</p>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400"><strong>How we test.</strong> devxtools.dev is independent. We have no affiliate links and no commercial relationship with any vendor on this page. Prices and plans were checked on each vendor's official pricing page on <strong>2026-10-15</strong>. Hoppscotch cloud and self-host pricing was rechecked on <strong>2026-11-30</strong> after v2026.11.0. The Bruno CLI snippets were re-run on Linux on 2026-11-11 against a local test API with Bru CLI 4.3.0 on Node 20.20.2 and Node 22.23.4. Newman 6.2.3 was run on 2026-10-15 on Node 20.19. Other CLI commands come from each vendor's docs and are labelled that way. Where we quote a vendor's own comparison page, we call it a vendor claim.</p>
 
       <h2 id="why-developers-look-for-postman-alternatives">Why developers look for Postman alternatives</h2>
 
@@ -157,7 +157,7 @@ const jsonLd = {
         <li><strong>Licence and price,</strong> from official pages, dated.</li>
       </ol>
 
-      <p>Feature lists come from each vendor's pricing page or docs as of 2026-10-15 (Thunder Client rechecked on 2026-11-23 after v3.2.6). "Not listed" means we didn't find the feature on an official page. It doesn't prove the feature is missing.</p>
+      <p>Feature lists come from each vendor's pricing page or docs as of 2026-10-15 (Thunder Client rechecked on 2026-11-23 after v3.2.6; Hoppscotch rechecked on 2026-11-30 after v2026.11.0). "Not listed" means we didn't find the feature on an official page. It doesn't prove the feature is missing.</p>
 
       <h2 id="postman-alternatives-at-a-glance">Postman alternatives at a glance</h2>
 
@@ -204,8 +204,8 @@ const jsonLd = {
               <td>Yes (web app)</td>
               <td>REST, GraphQL, realtime</td>
               <td>Hoppscotch CLI (alpha)</td>
-              <td>"API mocking" on the $6 plan</td>
-              <td>$6 and $11 /user/mo (annual, cloud)</td>
+              <td>"API mocking" on the Business plan</td>
+              <td>Business $8/user/mo monthly or $72/yr ($6/mo annual); Enterprise $14 monthly or $132/yr ($11/mo annual) (cloud, 2026-11-30)</td>
             </tr>
             <tr>
               <td><strong><a href="/tools/insomnia/">Insomnia</a></strong></td>
@@ -273,7 +273,7 @@ const jsonLd = {
       </div>
       <p class="dx-table__hint" aria-hidden="true">Swipe the table left to see all columns.</p>
 
-      <p class="text-sm text-zinc-600 dark:text-zinc-400">Licences come from each project's GitHub repository. Prices come from the official pricing pages linked in the sources. All were checked on 2026-10-15.</p>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400">Licences come from each project's GitHub repository. Prices come from the official pricing pages linked in the sources. All were checked on 2026-10-15, except Hoppscotch, which was rechecked on 2026-11-30.</p>
 
       <h2 id="the-alternatives">The alternatives</h2>
 
@@ -297,12 +297,12 @@ const jsonLd = {
       <p><strong>Best for:</strong> a fast client that runs in the browser, and teams that want to self-host.</p>
 
       <ul>
-        <li><strong>Storage:</strong> a personal workspace on the free plan. Team workspaces with real-time collaboration start on the $6 plan. Use the cloud version or self-host the Community Edition.</li>
+        <li><strong>Storage:</strong> a personal workspace on the free plan. Shared workspaces now require a Business or Enterprise organization (Hoppscotch 2026.11.0, 23 November 2026). Team workspaces with real-time collaboration are on the Business and Enterprise plans. Use the cloud version or self-host the Community Edition.</li>
         <li><strong>CI:</strong> the Hoppscotch CLI is labelled <strong>alpha</strong> in its docs. Install it with <code>npm i -g @hoppscotch/cli</code>, then run <code>hopp test collection.json --env env.json</code>. The docs list JUnit report output.</li>
         <li><strong>Import from Postman:</strong> the importer accepts Postman Collection v2.0/v2.1 and Postman environments. Script import is <strong>experimental and opt-in</strong> (from v2025.10.0). Hoppscotch lists <code>pm.visualizer</code>, <code>pm.collectionVariables</code>, <code>pm.iterationData</code>, <code>setNextRequest</code> and <code>require</code> as unsupported, and advanced auth settings aren't imported.</li>
-        <li><strong>Mocks:</strong> "API mocking" is listed on the $6/user plan.</li>
+        <li><strong>Mocks:</strong> "API mocking" is listed on the Business plan.</li>
         <li><strong>Licence:</strong> MIT.</li>
-        <li><strong>Pricing (2026-10-15, cloud):</strong> $0. Business $6/user/month and Enterprise $11/user/month (SSO, SCIM, audit logs), billed annually.</li>
+        <li><strong>Pricing (2026-11-30, cloud):</strong> Free $0. Business $8 per user/month when billed monthly, or $72 per user/year ($6/month on annual billing). Enterprise $14 per user/month when billed monthly, or $132 per user/year ($11/month on annual billing). SSO, SCIM and audit logs are on Enterprise. Self-Host Enterprise is $19 per user/month billed monthly, or $190 per user/year.</li>
       </ul>
 
       <h3 id="insomnia">Insomnia</h3>
@@ -546,7 +546,7 @@ Accept: application/json`}</code></pre>
       <p>Yes. Both document importing exported Postman collections. Environments are exported and imported separately, and scripts using the <code>pm.*</code> API may need manual fixes.</p>
 
       <h3>What replaces Postman mock servers?</h3>
-      <p>Mockoon, WireMock and Prism are the common standalone replacements, and MSW covers frontend tests. Bruno (beta), Insomnia, Hoppscotch's paid plan and Apidog also have built-in mocking.</p>
+      <p>Mockoon, WireMock and Prism are the common standalone replacements, and MSW covers frontend tests. Bruno (beta), Insomnia, Hoppscotch's Business plan and Apidog also have built-in mocking.</p>
 
       <hr />
 
@@ -559,7 +559,7 @@ Accept: application/json`}</code></pre>
         <li>Postman CLI collection runs: https://learning.postman.com/docs/postman-cli/postman-cli-collections.mdx</li>
         <li>Newman (Apache-2.0, 6.2.3): https://github.com/postmanlabs/newman</li>
         <li>Bruno pricing: https://www.usebruno.com/pricing · docs: https://docs.usebruno.com/ (OpenCollection YAML, Postman migration, Bru CLI run/reports, mock servers, GitHub Action) · licence: https://github.com/usebruno/bruno</li>
-        <li>Hoppscotch pricing: https://hoppscotch.com/pricing · CLI: https://docs.hoppscotch.io/documentation/clients/cli/overview · import: https://docs.hoppscotch.io/documentation/features/importer · licence: https://github.com/hoppscotch/hoppscotch</li>
+        <li>Hoppscotch pricing (rechecked 2026-11-30): https://hoppscotch.com/pricing · v2026.11.0 release notes (23 November 2026): https://hoppscotch.com/releases/release-notes-v2026-11-0 · CLI: https://docs.hoppscotch.io/documentation/clients/cli/overview · import: https://docs.hoppscotch.io/documentation/features/importer · licence: https://github.com/hoppscotch/hoppscotch</li>
         <li>Insomnia pricing: https://insomnia.rest/pricing · Inso CLI: https://developer.konghq.com/inso-cli/ · licence: https://github.com/Kong/insomnia</li>
         <li>HTTPie: https://github.com/httpie/cli · https://httpie.io/desktop</li>
         <li>Yaak: https://yaak.app/ · https://yaak.app/pricing · https://github.com/mountain-loop/yaak</li>
@@ -570,7 +570,7 @@ Accept: application/json`}</code></pre>
         <li>Our CLI runs: Bru CLI 4.3.0 (Node 20.20.2 and 22.23.4, 2026-11-11), Newman 6.2.3 (Node 20.19.2, 2026-10-15), prism-cli 5.16.0 (requires Node 24.18+); Linux</li>
       </ul>
 
-      <p class="text-sm text-zinc-600 dark:text-zinc-400">Vendor comparison pages (postman.com/alternatives, usebruno.com/compare, Apidog's blog) were treated as vendor claims and not used as sources. <em>Last updated 2026-11-23.</em></p>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400">Vendor comparison pages (postman.com/alternatives, usebruno.com/compare, Apidog's blog) were treated as vendor claims and not used as sources. <em>Last updated 2026-11-30.</em></p>
       </div>
 
       <NewsletterSignup variant="article" />
