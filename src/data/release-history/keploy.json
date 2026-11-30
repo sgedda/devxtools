@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.7.35",
+    "releaseDate": "2026-11-30T06:56:53Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.35",
+    "source": "github",
+    "summary": "3.7.28–3.7.35 add gRPC parity with HTTP. The agent now refuses to start without a control-plane token, and 0700 is enforced on ~/.keploy. Also fixes an eBPF kernel-crash risk on stop.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.7.27",
     "releaseDate": "2026-11-27T03:04:11Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.27",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T07:27:06.641Z",
+  "lastUpdated": "2026-11-30T18:53:16.855Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -16,6 +16,13 @@
       "source": "npm",
       "status": "draft"
     },
+    "aws-emulator": {
+      "version": "1.0.918",
+      "releaseDate": "2026-11-30T13:16:37Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.918",
+      "source": "github",
+      "status": "draft"
+    },
     "bruno": {
       "version": "4.4.0",
       "releaseDate": "2026-11-24T17:37:49Z",
@@ -29,6 +36,13 @@
       "releaseDate": "2025-05-18T21:03:07.856Z",
       "releaseUrl": "https://www.npmjs.com/package/chance/v/1.1.13",
       "source": "npm",
+      "status": "draft"
+    },
+    "cloudflare-forge": {
+      "version": "0.4.0",
+      "releaseDate": "2026-11-30T15:06:10Z",
+      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.4.0",
+      "source": "github",
       "status": "draft"
     },
     "cypress": {
@@ -91,12 +105,11 @@
       "status": "reviewed"
     },
     "hoppscotch": {
-      "version": "2026.11.0",
-      "releaseDate": "2026-11-23T12:26:22Z",
-      "releaseUrl": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.0",
+      "version": "2026.11.1",
+      "releaseDate": "2026-11-30T11:15:27Z",
+      "releaseUrl": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
       "source": "github",
-      "summary": "Adds Free, Business and Enterprise Cloud plans; shared workspaces require a paid organization. Workspace owners can export and migrate. Adds platform hooks for workspace overlays and team creation.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "hoverfly": {
       "version": "1.12.18",
@@ -144,12 +157,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.7.35",
-      "releaseDate": "2026-11-30T06:56:53Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.35",
+      "version": "3.7.38",
+      "releaseDate": "2026-11-30T14:46:25Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.38",
       "source": "github",
-      "summary": "3.7.28–3.7.35 add gRPC parity with HTTP. The agent now refuses to start without a control-plane token, and 0700 is enforced on ~/.keploy. Also fixes an eBPF kernel-crash risk on stop.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "locust": {
       "version": "2.47.0",
@@ -199,6 +211,13 @@
       "source": "npm",
       "summary": "Mockoon Pro, the self-hosted collaboration and deployment server, leaves beta and adds workspaces for multiple teams, mixed local and SSO sign-in, and role changes in the admin portal.",
       "status": "reviewed"
+    },
+    "mockserver": {
+      "version": "9.4.0",
+      "releaseDate": "2026-11-20T09:44:58Z",
+      "releaseUrl": "https://github.com/mock-server/mockserver-monorepo/releases/tag/mockserver-9.4.0",
+      "source": "github",
+      "status": "draft"
     },
     "mountebank": {
       "version": "2.10.0",
@@ -302,28 +321,26 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.84.0",
-      "releaseDate": "2026-11-26T14:10:04.179Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.84.0",
+      "version": "2.86.0",
+      "releaseDate": "2026-11-30T15:45:32.094Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.86.0",
       "source": "npm",
-      "summary": "Adds OAuth2 `clientCredentials` and `password` flows to Respect `x-security`, and fixes Respect, `drift` and `proxy` stack overflows on large discriminators and recursive schemas.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.0",
       "releaseDate": "2026-11-24T13:44:37.134Z",
-      "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.0",
+      "releaseUrl": "https://github.com/callstackincubator/rozenite/releases/tag/v2.8.0",
       "source": "npm",
       "summary": "The 2.8.0 changelog for the `rozenite` package lists only dependency version bumps and no user-facing notes. There is no GitHub release or tag for 2.8.0.",
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.85.0",
-      "releaseDate": "2026-11-26T17:13:41.872Z",
+      "version": "1.86.0",
+      "releaseDate": "2026-11-30T13:02:25.087Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Adds `httpClients` to configure available HTTP clients, switches defaults to system fonts and stops loading Inter and JetBrains Mono, and adds property `x-badges` plus response-description search.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "schemathesis": {
       "version": "4.34.4",
