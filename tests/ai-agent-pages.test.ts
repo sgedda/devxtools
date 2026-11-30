@@ -157,3 +157,18 @@ describe('cross-page leftovers', () => {
     expect(agentsForTesting.content).toContain('](/tools/playwright/)');
   });
 });
+
+describe('editor tweaks', () => {
+  it('gives the Playwright MCP guide the same editorial note as the comparison', () => {
+    expect(playwrightMcp.data.affiliation).toBe(`**Editorial note:** ${EDITORIAL_NOTE}`);
+  });
+
+  it('opens the comparison with Hermes Agent named first', () => {
+    const firstPara = comparison.content.split('\n').find(l => l.startsWith('**'));
+    expect(firstPara).toMatch(/^\*\*Hermes Agent and Grok Bot/);
+  });
+
+  it('dates the k6 MCP release instead of implying it is new', () => {
+    expect(mcpGuide.content).toMatch(/v0\.7\.0 \(released 5 Oct 2026/);
+  });
+});

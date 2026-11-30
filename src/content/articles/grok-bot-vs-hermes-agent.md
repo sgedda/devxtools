@@ -15,15 +15,15 @@ affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid f
 
 > **Facts checked on 30 Nov 2026** against official docs, pricing pages, GitHub and release notes only. Both products change every week, so check prices and plan names again before you buy. We haven't run Hermes Agent for this page; its details come from Nous Research's docs and repo.
 
-**Grok Bot and Hermes Agent are both always-on AI agents with memory, skills, schedules and MCP support, but they make opposite choices about who runs the machine.** [Hermes Agent](https://hermes-agent.nousresearch.com/docs) from Nous Research is MIT-licensed software you install on your own laptop, server or sandbox (or pay Nous to host), with the model you choose. [Grok Bot](https://docs.x.ai/grok-bot/overview) from SpaceXSI is a hosted service: your Bots share a cloud computer that SpaceXSI runs, and the service picks the model for each task.
+**Hermes Agent and Grok Bot are both always-on AI agents with memory, skills, schedules and MCP support, but they make opposite choices about who runs the machine.** [Hermes Agent](https://hermes-agent.nousresearch.com/docs) from Nous Research is MIT-licensed software you install on your own laptop, server or sandbox (or pay Nous to host), with the model you choose. [Grok Bot](https://docs.x.ai/grok-bot/overview) from SpaceXSI is a hosted service: your Bots share a cloud computer that SpaceXSI runs, and the service picks the model for each task.
 
 ## Which Hermes, and Grok Bot vs the Grok chat app
 
 Search results mix up four products, so to be clear:
 
 - **Hermes Agent** (this page) is Nous Research's agent: [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent).
-- **Hermes the JavaScript engine** is Meta's engine for React Native ([React Native docs](https://reactnative.dev/docs/hermes)). It has nothing to do with agents. Our [React Native guides](/guides/mock-api-react-native/) mean this one.
-- **Hermes models** (for example [Hermes 4](https://huggingface.co/NousResearch/Hermes-4-405B)) are Nous Research's open-weight LLMs. Hermes Agent isn't tied to them.
+- **Hermes the JavaScript engine** is an open-source JavaScript engine optimized for React Native and used by default in React Native apps ([React Native docs](https://reactnative.dev/docs/hermes)). Its source lives in the MIT-licensed [meta/hermes](https://github.com/meta/hermes) repo. It has nothing to do with agents. Our [React Native guides](/guides/mock-api-react-native/) mean this one.
+- **Hermes models** are Nous Research's LLMs. For example, [Hermes 4 405B](https://huggingface.co/NousResearch/Hermes-4-405B) is fine-tuned from Llama 3.1 405B, and its weights are published on Hugging Face under the Llama 3 licence, per its model card. Hermes Agent isn't tied to them.
 - **Grok Bot** is not the Grok chat app. SpaceXSI's own [FAQ](https://docs.x.ai/grok-bot/faq) says they are two different apps, and Grok Bot signs in with a Cursor account.
 
 ## What each one is
@@ -108,7 +108,7 @@ No. SpaceXSI's FAQ says Grok, the chat app, and Grok Bot are two different apps.
 
 ### Is Hermes Agent the same as the Hermes JavaScript engine?
 
-No. Hermes Agent is Nous Research's AI agent. Hermes the JavaScript engine is Meta's engine for React Native. Nous Research's Hermes models are a third, separate product.
+No. Hermes Agent is Nous Research's AI agent. Hermes the JavaScript engine is an open-source engine optimized for React Native, maintained in the meta/hermes repo. Nous Research's Hermes models are a third, separate product.
 
 ### Is Hermes Agent free?
 

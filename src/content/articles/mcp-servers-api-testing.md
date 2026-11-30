@@ -31,7 +31,7 @@ For test tooling, the benefit is that each tool says exactly what it does and wh
 | [Playwright MCP](https://playwright.dev/mcp/introduction) | A real browser: navigate, click, fill forms, mock routes, assert text | Local (stdio), or HTTP with `--port` | Microsoft ([repo](https://github.com/microsoft/playwright-mcp)) | Apache-2.0 | `@playwright/mcp` 0.0.86 |
 | [Postman MCP](https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/overview) | Your Postman workspaces, collections, specs, environments, mocks and monitors | Remote (HTTPS) or local (stdio) | Postman ([repo](https://github.com/postmanlabs/postman-mcp-server)) | Apache-2.0 | 2.15.0 |
 | [Mockoon CLI `mcp`](https://github.com/mockoon/mockoon/blob/main/packages/cli/README.md#mcp-command) | Starts, stops and lists local Mockoon mock servers | Local (stdio) | Mockoon ([repo](https://github.com/mockoon/mockoon)) | MIT | `@mockoon/cli` 9.10.0 |
-| [k6 MCP](https://github.com/grafana/mcp-k6) | Validates and runs k6 scripts, browses k6 docs | Local (stdio or Docker) | Grafana Labs | AGPL-3.0 | v0.7.0, marked experimental |
+| [k6 MCP](https://github.com/grafana/mcp-k6) | Validates and runs k6 scripts, browses k6 docs | Local (stdio or Docker) | Grafana Labs | AGPL-3.0 | v0.7.0 (released 5 Oct 2026, still the latest on 30 Nov 2026), marked experimental |
 | [Appium MCP](https://github.com/appium/appium-mcp) | Android and iOS sessions on emulators, simulators and real devices | Local, or attached to a remote Appium server | Appium | Apache-2.0 | `appium-mcp` 2.1.2 |
 | [Mockifyer MCP](https://github.com/sgedda/mockifyer/tree/main/packages/mockifyer-mcp) (disclosed) | Reads recorded mocks and switches scenarios through the Mockifyer dashboard | Local (stdio) | Sebastian Gedda | MIT | `@sgedda/mockifyer-mcp` 0.1.5 |
 
@@ -64,7 +64,7 @@ Mockoon CLI 9.10.0 includes an `mcp` command. Run `mockoon-cli mcp` and it print
 
 ## k6 MCP: validate and run load tests
 
-Grafana's k6 MCP server is written in Go and marked **experimental** in its README. Its tools are `validate_script`, which runs a script with 1 VU and 1 iteration to catch errors, `run_script` with optional VU, duration and iteration overrides, and `list_sections` / `get_documentation` for the k6 docs. It also ships a `generate_script` prompt. The recommended install is the `grafana/mcp-k6` Docker image; Homebrew, Linux packages and a Go build are also documented.
+Grafana's k6 MCP server is written in Go and marked **experimental** in its README. Its latest release on 30 Nov 2026 was [v0.7.0](https://github.com/grafana/mcp-k6/releases/tag/v0.7.0), published on 5 Oct 2026. Its tools are `validate_script`, which runs a script with 1 VU and 1 iteration to catch errors, `run_script` with optional VU, duration and iteration overrides, and `list_sections` / `get_documentation` for the k6 docs. It also ships a `generate_script` prompt. The recommended install is the `grafana/mcp-k6` Docker image; Homebrew, Linux packages and a Go build are also documented.
 
 **Good for:** having an agent write a k6 script, check that it runs, and fix it before a human reviews the thresholds.
 
@@ -76,7 +76,7 @@ The Appium project's MCP server creates Android (UiAutomator2) and iOS (XCUITest
 
 **Good for:** exploring a mobile build or drafting the first version of a UI test.
 
-**Limits:** you still need the toolchains: Node, a JDK, the Android SDK and, for iOS, Xcode on macOS. On disconnect it deletes the Appium sessions it created by default. If your mobile tests use Maestro instead, see our [React Native E2E guide](/guides/react-native-e2e-maestro-playwright/).
+**Limits:** you still need the toolchains: Node.js 22 or newer (the README lists 22.23.4+, 24.22.1+ or 26.12.1+), a JDK, the Android SDK and, for iOS, Xcode on macOS. On disconnect it deletes the Appium sessions it created by default. If your mobile tests use Maestro instead, see our [React Native E2E guide](/guides/react-native-e2e-maestro-playwright/).
 
 ## Mockifyer MCP (disclosed: built by the site owner)
 

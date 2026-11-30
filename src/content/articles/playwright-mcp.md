@@ -11,6 +11,7 @@ author: "DevXTools"
 datePublished: "2026-11-30"
 dateModified: "2026-11-30"
 tools: ["playwright", "msw", "postman", "mockoon"]
+affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
 
 > **Facts checked on 30 Nov 2026** against [playwright.dev](https://playwright.dev/mcp/introduction), the [microsoft/playwright-mcp README](https://github.com/microsoft/playwright-mcp) and npm. `@playwright/mcp` was at 0.0.86 (released 18 Nov 2026) and Playwright at 1.65.1. The setup below follows the official docs; we haven't benchmarked it. devxtools.dev is independent and has no relationship with Microsoft.
