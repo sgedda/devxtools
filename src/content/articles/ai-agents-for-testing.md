@@ -42,7 +42,7 @@ For testing, the split matters because of **where commands run**. A coding agent
 
 The agent writes test files; you review and commit them. This is the most useful pattern and the easiest to keep safe, because the output is code you can read.
 
-- **E2E:** Playwright ships three [Playwright Test Agents](https://playwright.dev/docs/test-agents): a planner that writes a Markdown test plan, a generator that turns it into Playwright tests, and a healer that repairs failing tests. Set them up with `npx playwright init-agents --loop=claude` (or `vscode`, `codex`, `opencode`).
+- **E2E:** [Playwright](/tools/playwright/) ships three [Playwright Test Agents](https://playwright.dev/docs/test-agents): a planner that writes a Markdown test plan, a generator that turns it into Playwright tests, and a healer that repairs failing tests. Set them up with `npx playwright init-agents --loop=claude` (or `vscode`, `codex`, `opencode`).
 - **API:** ask the agent for request-level tests against your OpenAPI spec or a [Postman](/tools/postman/) collection. Give it the spec, not production traffic.
 - **Load:** ask for a [k6](/tools/k6/) script with thresholds, then check the numbers yourself. An agent can't know your latency budget.
 

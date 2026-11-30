@@ -112,3 +112,48 @@ describe('ai-agents-for-testing', () => {
     expect(items.slice(0, -1).some(i => i.includes('Mockifyer'))).toBe(false);
   });
 });
+
+// Markdown smart punctuation turns a bare "--flag" into an en/em dash, so CLI flags must sit in
+// `code` (or a fenced block). Strip fences and inline code, then look for any leftover "--".
+const proseOnly = (content: string) =>
+  content
+    .replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '')
+    .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|?\s*$/gm, '') // table separator rows and --- rules
+    .replace(/`[^`\n]+`/g, '');
+
+describe.each([
+  ['grok-bot-vs-hermes-agent', comparison],
+  ['mcp-servers-api-testing', mcpGuide],
+  ['playwright-mcp', playwrightMcp],
+  ['ai-agents-for-testing', agentsForTesting],
+])('%s punctuation', (_name, { content }) => {
+  it('has no double hyphen outside code (it would render as a dash)', () => {
+    expect(proseOnly(content)).not.toMatch(/--/);
+  });
+});
+
+describe('cross-page leftovers', () => {
+  it('has no "uses Grok Bot" / site-owner usage line on the /comparisons/ index or the new pages', () => {
+    const index = readFileSync(join(process.cwd(), 'src/pages/comparisons/index.astro'), 'utf-8');
+    const all = [index, comparison.content, mcpGuide.content, playwrightMcp.content, agentsForTesting.content,
+      comparison.data.affiliation, mcpGuide.data.affiliation, agentsForTesting.data.affiliation].join('\n');
+    expect(all).not.toMatch(/uses Grok Bot|owner uses|maintainer uses/i);
+  });
+
+  it('keeps the FAQ JSON-LD flags literal (no dashes) in the Playwright MCP guide', () => {
+    const answers = extractFaq(playwrightMcp.content).map(f => f.answer).join(' ');
+    expect(answers).toContain('--port');
+    expect(answers).toContain('--caps=network');
+    expect(answers).not.toMatch(/[\u2013\u2014](port|caps)/);
+  });
+
+  it('has no @playwright/mcp@latest install snippet in the MCP hub, and links to the setup guide', () => {
+    const fences = mcpGuide.content.match(/^```[\s\S]*?^```/gm) ?? [];
+    expect(fences.some(f => f.includes('@playwright/mcp'))).toBe(false);
+    expect(mcpGuide.content).toContain('](/guides/playwright-mcp/)');
+  });
+
+  it('links the AI-agents guide to the Playwright tool page', () => {
+    expect(agentsForTesting.content).toContain('](/tools/playwright/)');
+  });
+});

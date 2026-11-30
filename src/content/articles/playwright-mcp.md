@@ -112,11 +112,11 @@ Playwright MCP drives a browser. If the job doesn't need a browser, another serv
 
 ### What is Playwright MCP?
 
-It's Microsoft's MCP server for Playwright. It lets an AI agent control a real browser through tools such as browser_navigate, browser_click and browser_type, using accessibility snapshots instead of screenshots.
+It's Microsoft's MCP server for Playwright. It lets an AI agent control a real browser through tools such as `browser_navigate`, `browser_click` and `browser_type`, using accessibility snapshots instead of screenshots.
 
 ### How do I install Playwright MCP?
 
-Add an entry to your MCP client's config that runs npx @playwright/mcp with a version. It needs Node.js 20 or newer. You can also run it over HTTP with --port or from the mcr.microsoft.com/playwright/mcp Docker image, which only supports headless Chromium.
+Add an entry to your MCP client's config that runs `npx @playwright/mcp` with a version. It needs Node.js 20 or newer. You can also run it over HTTP with `--port` or from the `mcr.microsoft.com/playwright/mcp` Docker image, which only supports headless Chromium.
 
 ### Is Playwright MCP the same as Playwright Test?
 
@@ -124,7 +124,7 @@ No. Playwright MCP lets an agent drive a browser interactively. Playwright Test 
 
 ### Can Playwright MCP mock network requests?
 
-Yes, with --caps=network, which adds browser_route and related tools. Those mocks only last for the session, so put mocks your tests depend on in page.route() or MSW handlers in the repo.
+Yes, with `--caps=network`, which adds `browser_route` and related tools. Those mocks only last for the session, so put mocks your tests depend on in `page.route()` or MSW handlers in the repo.
 
 ### Should I use Playwright MCP or the Playwright CLI with a coding agent?
 

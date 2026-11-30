@@ -37,19 +37,11 @@ For test tooling, the benefit is that each tool says exactly what it does and wh
 
 ## Playwright MCP: a browser the agent can drive
 
-Playwright MCP gives an agent a browser and describes the page as an accessibility snapshot, so the model picks elements by reference instead of by pixel. The docs list more than 70 tools, from `browser_navigate` and `browser_click` to network mocking (`browser_route`) and test-style assertions (`browser_verify_text_visible`). Network, storage, testing and devtools tools are opt-in with `--caps`.
-
-```json
-{
-  "mcpServers": {
-    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
-  }
-}
-```
+Playwright MCP gives an agent a browser and describes the page as an accessibility snapshot, so the model picks elements by reference instead of by pixel. The docs list more than 70 tools, from `browser_navigate` and `browser_click` to network mocking (`browser_route`) and test-style assertions (`browser_verify_text_visible`). Network, storage, testing and devtools tools are opt-in with `--caps`. It installs as an npm package (`@playwright/mcp`) that your MCP client starts over stdio; for a pinned install config and the flags worth changing, see [Playwright MCP setup for test agents](/guides/playwright-mcp/).
 
 **Good for:** exploring a staging build, reproducing a bug, or generating locators for a test you'll commit.
 
-**Limits:** the browser opens headed by default and keeps a persistent profile, including cookies, between sessions. Use `--isolated` for throwaway sessions. Playwright's own README says `--allowed-origins` and `--blocked-origins` are not a security boundary. Playwright also recommends its CLI over MCP for coding agents working in large codebases, because the CLI uses fewer tokens. Keep your committed [Playwright Test](/tools/playwright/) suite as the source of truth; see [mocking APIs in Playwright](/guides/mock-api-playwright/) for `page.route` patterns. For flags, security settings and the Playwright Test Agents, see [Playwright MCP setup for test agents](/guides/playwright-mcp/).
+**Limits:** the browser opens headed by default and keeps a persistent profile, including cookies, between sessions. Use `--isolated` for throwaway sessions. Playwright's own README says `--allowed-origins` and `--blocked-origins` are not a security boundary. Playwright also recommends its CLI over MCP for coding agents working in large codebases, because the CLI uses fewer tokens. Keep your committed [Playwright Test](/tools/playwright/) suite as the source of truth; see [mocking APIs in Playwright](/guides/mock-api-playwright/) for `page.route` patterns. The [setup guide](/guides/playwright-mcp/) also covers security settings and the Playwright Test Agents.
 
 ## Postman MCP: collections, specs and mocks in your workspace
 
