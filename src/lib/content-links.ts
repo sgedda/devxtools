@@ -54,6 +54,21 @@ const guides: Array<{ title: string; url: string; tools: string[] }> = [
     tools: ["pact"]
   },
   {
+    title: "MCP Servers for API Testing and Mocking",
+    url: "/guides/mcp-servers-api-testing/",
+    tools: ["playwright", "postman", "mockoon", "k6", "appium", "mockifyer"]
+  },
+  {
+    title: "Set Up Playwright MCP for Test Agents",
+    url: "/guides/playwright-mcp/",
+    tools: ["playwright", "msw"]
+  },
+  {
+    title: "Using AI Agents in API and E2E Testing",
+    url: "/guides/ai-agents-for-testing/",
+    tools: ["playwright", "postman", "mockoon", "k6"]
+  },
+  {
     title: "Keploy and Mockifyer: When to Use Which",
     url: "/guides/keploy-and-mockifyer/",
     tools: ["keploy", "mockifyer"]
