@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.84.0",
+    "releaseDate": "2026-11-26T14:10:04.179Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.84.0",
+    "source": "npm",
+    "summary": "Adds OAuth2 `clientCredentials` and `password` flows to Respect `x-security`, and fixes Respect, `drift` and `proxy` stack overflows on large discriminators and recursive schemas.",
+    "status": "reviewed"
+  },
+  {
     "version": "2.83.0",
     "releaseDate": "2026-11-24T10:07:30.543Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.83.0",

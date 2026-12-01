@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.85.0",
+    "releaseDate": "2026-11-26T17:13:41.872Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Adds `httpClients` to configure available HTTP clients, switches defaults to system fonts and stops loading Inter and JetBrains Mono, and adds property `x-badges` plus response-description search.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.84.0",
     "releaseDate": "2026-11-25T11:43:23.557Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
