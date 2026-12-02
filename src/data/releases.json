@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T07:21:28.477Z",
+  "lastUpdated": "2026-12-02T07:25:07.297Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -32,11 +32,11 @@
       "status": "draft"
     },
     "cypress": {
-      "version": "16.4.0",
-      "releaseDate": "2026-11-25T16:55:02.350Z",
-      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-4-0",
+      "version": "16.5.0",
+      "releaseDate": "2026-12-01T15:09:25.427Z",
+      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-5-0",
       "source": "npm",
-      "summary": "Adds `cypress open --headless` for `cypress tap`, webpack-dev-server 6 support (webpack 5.101+), faster/leaner startup, and fixes a 16.0.0 Chromium slowdown on pages that load large files.",
+      "summary": "Finds `cypress.config.mts` and `.cts` without `--config-file`, fixes 16.4.0 regressions (console errors, service workers, bundled reporters), and drops transitive deps flagged for CVEs.",
       "status": "reviewed"
     },
     "detox": {
@@ -54,11 +54,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.230.4",
-      "releaseDate": "2026-11-25T19:48:31.663Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.230.4",
+      "version": "5.234.0",
+      "releaseDate": "2026-12-01T19:32:04.692Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.234.0",
       "source": "npm",
-      "summary": "5.230.3–5.230.4 fix the docs starter's Open Fern Editor button to use `Button href`, and make `fern check` broken-links respect `<If versions/products>` so gated links are not false positives.",
+      "summary": "5.231.0–5.234.0 add `layout.dev-portal-placement`, `dev-portal-path` and `steps.show-trailing-line` to docs.yml, and stop `fern generate --docs` failing with “fetch failed” on builds over 5.5 minutes.",
       "status": "reviewed"
     },
     "fishery": {
@@ -144,11 +144,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.7.38",
-      "releaseDate": "2026-11-30T14:46:25Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.38",
+      "version": "3.7.42",
+      "releaseDate": "2026-12-02T01:25:52Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.42",
       "source": "github",
-      "summary": "3.7.36–3.7.38 improve gRPC mock diffs, streaming and recorded faults, start a compose agent under the explicit opt-out, add Keploy's CA to Kubernetes SA dirs, and quiet unsampled mock-drop DEBUG logs.",
+      "summary": "3.7.39–3.7.42 record and replay HTTP/1 calls open at stop (long-poll, streaming), decode zstd bodies, record every gRPC stream message, and harden UDP DNS (multi-nameserver pods use 26790–26819).",
       "status": "reviewed"
     },
     "locust": {
@@ -264,11 +264,11 @@
       "status": "draft"
     },
     "playwright": {
-      "version": "1.65.1",
-      "releaseDate": "2026-11-13T21:15:10.738Z",
-      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.1",
+      "version": "1.65.2",
+      "releaseDate": "2026-12-01T17:53:45.463Z",
+      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.2",
       "source": "npm",
-      "summary": "Fixes a 1.65 regression where a decorated class with a static field failed to load (`_initClass is not a function`), and corrects test locations that were one column off under Bun 1.4.4+.",
+      "summary": "Patch with no feature changes. Bumps the bundled `cross-spawn` from 7.0.6 to 7.1.0 for GHSA-ghv9-86vm-4v8m (CVE-2026-137199), a Windows batch-file command injection in `cross-spawn`.",
       "status": "reviewed"
     },
     "pollyjs": {
@@ -318,11 +318,11 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.86.0",
-      "releaseDate": "2026-11-30T13:02:25.087Z",
+      "version": "1.86.1",
+      "releaseDate": "2026-12-01T13:40:23.669Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Adds `trustedLocalOrigins` so configured dev origins can use HTTP for OAuth and skip remote proxies. Also improves relative server URL resolution and switches the AsyncAPI Protobuf parser to pbkit.",
+      "summary": "Patch: keeps response tabs, media-type selections and examples in sync when the API description changes, and keeps each server selectable when entries share a URL template.",
       "status": "reviewed"
     },
     "schemathesis": {
@@ -344,12 +344,11 @@
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.152.0",
-      "releaseDate": "2026-11-26T09:28:27Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.152.0",
+      "version": "0.153.0",
+      "releaseDate": "2026-12-02T06:31:34Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.153.0",
       "source": "github",
-      "summary": "Removes Saved view V1 APIs (migrate to v2 if you call them) and dual-ingests logs for native JSON storage, needing more collector/ClickHouse capacity. Adds AI alerts, distribution and heatmap charts.",
-      "breaking": true,
+      "summary": "Adds fine-grained access control for alert rules, planned downtime, routing policies, ingestion keys and auth domains, plus an audit-log source in quick filters and saved views.",
       "status": "reviewed"
     },
     "speakeasy": {

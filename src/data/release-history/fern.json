@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.230.4",
+    "releaseDate": "2026-11-25T19:48:31.663Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.230.4",
+    "source": "npm",
+    "summary": "5.230.3–5.230.4 fix the docs starter's Open Fern Editor button to use `Button href`, and make `fern check` broken-links respect `<If versions/products>` so gated links are not false positives.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.230.2",
     "releaseDate": "2026-11-24T22:30:07.924Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.230.2",

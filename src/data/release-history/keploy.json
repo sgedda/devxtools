@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.7.38",
+    "releaseDate": "2026-11-30T14:46:25Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.38",
+    "source": "github",
+    "summary": "3.7.36–3.7.38 improve gRPC mock diffs, streaming and recorded faults, start a compose agent under the explicit opt-out, add Keploy's CA to Kubernetes SA dirs, and quiet unsampled mock-drop DEBUG logs.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.7.35",
     "releaseDate": "2026-11-30T06:56:53Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.35",
