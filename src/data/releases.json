@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T07:25:07.297Z",
+  "lastUpdated": "2026-12-02T07:25:11.486Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -16,6 +16,14 @@
       "source": "npm",
       "status": "draft"
     },
+    "aws-emulator": {
+      "version": "1.0.1016",
+      "releaseDate": "2026-12-02T02:34:02Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1016",
+      "source": "github",
+      "summary": "Rolling build with several releases a day. 1.0.1016 lists only per-service emulation fixes (for example KMS, EKS, ECS, CloudFormation); no new features or breaking changes are noted.",
+      "status": "reviewed"
+    },
     "bruno": {
       "version": "4.4.0",
       "releaseDate": "2026-11-24T17:37:49Z",
@@ -30,6 +38,15 @@
       "releaseUrl": "https://www.npmjs.com/package/chance/v/1.1.13",
       "source": "npm",
       "status": "draft"
+    },
+    "cloudflare-forge": {
+      "version": "0.4.0",
+      "releaseDate": "2026-11-30T15:06:10Z",
+      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.4.0",
+      "source": "github",
+      "summary": "Adds `forge openapi overlay` for OpenAPI Overlay 1.0–1.2 and unifies CLI logging. Breaking: `forge normalize -v/--verbose` is replaced by `--log-level` or `FORGE_LOG`.",
+      "breaking": true,
+      "status": "reviewed"
     },
     "cypress": {
       "version": "16.5.0",
@@ -198,6 +215,15 @@
       "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.10.0",
       "source": "npm",
       "summary": "Mockoon Pro, the self-hosted collaboration and deployment server, leaves beta and adds workspaces for multiple teams, mixed local and SSO sign-in, and role changes in the admin portal.",
+      "status": "reviewed"
+    },
+    "mockserver": {
+      "version": "9.4.1",
+      "releaseDate": "2026-12-01T18:45:08Z",
+      "releaseUrl": "https://github.com/mock-server/mockserver-monorepo/releases/tag/mockserver-9.4.1",
+      "source": "github",
+      "summary": "9.4.0–9.4.1 move Docker images to Java 27 (CVE-2026-114938 fix). Breaking: `customJsonUnitMatchersClass` and init paths ignore `PUT` changes, and `-XX:+ZGenerational` stops images starting.",
+      "breaking": true,
       "status": "reviewed"
     },
     "mountebank": {
