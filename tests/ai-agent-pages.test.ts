@@ -181,4 +181,9 @@ describe('editor tweaks', () => {
     expect(comparison.content).toContain('Hermes Agent v0.23.6, 2 Dec 2026');
     expect(comparison.content).not.toContain("We haven't run Hermes Agent for this page");
   });
+  it('points the comparison memory/scheduling copy at the tutorial fragment', () => {
+    expect(comparison.content).toContain("](/guides/hermes-agent-tutorial/#why-use-hermes-agent-instead-of-a-coding-cli)");
+    expect(comparison.content).toContain("Hermes Agent's memory and scheduled runs in practice");
+  });
+
 });

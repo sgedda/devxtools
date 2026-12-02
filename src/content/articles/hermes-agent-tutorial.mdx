@@ -1,6 +1,6 @@
 ---
 title: "Hermes Agent Tutorial for Playwright E2E Testing | DevXTools"
-description: "Install Hermes Agent, sign in to Nous Portal, add Playwright MCP, then use it to add an insufficient-funds Playwright test to a Next.js + MSW checkout sample."
+description: "Set up Hermes Agent, add a Playwright insufficient-funds test, then use memory, skills, cron and Telegram so later sessions can reuse the work."
 slug: "/guides/hermes-agent-tutorial/"
 canonical: "https://devxtools.dev/guides/hermes-agent-tutorial/"
 h1: "Hermes Agent tutorial: install, set up and use it for Playwright E2E testing"
@@ -17,7 +17,7 @@ tools: ["playwright", "msw"]
 affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
 
-> **Facts checked on 2 Dec 2026** against official [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs), the [v0.23.6 release](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6) and the clips below. This is a recorded walkthrough, not a benchmark. Approvals stayed on the default **smart** mode; we did not use `--yolo`.
+> **Facts checked on 2 Dec 2026** against official [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs), the [v0.23.6 release](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6), the [memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), [skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), [cron](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron) and [Telegram](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram) pages, and the clips below. This is a recorded walkthrough, not a benchmark. Approvals stayed on the default **smart** mode; we did not use `--yolo`.
 
 **This tutorial installs [Hermes Agent](https://hermes-agent.nousresearch.com/docs), signs in to Nous Portal, picks a model, adds [Playwright MCP](/guides/playwright-mcp/), and then hands Hermes Agent a real Playwright job.** The job is on the public [Next.js + MSW checkout sample](https://github.com/sgedda/devxtools-tutorials/tree/nextjs-msw-checkout/nextjs-msw-checkout): add a `payment-insufficient-funds` scenario and a new Playwright spec, run it against the production mocked build, fix what fails, and write a summary. No pull request was opened.
 
@@ -179,6 +179,40 @@ Hermes Agent can clone a pinned sample, follow an existing MSW override pattern,
 
 It is still one recorded run, on one model, on one sample. The committed Playwright suite remains the check that should block a release. For how coding agents and always-on agents fit into that split, see [using AI agents in API and E2E testing](/guides/ai-agents-for-testing/).
 
+## Why use Hermes Agent instead of a coding CLI
+
+The Playwright work in the steps above is a coding task a coding CLI can also do in a terminal. The difference is what Hermes Agent keeps after that session ends: curated memory and reusable skills in later sessions, and an always-on messaging gateway that can run scheduled tasks and deliver a result to Telegram. The clips below are not a benchmark, and they do not claim Hermes Agent is the only product with memory or skills.
+
+### Memory and skills that carry over between sessions
+
+Hermes Agent memory lives in `MEMORY.md` and `USER.md`, which are injected at the start of each new session. Hermes Agent skills are on-demand procedures the agent can save with `skill_manage` and load later. Coding CLIs such as Claude Code and Codex also keep project files like `CLAUDE.md` and `AGENTS.md`; Hermes Agent loads those too. What the clips show is a later session, started without `--continue`, using a `MEMORY.md` entry and a skill saved from the checkout work.
+
+We first asked Hermes Agent, still on the same sample, to write that memory entry and to create a skill named `payment-insufficient-funds-playwright` for re-running the new spec, including the three pitfalls. It did not change application or test files.
+
+> Work only under /workspace/hermes-demo/task-sandbox/devxtools-tutorials/nextjs-msw-checkout (the Northwind Supply Next.js + MSW checkout sample at commit 2ead89e, including the existing local unpaid edits). Do not change application or test files. Do not open a pull request. Do not run tests.
+>
+> This sample already has a payment-insufficient-funds MSW scenario (HTTP 402, error insufficient_funds), a Playwright spec at e2e/payment-insufficient-funds.spec.ts, and an Insufficient funds UI title in the checkout form. Three pitfalls showed up while adding them: a typecheck miss because the scenario name was not in the TypeScript union, a stale server on port 3000 that returned HTTP 400 (no valid scenarios), and a banner that still said "Your card was declined" until the UI title was wired.
+>
+> 1. Using the memory tool, add a short MEMORY.md entry covering that work and those three pitfalls.
+> 2. Using skill_manage, create a skill named payment-insufficient-funds-playwright that tells a later session how to re-run only that spec against the production mocked build, and the three pitfalls to avoid. Keep the skill general: no dates, issue numbers, or quoted chat.
+> 3. Print the memory entry you wrote, the skill name, and the skill path. Then stop.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-6a-save-skill-and-memory" step="6a" duration={60} label="Hermes Agent writing a MEMORY.md entry and creating a payment-insufficient-funds-playwright skill, without changing the sample app">Recorded 2 Dec 2026 (Europe/Stockholm) with Hermes Agent v0.23.6 and `openai/gpt-6.2-sol`. Hermes Agent wrote a short `MEMORY.md` entry and created the skill. No application or test files were changed, and no tests were run.</StepClip>
+
+Then we started a **new** session in the same sandbox, without `--continue` or `--resume`, and asked what had changed and how to re-run only the new spec:
+
+> Work only under /workspace/hermes-demo/task-sandbox/devxtools-tutorials/nextjs-msw-checkout. This is a new session, not a continuation of an earlier chat. Do not change application or test files. Do not open a pull request. Do not run the tests.
+>
+> What did we change in this checkout sample for the insufficient-funds case, and how do I re-run only that Playwright spec against the production mocked build? If you have a saved skill or memory about this, use it. Say clearly whether you used MEMORY.md, session_search, a skill, or only the files in the repo. Print the exact test command.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-6b-recall-new-session" step="6b" duration={24} label="A new Hermes Agent session, started without continue, recalling the insufficient-funds work from MEMORY.md and the saved skill">Hermes Agent used the saved `payment-insufficient-funds-playwright` skill and the `MEMORY.md` note, then checked the details against the repo files. It said it did not use `session_search`, and it did not run the tests.</StepClip>
+
+### Scheduled test runs that report to Telegram
+
+Hermes Agent cron can run scheduled tasks and deliver the result to Telegram (or another messaging platform) while the [gateway](https://hermes-agent.nousresearch.com/docs/user-guide/messaging) stays up. That is the part a terminal-only coding CLI does not do while you are away from the session. Official docs also say the default `approvals.cron_mode` is **deny**, so a scheduled job that hits a dangerous command is denied unless you change that policy. We did not use `--yolo` here either.
+
+**Clip placeholder — not recorded yet.** A follow-up clip will show Hermes Agent scheduling a run of `e2e/payment-insufficient-funds.spec.ts` and delivering the pass/fail summary to Telegram, then triggering the job immediately so we do not wait overnight. That recording needs a Telegram bot token and Sebastian's numeric Telegram user ID, which will be collected later into env vars and must never be printed in a clip, a log, or on this page.
+
 ## Related
 
 - [Grok Bot vs Hermes Agent](/comparisons/grok-bot-vs-hermes-agent/)
@@ -215,3 +249,7 @@ No. Playwright MCP was installed and its 25 tools were enabled (the server's def
 ### Should I run Hermes Agent with `--yolo` for testing work?
 
 No. This recording kept the default smart approvals and approved prompts with `[o]nce` when needed. Turning approvals off is a weaker fit for an agent that can edit files and run commands.
+
+### Can a coding CLI do this?
+
+A coding CLI can write and run the same Playwright tests in a terminal. Hermes Agent memory and skills can carry that work into a later session, and Hermes Agent cron can run a scheduled task and deliver the result to Telegram. This page does not compare pass rates or call either approach better.

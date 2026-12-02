@@ -20,6 +20,8 @@ const SLUGS = [
   'hermes-step-3-run-tests',
   'hermes-step-4-fix',
   'hermes-step-5-summary',
+  'hermes-step-6a-save-skill-and-memory',
+  'hermes-step-6b-recall-new-session',
 ] as const;
 
 const proseOnly = (text: string) =>
@@ -101,7 +103,7 @@ describe('hermes-agent-tutorial', () => {
     expect(content).toMatch(/at normal speed the recording runs about 4 minutes 33 seconds/);
   });
 
-  it('ships all nine StepClips as mp4, webm and webp', () => {
+  it('ships all StepClips as mp4, webm and webp', () => {
     const dir = join(process.cwd(), 'public/videos/tutorials/hermes-agent');
     for (const slug of SLUGS) {
       for (const ext of ['mp4', 'webm', 'webp'] as const) {
@@ -109,4 +111,30 @@ describe('hermes-agent-tutorial', () => {
       }
     }
   });
+
+  it('adds the coding-CLI section, Telegram placeholder, and FAQ, and mentions Claude Code and Codex once', () => {
+    expect(content).toContain('## Why use Hermes Agent instead of a coding CLI');
+    expect(content).toContain('### Memory and skills that carry over between sessions');
+    expect(content).toContain('### Scheduled test runs that report to Telegram');
+    expect(content).toContain('Clip placeholder — not recorded yet.');
+    expect(content).toMatch(/Telegram bot token/);
+    expect(content).toMatch(/numeric Telegram user ID/);
+    expect(content).toMatch(/env vars/);
+    expect(content).toContain('### Can a coding CLI do this?');
+    const faq = extractFaq(content).find(q => q.question === 'Can a coding CLI do this?');
+    expect(faq?.answer).toBe(
+      'A coding CLI can write and run the same Playwright tests in a terminal. Hermes Agent memory and skills can carry that work into a later session, and Hermes Agent cron can run a scheduled task and deliver the result to Telegram. This page does not compare pass rates or call either approach better.',
+    );
+    const mentions = [...content.matchAll(/Claude Code/g), ...content.matchAll(/\bCodex\b/g)];
+    expect(mentions).toHaveLength(2); // once each, same sentence
+    expect(content).toContain('CLAUDE.md');
+    expect(content).toContain('AGENTS.md');
+    expect(content).toContain('Hermes Agent loads those too');
+    expect(content).not.toMatch(/only agent with memory/i);
+    expect(content).not.toMatch(/Claude Code alternative/i);
+    const headings = content.split('\n').filter(l => /^#{1,3} /.test(l));
+    expect(headings.some(h => /\bvs\b/i.test(h))).toBe(false);
+  });
+
+
 });
