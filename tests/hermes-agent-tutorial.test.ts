@@ -31,6 +31,7 @@ const proseOnly = (text: string) =>
     .replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '')
     .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|?\s*$/gm, '')
     .replace(/\blabel="[^"]*"/g, '')
+    .replace(/\bclass="[^"]*"/g, '')
     .replace(/`[^`\n]+`/g, '');
 
 describe('hermes-agent-tutorial', () => {
@@ -121,6 +122,16 @@ describe('hermes-agent-tutorial', () => {
     expect(content).not.toContain('Clip placeholder — not recorded yet.');
     expect(content).toContain('hermes-step-6c-cron-telegram');
     expect(content).toContain('hermes-step-6d-cron-telegram-result');
+    expect(content).toContain('/assets/tutorials/hermes-agent/telegram-cron-messages.webp');
+    expect(content).toContain('/assets/tutorials/hermes-agent/telegram-cron-messages.png');
+    expect(content).toContain('The two messages Hermes Agent delivered to Telegram on 2 Dec 2026');
+    expect(content).toMatch(/fakes a declined card on purpose/);
+    expect(content).toMatch(/expected result, not an error/);
+    expect(content).not.toContain('could not capture the phone');
+    expect(content).not.toContain('recorded both job executions as delivered');
+    const shotDir = join(process.cwd(), 'public/assets/tutorials/hermes-agent');
+    expect(existsSync(join(shotDir, 'telegram-cron-messages.webp'))).toBe(true);
+    expect(existsSync(join(shotDir, 'telegram-cron-messages.png'))).toBe(true);
     expect(content).toContain('approvals.cron_mode');
     expect(content).toContain('command_allowlist');
     expect(content).toContain('create plus an immediate patch of the same');
