@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.152.0",
+    "releaseDate": "2026-11-26T09:28:27Z",
+    "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.152.0",
+    "source": "github",
+    "summary": "Removes Saved view V1 APIs (migrate to v2 if you call them) and dual-ingests logs for native JSON storage, needing more collector/ClickHouse capacity. Adds AI alerts, distribution and heatmap charts.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "0.151.0",
     "releaseDate": "2026-11-18T06:30:01Z",
     "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.151.0",
