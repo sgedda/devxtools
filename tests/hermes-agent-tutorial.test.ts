@@ -26,6 +26,7 @@ const proseOnly = (text: string) =>
   text
     .replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '')
     .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|?\s*$/gm, '')
+    .replace(/\blabel="[^"]*"/g, '')
     .replace(/`[^`\n]+`/g, '');
 
 describe('hermes-agent-tutorial', () => {
@@ -65,12 +66,39 @@ describe('hermes-agent-tutorial', () => {
   it('describes the recorded @latest command and pins 0.0.86 for copy-paste', () => {
     expect(content).toContain('@playwright/mcp@latest');
     expect(content).toMatch(/resolved to 0\.0\.86 on 2 Dec 2026/);
-    const fences = [...content.matchAll(/^```(?:bash)?\n([\s\S]*?)^```/gm)].map(m => m[1]);
+    expect(content).toContain('https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp');
+    expect(content).toContain('https://hermes-agent.nousresearch.com/docs/reference/cli-commands');
+    const fences = [...content.matchAll(/^```(?:bash|yaml)?\n([\s\S]*?)^```/gm)].map(m => m[1]);
     const pinned = fences.filter(f => f.includes('@playwright/mcp@0.0.86'));
     const recorded = fences.filter(f => f.includes('@playwright/mcp@latest'));
-    expect(pinned.length).toBeGreaterThanOrEqual(1);
+    expect(pinned.length).toBeGreaterThanOrEqual(2); // YAML + bash
     expect(recorded.length).toBeGreaterThanOrEqual(1);
     expect(pinned.some(f => f.includes('hermes mcp add playwright'))).toBe(true);
+    expect(pinned.some(f => f.includes('mcp_servers:'))).toBe(true);
+  });
+
+  it('does not guess a ChatGPT-plan cause for the $0.00 credits, in the page or the FAQ', () => {
+    expect(content).not.toMatch(/likely coverage/i);
+    expect(content).not.toContain('ChatGPT-linked');
+    expect(content).toContain('Portal credits showed **$0.00** when we checked (not captured in a clip), and a test request still succeeded. We do not know why: we did not confirm that a ChatGPT account was connected.');
+    const faq = extractFaq(content).find(q => /which model/i.test(q.question));
+    expect(faq?.answer).toContain('Portal credits showed $0.00 when we checked (not captured in a clip), and a request still succeeded; we do not know why.');
+    expect(faq?.answer).not.toMatch(/likely coverage/i);
+  });
+
+  it('uses Hermes Agent in full, calls clip 0b a scripted re-creation, and explains clip 2', () => {
+    const stripped = content
+      .replace(/Hermes Agent/g, '')
+      .replace(/Hermes Cloud/g, '')
+      .replace(/Hermes JavaScript engine/g, '')
+      .replace(/Hermes models/g, '')
+      .replace(/Which Hermes\?/g, '')
+      .replace(/`[^`]+`/g, '')
+      .replace(/hermes-agent[^\s)"']*/g, '');
+    expect(stripped).not.toMatch(/\bHermes\b/);
+    expect(content).toMatch(/scripted, redacted re-creation/);
+    expect(content).toMatch(/three failed test runs, each marked ✗ with exit 1/);
+    expect(content).toMatch(/at normal speed the recording runs about 4 minutes 33 seconds/);
   });
 
   it('ships all nine StepClips as mp4, webm and webp', () => {
