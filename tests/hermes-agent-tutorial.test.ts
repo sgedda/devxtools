@@ -22,6 +22,8 @@ const SLUGS = [
   'hermes-step-5-summary',
   'hermes-step-6a-save-skill-and-memory',
   'hermes-step-6b-recall-new-session',
+  'hermes-step-6c-cron-telegram',
+  'hermes-step-6d-cron-telegram-result',
 ] as const;
 
 const proseOnly = (text: string) =>
@@ -112,14 +114,17 @@ describe('hermes-agent-tutorial', () => {
     }
   });
 
-  it('adds the coding-CLI section, Telegram placeholder, and FAQ, and mentions Claude Code and Codex once', () => {
+  it('adds the coding-CLI section, cron-to-Telegram clips, and FAQ, and mentions Claude Code and Codex once', () => {
     expect(content).toContain('## Why use Hermes Agent instead of a coding CLI');
     expect(content).toContain('### Memory and skills that carry over between sessions');
     expect(content).toContain('### Scheduled test runs that report to Telegram');
-    expect(content).toContain('Clip placeholder — not recorded yet.');
-    expect(content).toMatch(/Telegram bot token/);
-    expect(content).toMatch(/numeric Telegram user ID/);
-    expect(content).toMatch(/env vars/);
+    expect(content).not.toContain('Clip placeholder — not recorded yet.');
+    expect(content).toContain('hermes-step-6c-cron-telegram');
+    expect(content).toContain('hermes-step-6d-cron-telegram-result');
+    expect(content).toContain('approvals.cron_mode');
+    expect(content).toContain('command_allowlist');
+    expect(content).toContain('create plus an immediate patch of the same');
+    expect(content).not.toMatch(/TELEGRAM_BOT_TOKEN\s*=/);
     expect(content).toContain('### Can a coding CLI do this?');
     const faq = extractFaq(content).find(q => q.question === 'Can a coding CLI do this?');
     expect(faq?.answer).toBe(

@@ -31,7 +31,7 @@ describe.each([
   });
 
   it('shows the facts-checked date and DevXTools as author', () => {
-    expect(content).toContain('Facts checked on 30 Nov 2026');
+    expect(content).toMatch(/Facts checked on \d{1,2} [A-Z][a-z]{2} 2026/);
     expect(data.author).toBe('DevXTools');
     expect(data.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(data.dateModified >= data.datePublished).toBe(true);
@@ -173,9 +173,12 @@ describe('editor tweaks', () => {
     expect(mcpGuide.content).toMatch(/v0\.7\.0 \(released 5 Oct 2026/);
   });
 
-  it('keeps comparison facts on the 30 Nov docs check and points to the recorded tutorial', () => {
-    expect(comparison.content).toContain('Facts checked on 30 Nov 2026');
-    expect(comparison.content).toContain('v0.23.5');
+  it('keeps comparison facts on the 2 Dec docs check and points to the recorded tutorial', () => {
+    expect(comparison.content).toContain('Facts checked on 2 Dec 2026');
+    expect(comparison.content).toContain('v0.23.6');
+    expect(comparison.content).toContain('release notes dated 1 Dec 2026, published on GitHub 2 Dec 2026');
+    expect(comparison.content).toContain('as of 30 Nov 2026');
+    expect(comparison.content).not.toContain('v0.23.5');
     expect(comparison.content).toContain("This comparison's Hermes Agent details come from Nous Research's docs and repo, not from a run done for this page.");
     expect(comparison.content).toContain('](/guides/hermes-agent-tutorial/)');
     expect(comparison.content).toContain('Hermes Agent v0.23.6, 2 Dec 2026');
