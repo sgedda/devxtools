@@ -82,19 +82,23 @@ Portal credits showed **$0.00**, and a test request still succeeded. That is lik
 
 ## Step 0d: Add Playwright MCP, and leave skills on their defaults
 
-Hermes Agent's MCP docs show Playwright MCP as a stdio server started with `npx -y @playwright/mcp@latest --headless`. The command we ran is the CLI form of that example:
+Hermes Agent's MCP docs show Playwright MCP as a stdio server started with `npx -y @playwright/mcp@latest --headless`. The command we recorded is the CLI form of that example. On 2 Dec 2026, `@latest` resolved to 0.0.86, which was still the latest version on npm when we checked:
 
 ```bash
+# Recorded (resolved to 0.0.86 on 2 Dec 2026):
 hermes mcp add playwright --command npx --args -y @playwright/mcp@latest --headless
+```
+
+For a copy-paste install, pin the version, as in the [Playwright MCP setup guide](/guides/playwright-mcp/). Pinning means a new release can't change the agent's tools without you noticing. Upgrade on purpose, after reading the [releases](https://github.com/microsoft/playwright-mcp/releases).
+
+```bash
+hermes mcp add playwright --command npx --args -y @playwright/mcp@0.0.86 --headless
 hermes mcp list
 ```
 
 <StepClip src="/videos/tutorials/hermes-agent/hermes-step-0d-mcp-and-skills" step="0d" duration={12} label="Adding Playwright MCP with hermes mcp add, then listing the server with 25 tools enabled">Playwright MCP was added and all **25** of its tools were enabled. We did not preload extra skills for this recording. Bundled skills (such as github, codebase-inspection and test-driven-development) still auto-loaded in the later steps, which you will see in the task clips.</StepClip>
 
-Two caveats, both from official docs and from this run:
-
-- Our [Playwright MCP setup guide](/guides/playwright-mcp/) recommends pinning a version instead of `@latest`. The official Hermes example, and this recording, use `@latest`.
-- Hermes did **not** need Playwright MCP to finish the task below. It used the Playwright CLI (`npm run test:e2e`). MCP was added so the agent *could* drive a browser through tools if it chose to. For flags, isolation and why a committed Playwright Test suite stays the source of truth, see that setup guide.
+Hermes did **not** need Playwright MCP to finish the task below. It used the Playwright CLI (`npm run test:e2e`). MCP was added so the agent *could* drive a browser through tools if it chose to. For flags, isolation and why a committed Playwright Test suite stays the source of truth, see that setup guide.
 
 Approvals stayed on **smart**. If Hermes asks to run a command, the prompt offers `[o]nce` (approve this time). Do not turn approvals off with `--yolo` or `approvals.mode off` for work like this. Official docs also say unattended or `-q` sessions default to **deny** on dangerous commands, so use an interactive `hermes chat` (or the TUI) when you want to answer those prompts.
 

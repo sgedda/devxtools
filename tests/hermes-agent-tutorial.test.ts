@@ -62,6 +62,17 @@ describe('hermes-agent-tutorial', () => {
     expect(extractFaq(content).length).toBeGreaterThanOrEqual(5);
   });
 
+  it('describes the recorded @latest command and pins 0.0.86 for copy-paste', () => {
+    expect(content).toContain('@playwright/mcp@latest');
+    expect(content).toMatch(/resolved to 0\.0\.86 on 2 Dec 2026/);
+    const fences = [...content.matchAll(/^```(?:bash)?\n([\s\S]*?)^```/gm)].map(m => m[1]);
+    const pinned = fences.filter(f => f.includes('@playwright/mcp@0.0.86'));
+    const recorded = fences.filter(f => f.includes('@playwright/mcp@latest'));
+    expect(pinned.length).toBeGreaterThanOrEqual(1);
+    expect(recorded.length).toBeGreaterThanOrEqual(1);
+    expect(pinned.some(f => f.includes('hermes mcp add playwright'))).toBe(true);
+  });
+
   it('ships all nine StepClips as mp4, webm and webp', () => {
     const dir = join(process.cwd(), 'public/videos/tutorials/hermes-agent');
     for (const slug of SLUGS) {

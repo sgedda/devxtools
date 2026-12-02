@@ -13,7 +13,7 @@ dateModified: "2026-12-02"
 affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
 
-> **Facts checked on 30 Nov 2026** against official docs, pricing pages, GitHub and release notes only. Both products change every week, so check prices and plan names again before you buy. We haven't run Hermes Agent for this page; its details come from Nous Research's docs and repo.
+> **Facts checked on 30 Nov 2026** against official docs, pricing pages, GitHub and release notes only. Both products change every week, so check prices and plan names again before you buy. This comparison's Hermes Agent details come from Nous Research's docs and repo, not from a run done for this page. For a recorded hands-on run (Hermes Agent v0.23.6, 2 Dec 2026), see the [Hermes Agent tutorial](/guides/hermes-agent-tutorial/).
 
 **Hermes Agent and Grok Bot are both always-on AI agents with memory, skills, schedules and MCP support, but they make opposite choices about who runs the machine.** [Hermes Agent](https://hermes-agent.nousresearch.com/docs) from Nous Research is MIT-licensed software you install on your own laptop, server or sandbox (or pay Nous to host), with the model you choose. [Grok Bot](https://docs.x.ai/grok-bot/overview) from SpaceXSI is a hosted service: your Bots share a cloud computer that SpaceXSI runs, and the service picks the model for each task.
 
