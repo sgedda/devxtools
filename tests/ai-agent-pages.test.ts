@@ -33,7 +33,8 @@ describe.each([
   it('shows the facts-checked date and DevXTools as author', () => {
     expect(content).toContain('Facts checked on 30 Nov 2026');
     expect(data.author).toBe('DevXTools');
-    expect(data.dateModified).toBe('2026-11-30');
+    expect(data.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(data.dateModified >= data.datePublished).toBe(true);
   });
 
   it('never calls anything "best" and never shortens Grok Bot to "Grok"', () => {

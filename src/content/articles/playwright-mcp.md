@@ -9,7 +9,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, {
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevXTools"
 datePublished: "2026-11-30"
-dateModified: "2026-11-30"
+dateModified: "2026-12-02"
 tools: ["playwright", "msw", "postman", "mockoon"]
 affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
@@ -18,7 +18,7 @@ affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid f
 
 **Playwright MCP gives an AI agent a real browser it can drive through typed tools, but it doesn't replace your Playwright Test suite.** Use it to explore an app, reproduce a bug or draft a test. Then commit the test and let [Playwright Test](/tools/playwright/) in CI decide whether the build passes. This guide covers the official setup, what the agent can and can't do, how network mocking fits in, and the security settings worth changing from the defaults.
 
-For the wider list of MCP servers for API and test tools, see [MCP servers for API testing and mocking](/guides/mcp-servers-api-testing/).
+For the wider list of MCP servers for API and test tools, see [MCP servers for API testing and mocking](/guides/mcp-servers-api-testing/). For a recorded walkthrough that installs Playwright MCP in Hermes Agent and then uses the Playwright CLI on a Next.js sample, see the [Hermes Agent tutorial](/guides/hermes-agent-tutorial/).
 
 ## Install it
 

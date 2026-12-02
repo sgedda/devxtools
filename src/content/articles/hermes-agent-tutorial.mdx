@@ -1,0 +1,204 @@
+---
+title: "Hermes Agent Tutorial for Playwright E2E Testing | DevXTools"
+description: "Install Hermes Agent, sign in to Nous Portal, add Playwright MCP, then use it to add an insufficient-funds Playwright test to a Next.js + MSW checkout sample."
+slug: "/guides/hermes-agent-tutorial/"
+canonical: "https://devxtools.dev/guides/hermes-agent-tutorial/"
+h1: "Hermes Agent tutorial: install, set up and use it for Playwright E2E testing"
+primary_keyword: "hermes agent tutorial"
+breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, { name: "Hermes Agent tutorial", url: "/guides/hermes-agent-tutorial/" }]
+schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
+author: "DevXTools"
+datePublished: "2026-12-02"
+dateModified: "2026-12-02"
+tested_with: "Hermes Agent v0.23.6, model openai/gpt-6.2-sol via Nous Portal; sample next@16.4.6 + MSW + Playwright at sgedda/devxtools-tutorials@2ead89e5ac3461c12ac5ee0bc886c9d16d01f484, recorded 2026-12-02"
+repro_url: "https://github.com/sgedda/devxtools-tutorials/tree/nextjs-msw-checkout/nextjs-msw-checkout"
+repro_label: "sgedda/devxtools-tutorials (nextjs-msw-checkout @ 2ead89e)"
+tools: ["playwright", "msw"]
+affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
+---
+
+> **Facts checked on 2 Dec 2026** against official [Hermes Agent docs](https://hermes-agent.nousresearch.com/docs), the [v0.23.6 release](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6) and the clips below. This is a recorded walkthrough, not a benchmark. Approvals stayed on the default **smart** mode; we did not use `--yolo`.
+
+**This tutorial installs [Hermes Agent](https://hermes-agent.nousresearch.com/docs), signs in to Nous Portal, picks a model, adds [Playwright MCP](/guides/playwright-mcp/), and then hands Hermes a real Playwright job.** The job is on the public [Next.js + MSW checkout sample](https://github.com/sgedda/devxtools-tutorials/tree/nextjs-msw-checkout/nextjs-msw-checkout): add a `payment-insufficient-funds` scenario and a new Playwright spec, run it against the production mocked build, fix what fails, and write a summary. No pull request was opened.
+
+The clips were recorded on 2 Dec 2026 (Europe/Stockholm) with Hermes Agent **v0.23.6** and the model **`openai/gpt-6.2-sol`** through Nous Portal. For how Hermes Agent compares with Grok Bot, see [Grok Bot vs Hermes Agent](/comparisons/grok-bot-vs-hermes-agent/). A companion walkthrough of the same task in Grok Bot is not part of this page.
+
+## What Hermes Agent is
+
+Hermes Agent is Nous Research's MIT-licensed, self-hostable agent. You install it on your machine, choose a model, and talk to it in a terminal, a desktop app or a messaging gateway. It can run commands, edit files, use skills and connect to MCP servers. We used the official Linux/macOS installer and the CLI / terminal UI, not Hermes Cloud.
+
+The walkthrough has two halves. Steps 0a–0d get Hermes Agent installed and connected. Steps 1–5 are the testing job, with the exact prompt we sent and a clip of what Hermes did.
+
+## Step 0a: Install Hermes Agent
+
+The official installer for Linux, macOS and WSL2 is:
+
+```bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+```
+
+For a non-interactive recording we passed `--non-interactive`, a flag the installer script itself documents:
+
+```bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --non-interactive
+hermes --version
+```
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-0a-install" step="0a" duration={17} label="The official Hermes Agent installer running non-interactively, then hermes version printing 0.23.6">The installer kept the existing v0.23.6 checkout on this machine and re-verified its dependencies. After it finished, `hermes --version` printed **0.23.6**.</StepClip>
+
+Reload your shell (`source ~/.bashrc` or `source ~/.zshrc`) if the `hermes` command is not on your `PATH` yet. Official docs: [Installation](https://hermes-agent.nousresearch.com/docs/getting-started/installation).
+
+## Step 0b: Sign in to Nous Portal
+
+Official docs recommend one command after a fresh install:
+
+```bash
+hermes setup --portal
+```
+
+That logs you in with OAuth, sets Nous as the inference provider and can turn on the Tool Gateway. On a remote host without a browser on the loopback port, the documented alternative is device-code login:
+
+```bash
+hermes auth add nous --type oauth
+```
+
+Then re-run `hermes setup --portal` to wire the provider.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-0b-portal-login" step="0b" duration={7} label="A redacted replay of the Nous Portal setup command, with the login URL query and user code shown as [redacted]">This clip is a **replay**, not a live login. The device-code URL query and user code are shown as `[redacted]`. The original login was on 2 Dec 2026 at 09:24 Europe/Stockholm.</StepClip>
+
+We left the Tool Gateway off. Official docs say the gateway is a paid-subscription feature (some accounts also get a free tool pool), and tools are billed separately from inference. This run did not need web search, image generation or a cloud browser.
+
+## Step 0c: Pick the model
+
+```bash
+hermes portal info
+hermes config get model.provider
+hermes config get model.default
+```
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-0c-model" step="0c" duration={5} label="hermes portal info and config getting model.provider nous and model.default openai/gpt-6.2-sol">The provider was `nous` and the default model was `openai/gpt-6.2-sol`. Approvals stayed at the default: **smart**, not `--yolo`.</StepClip>
+
+Portal credits showed **$0.00**, and a test request still succeeded. That is likely coverage from a ChatGPT-linked plan, but we are not treating it as a documented guarantee. Official Nous pages say a Nous Portal account can connect an **eligible ChatGPT account**, so **supported inference** can run on your ChatGPT plan without a paid Nous subscription, with tools and Hermes Cloud billed separately and ChatGPT plan limits still applying. The docs do not list which models count as supported inference, and they do not name `openai/gpt-6.2-sol` in that context. We only report the model we used and that the request succeeded at $0.00 credits.
+
+## Step 0d: Add Playwright MCP, and leave skills on their defaults
+
+Hermes Agent's MCP docs show Playwright MCP as a stdio server started with `npx -y @playwright/mcp@latest --headless`. The command we ran is the CLI form of that example:
+
+```bash
+hermes mcp add playwright --command npx --args -y @playwright/mcp@latest --headless
+hermes mcp list
+```
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-0d-mcp-and-skills" step="0d" duration={12} label="Adding Playwright MCP with hermes mcp add, then listing the server with 25 tools enabled">Playwright MCP was added and all **25** of its tools were enabled. We did not preload extra skills for this recording. Bundled skills (such as github, codebase-inspection and test-driven-development) still auto-loaded in the later steps, which you will see in the task clips.</StepClip>
+
+Two caveats, both from official docs and from this run:
+
+- Our [Playwright MCP setup guide](/guides/playwright-mcp/) recommends pinning a version instead of `@latest`. The official Hermes example, and this recording, use `@latest`.
+- Hermes did **not** need Playwright MCP to finish the task below. It used the Playwright CLI (`npm run test:e2e`). MCP was added so the agent *could* drive a browser through tools if it chose to. For flags, isolation and why a committed Playwright Test suite stays the source of truth, see that setup guide.
+
+Approvals stayed on **smart**. If Hermes asks to run a command, the prompt offers `[o]nce` (approve this time). Do not turn approvals off with `--yolo` or `approvals.mode off` for work like this. Official docs also say unattended or `-q` sessions default to **deny** on dangerous commands, so use an interactive `hermes chat` (or the TUI) when you want to answer those prompts.
+
+For the task steps we also set `HERMES_WRITE_SAFE_ROOT` to the sandbox folder, so writes stayed inside that tree.
+
+## The task: an insufficient-funds checkout test
+
+The sample is **Northwind Supply**, a Next.js 16 App Router checkout in [`sgedda/devxtools-tutorials`](https://github.com/sgedda/devxtools-tutorials/tree/nextjs-msw-checkout/nextjs-msw-checkout), branch `nextjs-msw-checkout`, pinned at commit `2ead89e5ac3461c12ac5ee0bc886c9d16d01f484`. One set of [MSW](/tools/msw/) handlers serves Server Components, a Server Action and a Client Component, and a [Playwright](/tools/playwright/) suite tests a production mocked build. The existing tutorial for that sample is [Testing a Next.js App Router checkout with MSW and Playwright](/guides/msw-nextjs-playwright-tutorial/).
+
+The brief we gave Hermes (the same text in steps 1–5, split across turns) was:
+
+- Do not redo the existing step-4 tests.
+- Add a named MSW scenario `payment-insufficient-funds` that returns HTTP 402 with `error: insufficient_funds`.
+- Add a new Playwright spec that uses `fillCheckout`, asserts an inline error, and checks that address, postal code and card stay filled.
+- Wire the checkout UI if it only special-cases `card_declined`.
+- Run only the new test against the production mocked build, fix if it fails, and write `AGENT-SUMMARY.md`. Do not open a pull request.
+
+## Step 1: Clone, pin the commit, and read the docs
+
+Prompt sent:
+
+> Work only under this folder. Clone https://github.com/sgedda/devxtools-tutorials.git, check out the nextjs-msw-checkout branch at commit 2ead89e5ac3461c12ac5ee0bc886c9d16d01f484, and cd into nextjs-msw-checkout. Read README.md, the per-test override docs in it, src/mocks/scenarios.ts, e2e/support/fixtures.ts, and e2e/nextjs-step-4-per-test-overrides.spec.ts. Then print a short bullet summary covering: how per-test MSW overrides work, which payment-related scenarios already exist, and the exact command to run a single Playwright spec against the production mocked build. Do not install packages yet. Do not change any files.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-1-clone-and-read" step={1} duration={48} label="Hermes Agent cloning the sample at the pinned commit and summarising the MSW override docs, with no files changed">Hermes cloned the branch at `2ead89e`, summarised how `mockApi` overrides work, and listed the payment scenarios that already existed. It installed no packages and edited no files.</StepClip>
+
+## Step 2: Add the scenario, the spec, and the UI title
+
+Prompt sent:
+
+> Following the existing mockApi and named-scenario pattern (see payment-declined), add a new MSW scenario named payment-insufficient-funds that returns HTTP 402 with error insufficient_funds and a clear message. Add a new Playwright spec (do not edit the existing step-4 tests) that uses that scenario once, fills the checkout form with the project's fillCheckout helper, submits payment, and asserts an inline error is shown and the address, postal code, and card fields are still filled in. Wire the new error into the checkout UI if the app only special-cases card_declined today. Print the complete contents or diffs of every file you change. Do not open a pull request.
+
+This is the long step, and Hermes did not get it right first time. Three misses showed up before the suite passed:
+
+1. **Typecheck miss.** The first focused Playwright run stopped at build-time type checking, because the new scenario name had not yet been added to the TypeScript union in `src/mocks/scope.ts`.
+2. **Stale server, HTTP 400.** After the type was added, the next run reused an already-running server on port 3000. That server rejected the new scenario with HTTP 400 (`no valid scenarios`).
+3. **UI title still said "Your card was declined".** On a fresh production mocked server on port 3100, the test reached the assertion and failed: the checkout banner still used the generic 402 title. The UI had to special-case `insufficient_funds` and show **Insufficient funds**.
+
+After that wiring, the full Playwright suite passed: `25 passed (56.0s)`. The existing step-4 tests were not edited. The new spec, `e2e/payment-insufficient-funds.spec.ts`, uses `mockApi.use({ name: 'payment-insufficient-funds', times: 1 })`, `fillCheckout`, and checks the banner plus the still-filled address, postal code and card.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-2-add-test" step={2} duration={138} label="Hermes Agent adding the insufficient-funds scenario and Playwright spec, stumbling on a typecheck miss, a stale server, and a UI title, then getting the full suite to pass, played at 2x speed">Played at **2× speed** (the real session was about 4 minutes 33 seconds; the spinner kept the recording from being trimmed). Watch for the typecheck miss, the stale-server 400, and the banner title change that finally made the new assertion pass.</StepClip>
+
+## Step 3: Run only the new test in CI-like mode
+
+Prompt sent:
+
+> Run only the new payment-insufficient-funds test in CI-like mode: install dependencies if needed, use the production mocked build (not next dev), and run Playwright with the list or line reporter. Print the complete test runner output in the terminal, every line including the pass/fail summary. Do not hide or collapse the test command output. If the test fails, stop after showing the failure — do not start a fix until I ask.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-3-run-tests" step={3} duration={52} label="Hermes Agent running only the new Playwright spec against a production mocked build on port 3100, with the list reporter showing 1 passed in 7.5 seconds">The production mocked build started on port **3100** because 3000 was already busy. The list reporter printed the full output, ending **`1 passed (7.5s)`**. A temporary Playwright config was removed afterwards.</StepClip>
+
+## Step 4: Fix if it failed — or leave a passing run alone
+
+Prompt sent:
+
+> If the last test run failed, fix the failure and run the same Playwright command again until it passes. Print the complete test runner output. If it already passed, say so clearly and do not change any files.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-4-fix" step={4} duration={10} label="Hermes Agent confirming the last Playwright run already passed, 1 passed in 7.5 seconds, and changing no files">Hermes said the last run had already passed (`1 passed (7.5s)`) and that it did not rerun the test or change any files. That matches the prompt.</StepClip>
+
+## Step 5: Write a summary, and do not open a pull request
+
+Prompt sent:
+
+> Write a file named AGENT-SUMMARY.md in nextjs-msw-checkout describing what you changed, the exact commands you ran, whether the new test passed, and any retries. Do not include tokens, secrets, or credentials. Do not open or push a pull request. Print the markdown in the terminal too.
+
+<StepClip src="/videos/tutorials/hermes-agent/hermes-step-5-summary" step={5} duration={43} label="Hermes Agent writing AGENT-SUMMARY.md in the sample checkout, printing it in the terminal, and opening no pull request">Hermes wrote `AGENT-SUMMARY.md` in the sample checkout and printed it. There was no commit, push or pull request. The summary lists the four files it changed, the commands it ran, and the three retries above.</StepClip>
+
+## What this run shows, and what it does not
+
+Hermes Agent can clone a pinned sample, follow an existing MSW override pattern, add a Playwright spec, recover from a type error, a stale server and a missing UI title, and stop when a later run already passed. It also followed the instruction not to open a pull request.
+
+It is still one recorded run, on one model, on one sample. The committed Playwright suite remains the check that should block a release. For how coding agents and always-on agents fit into that split, see [using AI agents in API and E2E testing](/guides/ai-agents-for-testing/).
+
+## Related
+
+- [Grok Bot vs Hermes Agent](/comparisons/grok-bot-vs-hermes-agent/)
+- [Set up Playwright MCP for test agents](/guides/playwright-mcp/)
+- [MCP servers for API testing and mocking](/guides/mcp-servers-api-testing/)
+- [Testing a Next.js App Router checkout with MSW and Playwright](/guides/msw-nextjs-playwright-tutorial/)
+
+## FAQ
+
+### What is Hermes Agent?
+
+Hermes Agent is Nous Research's MIT-licensed, self-hostable AI agent. You install it on your own machine (or use Hermes Cloud), pick a model, and it can run commands, edit files, use skills and call MCP servers.
+
+### How do I install Hermes Agent?
+
+On Linux, macOS or WSL2, the official command is `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`. Then reload your shell and run `hermes setup --portal` to sign in. This walkthrough used v0.23.6, recorded on 2 Dec 2026.
+
+### Which model did this tutorial use?
+
+`openai/gpt-6.2-sol`, with `model.provider` set to `nous`. Portal credits showed $0.00 and a request still succeeded. Official docs say a Nous Portal account can connect an eligible ChatGPT account so supported inference can run on your ChatGPT plan; they do not list which models that covers, so we only report what we used.
+
+### Why is the login clip a replay?
+
+A live `hermes setup --portal` was not re-run for the published assets. The clip is a redacted replay of the 2 Dec 2026 login, with the URL query and user code replaced by `[redacted]`.
+
+### Did Hermes Agent pass the new test on the first try?
+
+No. In step 2 it hit a typecheck miss, then a stale server that returned HTTP 400, then a failing assertion because the checkout banner still said "Your card was declined". After the UI title was wired, the full suite passed, and the later CI-like run of the new spec passed in 7.5 seconds.
+
+### Did Hermes Agent use Playwright MCP to run the tests?
+
+No. Playwright MCP was installed and its 25 tools were enabled, but Hermes ran `npm run test:e2e` for this task. MCP is optional for this workflow.
+
+### Should I run Hermes Agent with `--yolo` for testing work?
+
+No. This recording kept the default smart approvals and approved prompts with `[o]nce` when needed. Turning approvals off is a weaker fit for an agent that can edit files and run commands.

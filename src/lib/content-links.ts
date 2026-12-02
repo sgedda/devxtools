@@ -59,6 +59,11 @@ const guides: Array<{ title: string; url: string; tools: string[] }> = [
     tools: ["playwright", "postman", "mockoon", "k6", "appium", "mockifyer"]
   },
   {
+    title: "Hermes Agent Tutorial for Playwright E2E Testing",
+    url: "/guides/hermes-agent-tutorial/",
+    tools: ["playwright", "msw"]
+  },
+  {
     title: "Set Up Playwright MCP for Test Agents",
     url: "/guides/playwright-mcp/",
     tools: ["playwright", "msw"]
