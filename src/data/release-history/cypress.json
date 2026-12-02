@@ -1,5 +1,13 @@
 [
   {
+    "version": "16.4.0",
+    "releaseDate": "2026-11-25T16:55:02.350Z",
+    "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-4-0",
+    "source": "npm",
+    "summary": "Adds `cypress open --headless` for `cypress tap`, webpack-dev-server 6 support (webpack 5.101+), faster/leaner startup, and fixes a 16.0.0 Chromium slowdown on pages that load large files.",
+    "status": "reviewed"
+  },
+  {
     "version": "16.3.0",
     "releaseDate": "2026-11-10T19:29:02.913Z",
     "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-3-0",

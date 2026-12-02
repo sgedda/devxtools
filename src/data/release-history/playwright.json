@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.65.1",
+    "releaseDate": "2026-11-13T21:15:10.738Z",
+    "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.1",
+    "source": "npm",
+    "summary": "Fixes a 1.65 regression where a decorated class with a static field failed to load (`_initClass is not a function`), and corrects test locations that were one column off under Bun 1.4.4+.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.65.0",
     "releaseDate": "2026-11-05T18:28:14.786Z",
     "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.0",
