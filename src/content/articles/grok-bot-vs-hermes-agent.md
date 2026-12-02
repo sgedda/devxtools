@@ -9,11 +9,11 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Comparisons", url: "/comparis
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevXTools"
 datePublished: "2026-11-30"
-dateModified: "2026-11-30"
+dateModified: "2026-12-02"
 affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
 
-> **Facts checked on 30 Nov 2026** against official docs, pricing pages, GitHub and release notes only. Both products change every week, so check prices and plan names again before you buy. We haven't run Hermes Agent for this page; its details come from Nous Research's docs and repo.
+> **Facts checked on 30 Nov 2026** against official docs, pricing pages, GitHub and release notes only. Both products change every week, so check prices and plan names again before you buy. This comparison's Hermes Agent details come from Nous Research's docs and repo, not from a run done for this page. For a recorded hands-on run (Hermes Agent v0.23.6, 2 Dec 2026), see the [Hermes Agent tutorial](/guides/hermes-agent-tutorial/).
 
 **Hermes Agent and Grok Bot are both always-on AI agents with memory, skills, schedules and MCP support, but they make opposite choices about who runs the machine.** [Hermes Agent](https://hermes-agent.nousresearch.com/docs) from Nous Research is MIT-licensed software you install on your own laptop, server or sandbox (or pay Nous to host), with the model you choose. [Grok Bot](https://docs.x.ai/grok-bot/overview) from SpaceXSI is a hosted service: your Bots share a cloud computer that SpaceXSI runs, and the service picks the model for each task.
 
@@ -72,7 +72,7 @@ The real differences for API and test work:
 
 - **Where the commands run.** Hermes Agent runs `npm test` or `k6 run` where you installed it, which can be next to your local services. Grok Bot runs them on its cloud computer, so a mock server on `localhost` there is not your laptop's `localhost`. Grok Bot can run commands on your desktop only if you turn that on.
 - **Secrets.** Hermes Agent reads keys from your config and filters environment variables passed to MCP subprocesses. Grok Bot asks for API keys through a secret card and keeps logins in Vault. Either way, don't hand an agent production write access.
-- **CI is still the judge.** Neither agent replaces a deterministic suite. Let the agent write or fix [Playwright](/tools/playwright/) tests or [Postman](/tools/postman/) collections, then let CI decide. See [using AI agents in API and E2E testing](/guides/ai-agents-for-testing/) for patterns that keep this safe.
+- **CI is still the judge.** Neither agent replaces a deterministic suite. Let the agent write or fix [Playwright](/tools/playwright/) tests or [Postman](/tools/postman/) collections, then let CI decide. See [using AI agents in API and E2E testing](/guides/ai-agents-for-testing/) for patterns that keep this safe. For a recorded walkthrough that installs Hermes Agent and uses it to add a Playwright test, see the [Hermes Agent tutorial](/guides/hermes-agent-tutorial/).
 
 ## Choose Hermes Agent if
 
