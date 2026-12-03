@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.47.0",
+    "releaseDate": "2026-10-21T20:30:45",
+    "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.47.0",
+    "source": "pypi",
+    "summary": "Breaking: the web UI's `/stop` and `/stats/reset` endpoints are now POST-only (a CSRF fix), so GET callers must change. Also creates missing output dirs and fixes FastHttpUser, OTEL and worker bugs.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "2.46.7",
     "releaseDate": "2026-10-04T20:51:35",
     "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.46.7",

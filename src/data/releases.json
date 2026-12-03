@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T07:25:11.486Z",
+  "lastUpdated": "2026-12-03T07:20:23.483Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1016",
-      "releaseDate": "2026-12-02T02:34:02Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1016",
+      "version": "1.0.1031",
+      "releaseDate": "2026-12-03T04:43:49Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1031",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1016 lists only per-service emulation fixes (for example KMS, EKS, ECS, CloudFormation); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1031 lists only per-service emulation fixes (for example DynamoDB, EKS, EC2, CloudFormation); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.234.0",
-      "releaseDate": "2026-12-01T19:32:04.692Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.234.0",
+      "version": "5.238.1",
+      "releaseDate": "2026-12-02T21:07:36.812Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.238.1",
       "source": "npm",
-      "summary": "5.231.0–5.234.0 add `layout.dev-portal-placement`, `dev-portal-path` and `steps.show-trailing-line` to docs.yml, and stop `fern generate --docs` failing with “fetch failed” on builds over 5.5 minutes.",
+      "summary": "5.235.0–5.238.1 add `agents.security-txt`, `header-tabs` switcher placement and SDK Config `specUrls`, refuse to publish empty docs sites, and fix the `date-time-rfc-2822` example weekday.",
       "status": "reviewed"
     },
     "fishery": {
@@ -169,12 +169,11 @@
       "status": "reviewed"
     },
     "locust": {
-      "version": "2.47.0",
-      "releaseDate": "2026-10-21T20:30:45",
-      "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.47.0",
+      "version": "2.48.0",
+      "releaseDate": "2026-12-02T11:07:26",
+      "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.48.0",
       "source": "pypi",
-      "summary": "Breaking: the web UI's `/stop` and `/stats/reset` endpoints are now POST-only (a CSRF fix), so GET callers must change. Also creates missing output dirs and fixes FastHttpUser, OTEL and worker bugs.",
-      "breaking": true,
+      "summary": "Fixes FastHttpUser form encoding and decompression, CSV UTF-8 writes and MQTT 5 SUBACK failures. Requires certifi 2026.10.19+ and urllib3 2.8.0+ after the eMudhra CA compromise (GHSA-6q48-6c7w-9gw2).",
       "status": "reviewed"
     },
     "maestro": {
@@ -269,11 +268,12 @@
       "status": "reviewed"
     },
     "opentelemetry": {
-      "version": "3.1.1",
-      "releaseDate": "2026-11-09T16:59:26.912Z",
-      "releaseUrl": "https://github.com/open-telemetry/opentelemetry-js/releases/tag/v3.1.1",
+      "version": "3.1.2",
+      "releaseDate": "2026-12-02T19:56:57.908Z",
+      "releaseUrl": "https://github.com/open-telemetry/opentelemetry-js/releases/tag/v3.1.2",
       "source": "npm",
-      "status": "draft"
+      "summary": "Patch: stops a warning when a resource attribute is undefined, and speeds up span and log creation by using named imports from `@opentelemetry/api`. No feature or breaking changes.",
+      "status": "reviewed"
     },
     "pact": {
       "version": "17.1.4",
@@ -328,11 +328,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.86.0",
-      "releaseDate": "2026-11-30T15:45:32.094Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.86.0",
+      "version": "2.87.0",
+      "releaseDate": "2026-12-02T15:58:54.673Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.87.0",
       "source": "npm",
-      "summary": "2.85.0–2.86.0 add Arazzo lint rules, Respect RESPONSE_HEADER_CHECK and format validation, and fix false outputs-defined errors on shared stepIds plus Respect stack overflows on recursive schemas.",
+      "summary": "Adds lint rules for invalid `additionalOperations`, parameter and XML combinations, and tighter `querystring` checks, and fixes lint, score/join/split parse errors, boolean schemas and Respect tokens.",
       "status": "reviewed"
     },
     "rozenite": {
