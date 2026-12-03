@@ -1,0 +1,10 @@
+[
+  {
+    "version": "1.0.1016",
+    "releaseDate": "2026-12-02T02:34:02Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1016",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1016 lists only per-service emulation fixes (for example KMS, EKS, ECS, CloudFormation); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  }
+]
