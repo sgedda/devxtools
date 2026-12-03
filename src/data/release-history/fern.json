@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.234.0",
+    "releaseDate": "2026-12-01T19:32:04.692Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.234.0",
+    "source": "npm",
+    "summary": "5.231.0–5.234.0 add `layout.dev-portal-placement`, `dev-portal-path` and `steps.show-trailing-line` to docs.yml, and stop `fern generate --docs` failing with “fetch failed” on builds over 5.5 minutes.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.230.4",
     "releaseDate": "2026-11-25T19:48:31.663Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.230.4",
