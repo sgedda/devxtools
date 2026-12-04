@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.813.1",
+    "releaseDate": "2026-11-29T13:54:41Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.1",
+    "source": "github",
+    "summary": "1.813.0–1.813.1 add Values helpers for generated enums, fix TypeScript typed error data and C# additionalProperties, and tighten CLI --jq and output-format checks. Removes quickstart --from sandbox.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.812.1",
     "releaseDate": "2026-11-26T13:51:28Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.812.1",
