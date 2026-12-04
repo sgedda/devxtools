@@ -10,7 +10,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, {
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevX Tools"
 datePublished: "2026-10-15"
-dateModified: "2026-11-30"
+dateModified: "2026-12-04"
 tested_with: "@pact-foundation/pact 17.1.4 (pact_ffi 0.5.8, Pact Specification V4), @pact-foundation/pact-cli 19.0.0 (help output only, re-checked 2026-11-30), Vitest 5.0.5, msw 3.0.3, Express 5.3.0, Node 22.23.3; Pact JS tests 2026-10-15"
 tools: ["pact", "msw", "prism", "microcks", "wiremock", "spectral"]
 ---
@@ -255,7 +255,7 @@ npx pact-broker can-i-deploy --pacticipant web-app --version "$GIT_SHA" --to-env
 npx pact-broker record-deployment --pacticipant web-app --version "$GIT_SHA" --environment production
 ```
 
-In `@pact-foundation/pact-cli` 19.0.0 the hyphenated `pact-broker` command still works and prints a deprecation notice recommending `pact broker`. The flags above are still listed in the 19.0.0 help.
+In `@pact-foundation/pact-cli` 19.0.0 the hyphenated `pact-broker` command still works and prints a deprecation notice recommending `pact broker`. The flags above are still listed in the 19.0.0 help. `@pact-foundation/pact-cli` 19.0.1 was published on 3 Dec 2026; we haven't re-checked its help output.
 
 `can-i-deploy` exits 0 or 1 depending on whether that version has successful verifications with the versions currently in the target environment, so it can gate a deploy directly. In the provider, point the `Verifier` at the broker (`pactBrokerUrl`, `consumerVersionSelectors`, `publishVerificationResult: true`, `providerVersion`, `providerVersionBranch`) instead of `pactUrls`. Broker **webhooks** can trigger the provider build when a consumer publishes a changed pact. We didn't run a broker for this page.
 

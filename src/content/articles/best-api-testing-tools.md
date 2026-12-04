@@ -9,7 +9,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Testing", url: "/testing/" },
 schema: ["TechArticle", "ItemList", "BreadcrumbList", "FAQPage"]
 author: "DevX Tools"
 datePublished: "2026-10-15"
-dateModified: "2026-11-11"
+dateModified: "2026-12-04"
 tested_with: "Newman 6.2.3, Bru CLI 4.3.0, Inso 13.3.1, Hoppscotch CLI 0.31.4, @playwright/test 1.65.0, Vitest 5.0.5 + supertest 7.3.1, Spectral CLI 6.17.0, Prism 5.16.0, Schemathesis 4.33.2, k6 2.3.0, WireMock standalone 4.0.0-beta.40 (Java 21), Mockoon CLI 9.10.0, MSW 3.0.3, Express 5.3.0, Node 22.23.4 (Bruno, Playwright) and Node 24.22.1 (fixture API, Mockoon), Python 3.13.5; Bru, Playwright, Schemathesis and Mockoon re-run 2026-11-11, others 2026-10-15"
 tools: ["postman", "bruno", "insomnia", "hoppscotch", "httpie", "yaak", "playwright", "pact", "prism", "spectral", "msw", "wiremock", "mockoon", "k6", "locust", "gatling", "artillery"]
 ---
@@ -227,7 +227,7 @@ Put it in front of your API during E2E or Playwright runs and you get spec valid
 
 ### Spectral
 
-[Spectral](/tools/spectral/) (6.17.0) lints the spec itself, covering missing descriptions, tags, inconsistent naming and your own style rules, before any code exists. `spectral:oas` flagged eight warnings in our spec (missing `info.contact`, operation descriptions and tags). Note that warnings alone **exit 0**. Add `--fail-severity=warn` if you want them to fail CI.
+[Spectral](/tools/spectral/) (tested with 6.17.0 on 2026-10-15) lints the spec itself, covering missing descriptions, tags, inconsistent naming and your own style rules, before any code exists. `spectral:oas` flagged eight warnings in our spec (missing `info.contact`, operation descriptions and tags). Note that warnings alone **exit 0**. Add `--fail-severity=warn` if you want them to fail CI.
 
 ### Dredd (legacy)
 
@@ -279,7 +279,7 @@ This ran in our Vitest 5 suite, which also covers errors, network failures, dela
 
 ### k6
 
-[k6](/tools/k6/) (2.3.0) scripts load tests in JavaScript and fails the run when a threshold fails, which makes it CI-friendly:
+[k6](/tools/k6/) (tested with 2.3.0 on 2026-10-15) scripts load tests in JavaScript and fails the run when a threshold fails, which makes it CI-friendly:
 
 ```js
 import http from 'k6/http';
