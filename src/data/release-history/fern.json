@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.238.1",
+    "releaseDate": "2026-12-02T21:07:36.812Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.238.1",
+    "source": "npm",
+    "summary": "5.235.0–5.238.1 add `agents.security-txt`, `header-tabs` switcher placement and SDK Config `specUrls`, refuse to publish empty docs sites, and fix the `date-time-rfc-2822` example weekday.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.234.0",
     "releaseDate": "2026-12-01T19:32:04.692Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.234.0",

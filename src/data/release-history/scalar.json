@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.86.1",
+    "releaseDate": "2026-12-01T13:40:23.669Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Patch: keeps response tabs, media-type selections and examples in sync when the API description changes, and keeps each server selectable when entries share a URL template.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.86.0",
     "releaseDate": "2026-11-30T13:02:25.087Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",

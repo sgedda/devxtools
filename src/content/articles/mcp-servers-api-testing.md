@@ -9,7 +9,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, {
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevXTools"
 datePublished: "2026-11-30"
-dateModified: "2026-11-30"
+dateModified: "2026-12-04"
 tools: ["playwright", "postman", "mockoon", "k6", "appium", "mockifyer"]
 affiliation: "**Disclosure:** Mockifyer, listed last below, is built by Sebastian Gedda, who runs devxtools.dev. Otherwise devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links. The order is not a ranking."
 ---
@@ -56,7 +56,7 @@ Postman's server works on your Postman account: workspaces, collections, specs, 
 
 ## Mockoon CLI: local mock servers on demand
 
-Mockoon CLI 9.10.0 includes an `mcp` command. Run `mockoon-cli mcp` and it prints the config snippet for your client. It exposes four tools: `list_mocks`, `start_mock`, `stop_mock` and `list_running_mocks`. It reads mock files from the Mockoon desktop app's storage folder, plus any folders listed in `MOCKOON_DATA_DIRS`.
+Mockoon CLI 9.11.0 includes an `mcp` command (the `mcp` command code is identical in the 9.10.0 and 9.11.0 npm packages, which we diffed on 4 Dec 2026 without running it). Run `mockoon-cli mcp` and it prints the config snippet for your client. It exposes four tools: `list_mocks`, `start_mock`, `stop_mock` and `list_running_mocks`. It reads mock files from the Mockoon desktop app's storage folder, plus any folders listed in `MOCKOON_DATA_DIRS`.
 
 **Good for:** letting an agent start the right mock before it runs a test, then stop it afterwards.
 
@@ -128,7 +128,7 @@ Yes. Postman runs a remote server at mcp.postman.com with OAuth, and publishes a
 
 ### Can an agent start a Mockoon mock server?
 
-Yes. Mockoon CLI 9.10.0 has an `mcp` command with `list_mocks`, `start_mock`, `stop_mock` and `list_running_mocks`. It doesn't edit routes.
+Yes. Mockoon CLI 9.11.0 has an `mcp` command with `list_mocks`, `start_mock`, `stop_mock` and `list_running_mocks`. It doesn't edit routes.
 
 ### Is the k6 MCP server production-ready?
 
