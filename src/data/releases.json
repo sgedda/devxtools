@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T07:20:23.483Z",
+  "lastUpdated": "2026-12-04T07:17:41.141Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1031",
-      "releaseDate": "2026-12-03T04:43:49Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1031",
+      "version": "1.0.1046",
+      "releaseDate": "2026-12-04T03:23:04Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1046",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1031 lists only per-service emulation fixes (for example DynamoDB, EKS, EC2, CloudFormation); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1046 lists only per-service emulation fixes (for example Kinesis Video, ECS, SSM, Lambda); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.238.1",
-      "releaseDate": "2026-12-02T21:07:36.812Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.238.1",
+      "version": "5.239.1",
+      "releaseDate": "2026-12-03T21:08:04.605Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.239.1",
       "source": "npm",
-      "summary": "5.235.0–5.238.1 add `agents.security-txt`, `header-tabs` switcher placement and SDK Config `specUrls`, refuse to publish empty docs sites, and fix the `date-time-rfc-2822` example weekday.",
+      "summary": "5.238.2–5.239.1 apply per-generator `api.specs` settings like top-level ones, add a per-spec `base-url-name` for `group-multi-api-environments`, and fix `{% if %}` conditionals in docs profiles.",
       "status": "reviewed"
     },
     "fishery": {
@@ -209,11 +209,11 @@
       "status": "reviewed"
     },
     "mockoon": {
-      "version": "9.10.0",
-      "releaseDate": "2026-10-29T13:20:20.079Z",
-      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.10.0",
+      "version": "9.11.0",
+      "releaseDate": "2026-12-03T10:23:23.127Z",
+      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
       "source": "npm",
-      "summary": "Mockoon Pro, the self-hosted collaboration and deployment server, leaves beta and adds workspaces for multiple teams, mixed local and SSO sign-in, and role changes in the admin portal.",
+      "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
     },
     "mockserver": {
@@ -344,11 +344,11 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.86.1",
-      "releaseDate": "2026-12-01T13:40:23.669Z",
+      "version": "1.86.2",
+      "releaseDate": "2026-12-03T14:02:50.472Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: keeps response tabs, media-type selections and examples in sync when the API description changes, and keeps each server selectable when entries share a URL template.",
+      "summary": "Patch: resolves relative description links and `pluginUrls` against the page (a self-hosted bundle in another folder needs absolute plugin URLs), and syncs samples with named response examples.",
       "status": "reviewed"
     },
     "schemathesis": {
@@ -378,11 +378,12 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.813.1",
-      "releaseDate": "2026-11-29T13:54:41Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.1",
+      "version": "1.813.4",
+      "releaseDate": "2026-12-03T14:03:35Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.4",
       "source": "github",
-      "summary": "1.813.0–1.813.1 add Values helpers for generated enums, fix TypeScript typed error data and C# additionalProperties, and tighten CLI --jq and output-format checks. Removes quickstart --from sandbox.",
+      "summary": "Breaking: 1.813.2–1.813.4 remove `speakeasy ask`, `speakeasy suggest` and `ci suggest`/`ci finalize` (the CI stubs exit 1). Generated MCP servers now require patched cross-spawn and minimatch.",
+      "breaking": true,
       "status": "reviewed"
     },
     "spectral": {
