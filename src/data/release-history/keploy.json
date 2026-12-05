@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.7.42",
+    "releaseDate": "2026-12-02T01:25:52Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.42",
+    "source": "github",
+    "summary": "3.7.39–3.7.42 record and replay HTTP/1 calls open at stop (long-poll, streaming), decode zstd bodies, record every gRPC stream message, and harden UDP DNS (multi-nameserver pods use 26790–26819).",
+    "status": "reviewed"
+  },
+  {
     "version": "3.7.38",
     "releaseDate": "2026-11-30T14:46:25Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.38",

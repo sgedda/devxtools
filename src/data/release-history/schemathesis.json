@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.34.4",
+    "releaseDate": "2026-11-27T12:09:12Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.4",
+    "source": "github",
+    "summary": "Fixes false low_valid_rate warnings when --generation-unique-inputs skips earlier-phase duplicates, and a fuzzing bias that overused a parameter example or one known resource id.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.34.3",
     "releaseDate": "2026-11-27T00:03:14Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.3",

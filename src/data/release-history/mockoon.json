@@ -1,5 +1,13 @@
 [
   {
+    "version": "9.10.0",
+    "releaseDate": "2026-10-29T13:20:20.079Z",
+    "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.10.0",
+    "source": "npm",
+    "summary": "Mockoon Pro, the self-hosted collaboration and deployment server, leaves beta and adds workspaces for multiple teams, mixed local and SSO sign-in, and role changes in the admin portal.",
+    "status": "reviewed"
+  },
+  {
     "version": "9.9.0",
     "releaseDate": "2026-09-16T13:23:55.427Z",
     "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.9.0",
