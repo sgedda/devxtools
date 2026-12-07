@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T07:20:23.483Z",
+  "lastUpdated": "2026-12-07T18:57:04.205Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -17,12 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1031",
-      "releaseDate": "2026-12-03T04:43:49Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1031",
+      "version": "1.0.1111",
+      "releaseDate": "2026-12-07T13:55:06Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1111",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1031 lists only per-service emulation fixes (for example DynamoDB, EKS, EC2, CloudFormation); no new features or breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -71,12 +70,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.238.1",
-      "releaseDate": "2026-12-02T21:07:36.812Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.238.1",
+      "version": "5.242.0",
+      "releaseDate": "2026-12-07T18:08:27.827Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.242.0",
       "source": "npm",
-      "summary": "5.235.0–5.238.1 add `agents.security-txt`, `header-tabs` switcher placement and SDK Config `specUrls`, refuse to publish empty docs sites, and fix the `date-time-rfc-2822` example weekday.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "fishery": {
       "version": "2.4.0",
@@ -161,12 +159,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.7.42",
-      "releaseDate": "2026-12-02T01:25:52Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.42",
+      "version": "3.8.2",
+      "releaseDate": "2026-12-05T07:50:52Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.2",
       "source": "github",
-      "summary": "3.7.39–3.7.42 record and replay HTTP/1 calls open at stop (long-poll, streaming), decode zstd bodies, record every gRPC stream message, and harden UDP DNS (multi-nameserver pods use 26790–26819).",
-      "status": "reviewed"
+      "status": "draft"
     },
     "locust": {
       "version": "2.48.0",
@@ -201,20 +198,18 @@
       "status": "draft"
     },
     "mockifyer": {
-      "version": "1.10.199",
-      "releaseDate": "2026-11-23T11:12:52.855Z",
-      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.10.199",
+      "version": "1.11.0",
+      "releaseDate": "2026-12-07T11:50:11.829Z",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.11.0",
       "source": "npm",
-      "summary": "Installs mockifyer-web dependencies in the npm-publish quality check.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "mockoon": {
-      "version": "9.10.0",
-      "releaseDate": "2026-10-29T13:20:20.079Z",
-      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.10.0",
+      "version": "9.11.0",
+      "releaseDate": "2026-12-03T10:23:23.127Z",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
-      "summary": "Mockoon Pro, the self-hosted collaboration and deployment server, leaves beta and adds workspaces for multiple teams, mixed local and SSO sign-in, and role changes in the admin portal.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "mockserver": {
       "version": "9.4.1",
@@ -235,12 +230,11 @@
       "status": "reviewed"
     },
     "msw": {
-      "version": "3.0.8",
-      "releaseDate": "2026-11-26T01:15:45.559Z",
-      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.8",
+      "version": "3.0.9",
+      "releaseDate": "2026-12-05T01:22:43.749Z",
+      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.9",
       "source": "npm",
-      "summary": "Resets generators on `.resetHandlers()`, so they no longer keep state after handlers are reset.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "nock": {
       "version": "15.0.7",
@@ -338,26 +332,24 @@
     "rozenite": {
       "version": "2.8.0",
       "releaseDate": "2026-11-24T13:44:37.134Z",
-      "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.0",
+      "releaseUrl": "https://github.com/callstackincubator/rozenite/releases/tag/v2.8.0",
       "source": "npm",
       "summary": "The 2.8.0 changelog for the `rozenite` package lists only dependency version bumps and no user-facing notes. There is no GitHub release or tag for 2.8.0.",
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.86.1",
-      "releaseDate": "2026-12-01T13:40:23.669Z",
+      "version": "1.87.0",
+      "releaseDate": "2026-12-04T13:13:56.816Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: keeps response tabs, media-type selections and examples in sync when the API description changes, and keeps each server selectable when entries share a URL template.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "schemathesis": {
-      "version": "4.34.4",
-      "releaseDate": "2026-11-27T12:09:12Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.4",
+      "version": "4.35.2",
+      "releaseDate": "2026-12-07T18:51:40Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.2",
       "source": "github",
-      "summary": "Fixes false low_valid_rate warnings when --generation-unique-inputs skips earlier-phase duplicates, and a fuzzing bias that overused a parameter example or one known resource id.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "sentry": {
       "version": "26.11.0",
@@ -378,12 +370,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.813.1",
-      "releaseDate": "2026-11-29T13:54:41Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.1",
+      "version": "1.813.4",
+      "releaseDate": "2026-12-03T14:03:35Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.4",
       "source": "github",
-      "summary": "1.813.0–1.813.1 add Values helpers for generated enums, fix TypeScript typed error data and C# additionalProperties, and tighten CLI --jq and output-format checks. Removes quickstart --from sandbox.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "spectral": {
       "version": "6.17.1",

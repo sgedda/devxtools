@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.0.8",
+    "releaseDate": "2026-11-26T01:15:45.559Z",
+    "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.8",
+    "source": "npm",
+    "summary": "Resets generators on `.resetHandlers()`, so they no longer keep state after handlers are reset.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.0.7",
     "releaseDate": "2026-11-18T01:16:47.792Z",
     "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.7",
