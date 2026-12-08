@@ -63,7 +63,7 @@ const jsonLd = {
           "name": "Is Bruno free for commercial use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The open-source edition is MIT-licensed, and MIT allows commercial use. The paid Pro and Ultimate tiers add features such as Git push and branching in the built-in UI, private Git providers, more workspaces, SSO/SCIM and support. You don't need them to use Bruno at work."
+            "text": "Yes. The open-source edition is MIT-licensed, and MIT allows commercial use. The paid Pro, Ultimate and Enterprise tiers add features such as Git push and branching in the built-in UI, private Git providers, more workspaces and support. SSO and SCIM are on Enterprise only ($18/user/month billed annually). You don't need them to use Bruno at work."
           }
         },
         {
@@ -195,7 +195,7 @@ const jsonLd = {
               <td>HTTP, REST, GraphQL, gRPC</td>
               <td>Bru CLI</td>
               <td>Local, beta</td>
-              <td>Pro $6, Ultimate $11 /user/mo (annual)</td>
+              <td>Pro $6, Ultimate $11, Enterprise $18 /user/mo (annual)</td>
             </tr>
             <tr>
               <td><strong><a href="/tools/hoppscotch/">Hoppscotch</a></strong></td>
@@ -215,7 +215,7 @@ const jsonLd = {
               <td>REST, gRPC, GraphQL, SOAP, WebSocket, Socket.IO, SSE</td>
               <td>Inso CLI</td>
               <td>Yes (metered)</td>
-              <td>Pro $12/user/mo; Enterprise $45/user/mo</td>
+              <td>Pro $12/user/mo monthly, $10/user/mo annual; Enterprise $45/user/mo</td>
             </tr>
             <tr>
               <td><strong><a href="/tools/httpie/">HTTPie</a></strong></td>
@@ -286,8 +286,8 @@ const jsonLd = {
         <li><strong>CI:</strong> the Bru CLI (<code>npm i -g @usebruno/cli</code>) runs collections and writes JUnit, JSON or HTML reports. We ran <code>bru run --env local --reporter-junit results.xml</code>, and it passed. From CLI v3, scripts run in <strong>Safe Mode</strong> by default. Add <code>--sandbox=developer</code> only for trusted collections that need npm modules or filesystem access. There's also an official GitHub Action (<code>usebruno/bruno-cli-action@v1</code>).</li>
         <li><strong>Import from Postman:</strong> export the collection (v2.1) and environments, then import them in the Bruno app. Common <code>pm.*</code> calls are translated, or you can choose <strong>Preserve scripts</strong> to keep them verbatim. Environment values all become strings. Bulk import of a full Postman data dump is Ultimate-only.</li>
         <li><strong>Mocks:</strong> local <strong>mock servers (beta)</strong>, backed by saved response examples or an OpenAPI spec. They run while the desktop app is open.</li>
-        <li><strong>Limits:</strong> on the free edition, the built-in Git UI covers clone, init, diffs and pull. Push, branches, stash and merge-conflict resolution are paid. Free also gets 2 workspaces, public Git providers only, and 5 OpenAPI syncs a month. Secret-manager integrations, SSO, SCIM and audit logs are Ultimate-only.</li>
-        <li><strong>Pricing (2026-10-15):</strong> Open Source $0. Pro $6/user/month and Ultimate $11/user/month, billed annually. 14-day Ultimate trial.</li>
+        <li><strong>Limits:</strong> on the free edition, the built-in Git UI covers clone, init, diffs and pull. Push, branches, stash and merge-conflict resolution are paid. Free also gets 2 workspaces, public Git providers only, and 5 OpenAPI syncs a month. Secret-manager integrations and audit logs are on Ultimate and Enterprise; SSO and SCIM are Enterprise only.</li>
+        <li><strong>Pricing (2026-10-15):</strong> Open Source $0. Pro $6/user/month, Ultimate $11/user/month and Enterprise $18/user/month, billed annually. 14-day Ultimate trial.</li>
       </ul>
 
       <p>For a deeper head-to-head, see <a href="/comparisons/bruno-vs-postman/">Bruno vs Postman</a>.</p>
@@ -317,8 +317,11 @@ const jsonLd = {
         </li>
         <li><strong>Mocks:</strong> a hosted mock server with 1,000 requests/month on Essentials and 10,000 on Pro, then $10 per 25,000 requests. Unlimited on Enterprise.</li>
         <li><strong>Licence:</strong> Apache-2.0.</li>
-        <li><strong>Pricing (2026-10-15):</strong> Essentials $0. Pro $12/user/month. Enterprise $45/user/month, self-serve up to 50 users (SSO, SCIM, vault integrations).</li>
+        <li><strong>Pricing (2026-10-15):</strong> Essentials $0. Pro $12/user/month billed monthly, $10/user/month billed annually. Enterprise $45/user/month, self-serve up to 50 users (SSO, SCIM, vault integrations).</li>
+
       </ul>
+
+      <p>For a head-to-head, see <a href="/comparisons/postman-vs-insomnia-vs-rest-client/">Postman vs Insomnia vs REST Client</a>.</p>
 
       <h3 id="httpie">HTTPie</h3>
 
@@ -357,6 +360,8 @@ Accept: application/json`}</code></pre>
           The files live in your repo and review cleanly. There's no runner or assertions, so pair it with real tests.
         </li>
       </ul>
+
+      <p>For a head-to-head, see <a href="/comparisons/postman-vs-insomnia-vs-rest-client/">Postman vs Insomnia vs REST Client</a>.</p>
 
       <h3 id="apidog">Apidog</h3>
 
@@ -537,7 +542,7 @@ Accept: application/json`}</code></pre>
       <p>Yes. Bruno (MIT), Hoppscotch (MIT), Insomnia (Apache-2.0) and the HTTPie CLI (BSD-3-Clause) are open source. Yaak's source is MIT, but it asks for a paid licence for its prebuilt app when used at work.</p>
 
       <h3>Is Bruno free for commercial use?</h3>
-      <p>Yes. The open-source edition is MIT-licensed, and MIT allows commercial use. The paid Pro and Ultimate tiers add features such as Git push and branching in the built-in UI, private Git providers, more workspaces, SSO/SCIM and support. You don't need them to use Bruno at work.</p>
+      <p>Yes. The open-source edition is MIT-licensed, and MIT allows commercial use. The paid Pro, Ultimate and Enterprise tiers add features such as Git push and branching in the built-in UI, private Git providers, more workspaces and support. SSO and SCIM are on Enterprise only ($18/user/month billed annually). You don't need them to use Bruno at work.</p>
 
       <h3>What is the best Postman alternative for Mac / VS Code?</h3>
       <p>All the desktop tools here run on macOS. If you want to stay in VS Code, use Thunder Client (its free plan needs a free account and no longer limits the number of collections, with up to 50 requests per collection; it includes the CLI and CI/CD, while Git Sync needs a paid plan) or the free REST Client extension with <code>.http</code> files.</p>
@@ -578,7 +583,7 @@ Accept: application/json`}</code></pre>
       <footer class="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800">
         <p class="text-sm text-zinc-600 dark:text-zinc-400">
           <strong>Related:</strong> 
-          <a href="/comparisons/bruno-vs-postman/">Bruno vs Postman</a> • 
+          <a href="/comparisons/bruno-vs-postman/">Bruno vs Postman</a> • <a href="/comparisons/postman-vs-insomnia-vs-rest-client/">Postman vs Insomnia vs REST Client</a> • 
           <a href="/tools/bruno/">Bruno</a> • 
           <a href="/tools/postman/">Postman</a> • 
           <a href="/comparisons/">All comparisons</a>
