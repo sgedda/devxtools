@@ -42,7 +42,7 @@ const jsonLd = {
           "name": "Is Bruno free for commercial use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The open-source edition is MIT-licensed, and you can use it at work. Pro and Ultimate are optional. They add Git UI features such as push and branching, private Git providers, unlimited workspaces, SSO/SCIM and support."
+            "text": "Yes. The open-source edition is MIT-licensed, and you can use it at work. Pro, Ultimate and Enterprise are optional. They add Git UI features such as push and branching, private Git providers, unlimited workspaces and support. SSO and SCIM are on Enterprise."
           }
         },
         {
@@ -50,7 +50,7 @@ const jsonLd = {
           "name": "Is Bruno more secure than Postman?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bruno stores nothing in a vendor cloud, which shrinks your exposure. Postman offers more centralised controls (vaults, audit logs, SCIM, EU data residency) on paid plans. Which one is more secure depends on whether your bigger risk is data leaving your network or ungoverned access."
+            "text": "Bruno stores nothing in a vendor cloud, which shrinks your exposure. Postman offers more centralised controls (vaults, audit logs, SCIM, EU data residency) on paid plans. Which one is \"more secure\" depends on whether your bigger risk is data leaving your network or ungoverned access."
           }
         },
         {
@@ -121,7 +121,7 @@ const jsonLd = {
           <tbody>
             <tr>
               <td>Licence</td>
-              <td>MIT open-source core; paid Pro and Ultimate</td>
+              <td>MIT open-source core; paid Pro, Ultimate and Enterprise</td>
               <td>Proprietary; Free plan</td>
             </tr>
             <tr>
@@ -171,12 +171,12 @@ const jsonLd = {
             </tr>
             <tr>
               <td>SSO / SCIM</td>
-              <td>Ultimate</td>
+              <td>Enterprise</td>
               <td>SSO via a $6/user/month add-on on Team; SCIM on Enterprise</td>
             </tr>
             <tr>
               <td>Price (2026-12-08, billed annually)</td>
-              <td>$0 / Pro $6 / Ultimate $11 per user/month</td>
+              <td>$0 / Pro $6 / Ultimate $11 / Enterprise $18 per user/month</td>
               <td>$0 (1 user) / Solo $9/month / Team $19 per user/month / Enterprise custom</td>
             </tr>
           </tbody>
@@ -243,7 +243,7 @@ tests {
 
       <h2 id="collaboration">Collaboration: Git vs workspaces</h2>
 
-      <p><strong>Bruno's model is Git.</strong> You share by pushing, review in PRs, and branch with your code. In the built-in Git UI, the free edition covers cloning, initialising, viewing diffs and pulling. Pushing, branching, checkout, stash and merge-conflict resolution are listed on Pro and Ultimate. The <code>git</code> command line works with any tier, because the files are plain text.</p>
+      <p><strong>Bruno's model is Git.</strong> You share by pushing, review in PRs, and branch with your code. In the built-in Git UI, the free edition covers cloning, initialising, viewing diffs and pulling. Pushing, branching, checkout, stash and merge-conflict resolution are listed on Pro, Ultimate and Enterprise. The <code>git</code> command line works with any tier, because the files are plain text.</p>
 
       <p><strong>Postman's model is shared workspaces.</strong> Changes sync live, viewers can be invited, and people who never touch Git can comment, fork and send requests. On the March 2026 plans, <strong>Free and Solo are single-user</strong>. A Free team with several members becomes read-only except for one admin. Shared workspaces, unlimited viewers and basic RBAC start on <strong>Team</strong> ($19 per user/month billed annually, $23 monthly).</p>
 
@@ -319,8 +319,8 @@ tests {
 
       <ul>
         <li><strong>Data location.</strong> Bruno keeps collections on your disk and has no sync service, so your exposure is whatever your Git host and laptops already have. Postman syncs to its cloud when you're signed in. Enterprise adds EU-only data residency, audit logs and a private API network.</li>
-        <li><strong>Secrets.</strong> Bruno has secret management in every tier, and integrations with external secret managers are Ultimate-only. Postman has a Local Vault and local secret scanning on every plan, a Shared Vault on Solo and above, and external vault integrations (Azure Key Vault, HashiCorp Vault, AWS Secrets Manager, 1Password) through the Enterprise Advanced Security add-on.</li>
-        <li><strong>Identity.</strong> Bruno lists SSO, SCIM and audit logs on <strong>Ultimate</strong>. Postman Team can add SSO for $6 per user/month. SCIM and audit logs are on Enterprise.</li>
+        <li><strong>Secrets.</strong> Bruno has secret management in every tier, and integrations with external secret managers are on Ultimate and Enterprise. Postman has a Local Vault and local secret scanning on every plan, a Shared Vault on Solo and above, and external vault integrations (Azure Key Vault, HashiCorp Vault, AWS Secrets Manager, 1Password) through the Enterprise Advanced Security add-on.</li>
+        <li><strong>Identity.</strong> Bruno lists SSO and SCIM on <strong>Enterprise</strong>, and audit logs on <strong>Ultimate</strong> and <strong>Enterprise</strong>. Postman Team can add SSO for $6 per user/month. SCIM and audit logs are on Enterprise.</li>
         <li><strong>Air-gapped use.</strong> Bruno works fully offline. Postman's offline mode is the lightweight client, without collections or environments.</li>
       </ul>
 
@@ -356,7 +356,7 @@ tests {
             </tr>
             <tr>
               <td>Enterprise</td>
-              <td>Ultimate: $11/user/month billed annually (SSO, SCIM, audit logs, secret-manager integrations)</td>
+              <td>Enterprise: $18/user/month billed annually (SSO, SCIM, audit logs, integration with secret managers)</td>
               <td>Enterprise: contact sales. SSO is a $6/user/month add-on on Team</td>
             </tr>
           </tbody>
@@ -365,7 +365,7 @@ tests {
       </div>
       <p class="dx-table__hint" aria-hidden="true">Swipe the table left to see all columns.</p>
 
-      <p class="text-sm text-zinc-600 dark:text-zinc-400"><em>Prices checked 2026-12-08.</em> For a 10-person team on annual billing, list prices are <strong>$720/year</strong> on Bruno Pro vs <strong>$2,280/year</strong> on Postman Team. With SSO, it's <strong>$1,320</strong> (Bruno Ultimate) vs <strong>$3,000</strong> (Postman Team plus Simple Security). Bruno's pricing page says "Bruno Enterprise can save teams more than 60%". That's a vendor claim. Our figures are list prices only and ignore usage-based extras such as Postman AI credits and monitor overages.</p>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400"><em>Prices checked 2026-12-08.</em> For a 10-person team on annual billing, list prices are <strong>$720/year</strong> on Bruno Pro vs <strong>$2,280/year</strong> on Postman Team. With SSO, it's <strong>$2,160</strong> (Bruno Enterprise) vs <strong>$3,000</strong> (Postman Team plus Simple Security). Bruno's pricing page says "Bruno Enterprise can save teams more than 60%". That's a vendor claim. Our figures are list prices only and ignore usage-based extras such as Postman AI credits and monitor overages.</p>
 
       <h2 id="migrating">Migrating from Postman to Bruno</h2>
 
@@ -381,7 +381,7 @@ tests {
 
       <h2 id="verdict">Verdict: when to choose Bruno, when to choose Postman</h2>
 
-      <p><strong>Bruno wins on</strong> a no-account, no-cloud workflow, working offline or air-gapped, and price. It's MIT-licensed and free for commercial use, and its paid tiers cost about a third (Pro vs Team) to just over half (Ultimate vs Team plus SSO) of Postman's per-seat list price.</p>
+      <p><strong>Bruno wins on</strong> a no-account, no-cloud workflow, working offline or air-gapped, and price. It's MIT-licensed and free for commercial use, and its paid tiers cost about a third (Pro vs Team) to roughly three quarters (Enterprise vs Team plus SSO) of Postman's per-seat list price.</p>
 
       <p><strong>Postman wins on</strong> hosted mocks and monitors, documentation publishing, collaboration with non-Git users, more protocols listed (WebSocket, MQTT), built-in AI tooling, and enterprise governance. With Native Git, it has also closed much of the "collections as code" gap, as long as you accept signing in and switching CI from Newman to the Postman CLI.</p>
 
@@ -393,7 +393,7 @@ tests {
       <p>It depends on the job. For offline, Git-based collection work with no vendor account, Bruno is the better fit. For hosted mocks, monitors and collaborating with non-developers, Postman does more.</p>
 
       <h3>Is Bruno free for commercial use?</h3>
-      <p>Yes. The open-source edition is MIT-licensed, and you can use it at work. Pro and Ultimate are optional. They add Git UI features such as push and branching, private Git providers, unlimited workspaces, SSO/SCIM and support.</p>
+      <p>Yes. The open-source edition is MIT-licensed, and you can use it at work. Pro, Ultimate and Enterprise are optional. They add Git UI features such as push and branching, private Git providers, unlimited workspaces and support. SSO and SCIM are on Enterprise.</p>
 
       <h3>Is Bruno more secure than Postman?</h3>
       <p>Bruno stores nothing in a vendor cloud, which shrinks your exposure. Postman offers more centralised controls (vaults, audit logs, SCIM, EU data residency) on paid plans. Which one is "more secure" depends on whether your bigger risk is data leaving your network or ungoverned access.</p>
