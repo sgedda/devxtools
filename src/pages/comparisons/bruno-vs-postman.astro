@@ -12,7 +12,7 @@ const jsonLd = {
       "description": "Bruno vs Postman in 2026: Git-native vs cloud, no-account use, CI runners, mock servers, security and current pricing, compared independently.",
       "url": "https://devxtools.dev/comparisons/bruno-vs-postman/",
       "datePublished": "2026-10-15",
-      "dateModified": "2026-11-11",
+      "dateModified": "2026-12-08",
       "author": {
         "@type": "Organization",
         "name": "DevXTools"
@@ -104,7 +104,7 @@ const jsonLd = {
         </ul>
       </div>
 
-      <p class="text-sm text-zinc-600 dark:text-zinc-400"><strong>Independence note.</strong> devxtools.dev has no relationship with Bruno or Postman. Both vendors publish their own comparison pages (usebruno.com/compare, postman.com/alternatives). We treat those as vendor claims. Prices were checked on the official pricing pages on <strong>2026-10-15</strong>. The CI commands below were run against a local test API with <strong>Bru CLI 4.3.0</strong> (re-run 2026-11-11 on Node 20.20.2 and Node 22.23.4, Linux; both passed and wrote JUnit XML) and <strong>Newman 6.2.3</strong> (2026-10-15 on Node 20.19, Linux; passed and wrote JUnit XML).</p>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400"><strong>Independence note.</strong> devxtools.dev has no relationship with Bruno or Postman. Both vendors publish their own comparison pages (usebruno.com/compare, postman.com/alternatives). We treat those as vendor claims. Prices were checked on the official pricing pages on <strong>2026-12-08</strong>. The CI commands below were run against a local test API with <strong>Bru CLI 4.3.0</strong> (re-run 2026-11-11 on Node 20.20.2 and Node 22.23.4, Linux; both passed and wrote JUnit XML) and <strong>Newman 6.2.3</strong> (2026-10-15 on Node 20.19, Linux; passed and wrote JUnit XML).</p>
 
       <h2 id="at-a-glance">Bruno vs Postman at a glance</h2>
 
@@ -175,7 +175,7 @@ const jsonLd = {
               <td>SSO via a $6/user/month add-on on Team; SCIM on Enterprise</td>
             </tr>
             <tr>
-              <td>Price (2026-10-15, billed annually)</td>
+              <td>Price (2026-12-08, billed annually)</td>
               <td>$0 / Pro $6 / Ultimate $11 per user/month</td>
               <td>$0 (1 user) / Solo $9/month / Team $19 per user/month / Enterprise custom</td>
             </tr>
@@ -254,7 +254,7 @@ tests {
       <p>Both tools run JavaScript before and after requests.</p>
 
       <ul>
-        <li><strong>Postman</strong> uses the <code>pm</code> object (<code>pm.test</code>, <code>pm.expect</code>, <code>pm.environment.set</code>, <code>pm.response.json()</code>). AI-assisted test generation uses AI credits: 50/month on Free (per comparison table), 400 on Solo, 400 per user on Team.</li>
+        <li><strong>Postman</strong> uses the <code>pm</code> object (<code>pm.test</code>, <code>pm.expect</code>, <code>pm.environment.set</code>, <code>pm.response.json()</code>). AI-assisted test generation uses AI credits: 100/month on Free (per comparison table), 400 on Solo, 400 per user on Team.</li>
         <li><strong>Bruno</strong> uses <code>req</code>, <code>res</code> and <code>bru</code> (for example <code>bru.setEnvVar</code>) with Chai-style <code>expect</code>. It also has declarative <code>assert</code> blocks, like the <code>res.status: eq 200</code> line above, for checks that don't need code.</li>
       </ul>
 
@@ -342,7 +342,7 @@ tests {
             <tr>
               <td>Free</td>
               <td>Open Source, $0: client, testing, collection runner, 2 workspaces, public Git providers in the Git UI, 5 OpenAPI syncs/month</td>
-              <td>Free, $0: 1 user, mocks, Native Git, Postman CLI, 1,000 monitor requests/month, 50 AI credits</td>
+              <td>Free, $0: 1 user, mocks, Native Git, Postman CLI, 1,000 monitor requests/month, 100 AI credits</td>
             </tr>
             <tr>
               <td>Individual</td>
@@ -365,7 +365,7 @@ tests {
       </div>
       <p class="dx-table__hint" aria-hidden="true">Swipe the table left to see all columns.</p>
 
-      <p class="text-sm text-zinc-600 dark:text-zinc-400"><em>Prices checked 2026-10-15.</em> For a 10-person team on annual billing, list prices are <strong>$720/year</strong> on Bruno Pro vs <strong>$2,280/year</strong> on Postman Team. With SSO, it's <strong>$1,320</strong> (Bruno Ultimate) vs <strong>$3,000</strong> (Postman Team plus Simple Security). Bruno's pricing page says Ultimate "can save teams more than 70%". That's a vendor claim. Our figures are list prices only and ignore usage-based extras such as Postman AI credits and monitor overages.</p>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400"><em>Prices checked 2026-12-08.</em> For a 10-person team on annual billing, list prices are <strong>$720/year</strong> on Bruno Pro vs <strong>$2,280/year</strong> on Postman Team. With SSO, it's <strong>$1,320</strong> (Bruno Ultimate) vs <strong>$3,000</strong> (Postman Team plus Simple Security). Bruno's pricing page says "Bruno Enterprise can save teams more than 60%". That's a vendor claim. Our figures are list prices only and ignore usage-based extras such as Postman AI credits and monitor overages.</p>
 
       <h2 id="migrating">Migrating from Postman to Bruno</h2>
 
@@ -420,7 +420,7 @@ tests {
 
       <hr />
 
-      <h2 id="sources">Sources (checked 2026-10-15)</h2>
+      <h2 id="sources">Sources (checked 2026-12-08)</h2>
 
       <ul class="text-sm text-zinc-600 dark:text-zinc-400">
         <li>Bruno pricing and tier matrix: https://www.usebruno.com/pricing</li>
