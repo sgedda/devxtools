@@ -15,3 +15,9 @@
 /guides/keeping-mocks-honest-pact /guides/pact-contract-testing-javascript/ 301
 /guides/spec-first-mocking-prism-openapi/ /guides/openapi-mock-server-prism/ 301
 /guides/spec-first-mocking-prism-openapi /guides/openapi-mock-server-prism/ 301
+
+# Two-way Postman/Insomnia slugs -> three-way comparison
+/comparisons/postman-vs-insomnia/ /comparisons/postman-vs-insomnia-vs-rest-client/ 301
+/comparisons/postman-vs-insomnia /comparisons/postman-vs-insomnia-vs-rest-client/ 301
+/comparisons/insomnia-vs-postman/ /comparisons/postman-vs-insomnia-vs-rest-client/ 301
+/comparisons/insomnia-vs-postman /comparisons/postman-vs-insomnia-vs-rest-client/ 301

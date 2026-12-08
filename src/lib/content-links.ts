@@ -14,6 +14,11 @@ const comparisons: Array<{ title: string; url: string; tools: string[] }> = [
     title: "MSW vs Nock vs Polly.js",
     url: "/comparisons/msw-vs-nock-vs-polly/",
     tools: ["msw", "nock", "pollyjs"]
+  },
+  {
+    title: "Postman vs Insomnia vs REST Client",
+    url: "/comparisons/postman-vs-insomnia-vs-rest-client/",
+    tools: ["postman", "insomnia"]
   }
 ];
 
