@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.10.199",
+    "releaseDate": "2026-11-23T11:12:52.855Z",
+    "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.10.199",
+    "source": "npm",
+    "summary": "Installs mockifyer-web dependencies in the npm-publish quality check.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.10.197",
     "releaseDate": "2026-11-16T18:31:36.809Z",
     "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.10.197",

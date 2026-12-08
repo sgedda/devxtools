@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1108",
+    "releaseDate": "2026-12-07T06:42:51Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1108",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1108 lists only per-service emulation fixes (for example AppSync, EC2, ECS, CloudFormation, S3); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1046",
     "releaseDate": "2026-12-04T03:23:04Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1046",

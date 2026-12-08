@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T07:18:27.793Z",
+  "lastUpdated": "2026-12-08T07:18:42.515Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1108",
-      "releaseDate": "2026-12-07T06:42:51Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1108",
+      "version": "1.0.1111",
+      "releaseDate": "2026-12-07T13:55:06Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1111",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1108 lists only per-service emulation fixes (for example AppSync, EC2, ECS, CloudFormation, S3); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1111 lists only per-service emulation fixes (for example ACM PCA, API Gateway, EC2, Step Functions); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.241.0",
-      "releaseDate": "2026-12-04T20:08:31.437Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.241.0",
+      "version": "5.242.0",
+      "releaseDate": "2026-12-07T18:08:27.827Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.242.0",
       "source": "npm",
-      "summary": "5.240.0–5.241.0 add `untagged-endpoints-in-all-audiences` for generator groups and `ai-search.index-graphql` in docs.yml (both off by default), and cap SDK Gen API version discovery at 15 seconds.",
+      "summary": "5.242.0 adds a `subscribe` option to changelog items in docs.yml, so the changelog's RSS button can link to a custom URL and label.",
       "status": "reviewed"
     },
     "fishery": {
@@ -202,11 +202,12 @@
       "status": "draft"
     },
     "mockifyer": {
-      "version": "1.10.199",
-      "releaseDate": "2026-11-23T11:12:52.855Z",
-      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.10.199",
+      "version": "1.12.0",
+      "releaseDate": "2026-12-08T05:36:37.491Z",
+      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.12.0",
       "source": "npm",
-      "summary": "Installs mockifyer-web dependencies in the npm-publish quality check.",
+      "summary": "Behavior change: `useSimilarMatch` is query-aware by default (`{ queryParams: 'ignore' }` restores the old behavior). Adds browser scenario fixtures and dashboard reporting.",
+      "breaking": true,
       "status": "reviewed"
     },
     "mockoon": {
@@ -236,11 +237,11 @@
       "status": "reviewed"
     },
     "msw": {
-      "version": "3.0.9",
-      "releaseDate": "2026-12-05T01:22:43.749Z",
-      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.9",
+      "version": "3.0.10",
+      "releaseDate": "2026-12-08T01:17:23.343Z",
+      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.10",
       "source": "npm",
-      "summary": "Dependency update only (cookie, tough-cookie, @mswjs/interceptors, rettime and others); the release notes list no other changes and no breaking changes.",
+      "summary": "Fixes service-worker navigation and `_blank` link handling. No breaking changes are noted.",
       "status": "reviewed"
     },
     "nock": {
@@ -353,11 +354,11 @@
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.35.0",
-      "releaseDate": "2026-12-04T11:26:33Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.0",
+      "version": "4.35.2",
+      "releaseDate": "2026-12-07T18:51:40Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.2",
       "source": "github",
-      "summary": "Adds `--report gitlab`, `classify_call_outcome`, `ctx.send` and TOML 1.1 config. Fuzzing now ends an operation after 30 responses in a row with nothing new. Many false-positive fixes.",
+      "summary": "4.35.1–4.35.2 fix `${VAR}` placeholders in dictionaries and parameters, GraphQL schema loading, OpenAPI 3.2 tag parents and security URI references, and `allowReserved` query encoding.",
       "status": "reviewed"
     },
     "sentry": {

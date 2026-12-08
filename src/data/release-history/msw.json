@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.0.9",
+    "releaseDate": "2026-12-05T01:22:43.749Z",
+    "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.9",
+    "source": "npm",
+    "summary": "Dependency update only (cookie, tough-cookie, @mswjs/interceptors, rettime and others); the release notes list no other changes and no breaking changes.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.0.8",
     "releaseDate": "2026-11-26T01:15:45.559Z",
     "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.8",

@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.241.0",
+    "releaseDate": "2026-12-04T20:08:31.437Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.241.0",
+    "source": "npm",
+    "summary": "5.240.0–5.241.0 add `untagged-endpoints-in-all-audiences` for generator groups and `ai-search.index-graphql` in docs.yml (both off by default), and cap SDK Gen API version discovery at 15 seconds.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.239.1",
     "releaseDate": "2026-12-03T21:08:04.605Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.239.1",
