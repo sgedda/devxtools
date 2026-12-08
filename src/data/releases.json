@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T07:17:41.141Z",
+  "lastUpdated": "2026-12-07T07:18:27.793Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1046",
-      "releaseDate": "2026-12-04T03:23:04Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1046",
+      "version": "1.0.1108",
+      "releaseDate": "2026-12-07T06:42:51Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1108",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1046 lists only per-service emulation fixes (for example Kinesis Video, ECS, SSM, Lambda); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1108 lists only per-service emulation fixes (for example AppSync, EC2, ECS, CloudFormation, S3); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.239.1",
-      "releaseDate": "2026-12-03T21:08:04.605Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.239.1",
+      "version": "5.241.0",
+      "releaseDate": "2026-12-04T20:08:31.437Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.241.0",
       "source": "npm",
-      "summary": "5.238.2–5.239.1 apply per-generator `api.specs` settings like top-level ones, add a per-spec `base-url-name` for `group-multi-api-environments`, and fix `{% if %}` conditionals in docs profiles.",
+      "summary": "5.240.0–5.241.0 add `untagged-endpoints-in-all-audiences` for generator groups and `ai-search.index-graphql` in docs.yml (both off by default), and cap SDK Gen API version discovery at 15 seconds.",
       "status": "reviewed"
     },
     "fishery": {
@@ -161,11 +161,12 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.7.42",
-      "releaseDate": "2026-12-02T01:25:52Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.42",
+      "version": "3.8.2",
+      "releaseDate": "2026-12-05T07:50:52Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.2",
       "source": "github",
-      "summary": "3.7.39–3.7.42 record and replay HTTP/1 calls open at stop (long-poll, streaming), decode zstd bodies, record every gRPC stream message, and harden UDP DNS (multi-nameserver pods use 26790–26819).",
+      "summary": "Breaking: 3.8.0 prints `keploy --version` as `3.8.0+oss` and bad header-noise entries match nothing; 3.8.2 makes `keploy mock record`/`replay` reject stray args. Fixes `Expect: 100-continue`.",
+      "breaking": true,
       "status": "reviewed"
     },
     "locust": {
@@ -235,11 +236,11 @@
       "status": "reviewed"
     },
     "msw": {
-      "version": "3.0.8",
-      "releaseDate": "2026-11-26T01:15:45.559Z",
-      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.8",
+      "version": "3.0.9",
+      "releaseDate": "2026-12-05T01:22:43.749Z",
+      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.9",
       "source": "npm",
-      "summary": "Resets generators on `.resetHandlers()`, so they no longer keep state after handlers are reset.",
+      "summary": "Dependency update only (cookie, tough-cookie, @mswjs/interceptors, rettime and others); the release notes list no other changes and no breaking changes.",
       "status": "reviewed"
     },
     "nock": {
@@ -344,19 +345,19 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.86.2",
-      "releaseDate": "2026-12-03T14:02:50.472Z",
+      "version": "1.87.0",
+      "releaseDate": "2026-12-04T13:13:56.816Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: resolves relative description links and `pluginUrls` against the page (a self-hosted bundle in another folder needs absolute plugin URLs), and syncs samples with named response examples.",
+      "summary": "Minor: plugins can add named themes via a `themes` slot (an unknown `theme` now falls back to the default with a warning). Colliding endpoint slugs get stable suffixes, so old bookmarks to them break.",
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.34.4",
-      "releaseDate": "2026-11-27T12:09:12Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.4",
+      "version": "4.35.0",
+      "releaseDate": "2026-12-04T11:26:33Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.0",
       "source": "github",
-      "summary": "Fixes false low_valid_rate warnings when --generation-unique-inputs skips earlier-phase duplicates, and a fuzzing bias that overused a parameter example or one known resource id.",
+      "summary": "Adds `--report gitlab`, `classify_call_outcome`, `ctx.send` and TOML 1.1 config. Fuzzing now ends an operation after 30 responses in a row with nothing new. Many false-positive fixes.",
       "status": "reviewed"
     },
     "sentry": {

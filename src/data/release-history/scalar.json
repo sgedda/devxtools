@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.86.2",
+    "releaseDate": "2026-12-03T14:02:50.472Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Patch: resolves relative doc links against the declaring document and `pluginUrls` against the page (a bundle hosted in another folder needs absolute plugin URLs); syncs request samples.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.86.1",
     "releaseDate": "2026-12-01T13:40:23.669Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",

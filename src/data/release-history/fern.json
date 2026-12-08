@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.239.1",
+    "releaseDate": "2026-12-03T21:08:04.605Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.239.1",
+    "source": "npm",
+    "summary": "5.238.2–5.239.1 apply per-generator `api.specs` settings like top-level ones, add a per-spec `base-url-name` for `group-multi-api-environments`, and fix `{% if %}` conditionals in docs profiles.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.238.1",
     "releaseDate": "2026-12-02T21:07:36.812Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.238.1",

@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1046",
+    "releaseDate": "2026-12-04T03:23:04Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1046",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1046 lists only per-service emulation fixes (for example Kinesis Video, ECS, SSM, Lambda); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1031",
     "releaseDate": "2026-12-03T04:43:49Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1031",
