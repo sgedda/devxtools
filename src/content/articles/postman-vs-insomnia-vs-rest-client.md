@@ -39,7 +39,7 @@ tools: ["postman", "insomnia"]
 | Offline use | Lightweight client only | Scratch Pad and Local Vault; Kong says you can work offline with Local Vault after logging in once | Yes, files are local |
 | Storage / sync options | Cloud; Native Git (local files synced with Postman Cloud) | Local Vault, Scratch Pad, Cloud Sync (E2EE), Git Sync | Files; Git if you put them in a repo |
 | Git workflow | Native Git: `postman/` folder, Local View and Cloud View | Git Sync: branches, commits, push/pull and a merge view inside the app | The file is the repo file |
-| Protocols | HTTP, GraphQL, gRPC, WebSocket, MQTT | REST, GraphQL, gRPC, SOAP, WebSocket, Socket.IO, SSE | HTTP and GraphQL |
+| Protocols | HTTP, GraphQL, gRPC, WebSocket, MQTT | REST, GraphQL, gRPC, SOAP, WebSocket, Socket.IO, SSE | HTTP, GraphQL and SOAP (per the README) |
 | Scripting and tests | JavaScript pre-request and post-response scripts (`pm.*`), Collection Runner | JavaScript pre-request and after-response scripts (`insomnia.*`), Collection Runner | Request variables for chaining; the README documents no assertions or test runner |
 | CLI / CI | Postman CLI; Newman (v2.1 collections only) | Inso CLI | None of its own |
 | Mock servers | Yes (hosted) | Cloud-hosted or self-hosted (Mockbin); not in Scratch Pad | None built in |
@@ -195,7 +195,7 @@ The VS Code REST Client README doesn't document a Postman importer, so convertin
 
 ## Insomnia and Kong (ownership context)
 
-Kong Inc. announced that it acquired Insomnia on 2 October 2019. Insomnia's source code is on GitHub at [Kong/insomnia](https://github.com/Kong/insomnia) under the Apache-2.0 licence. The Enterprise plan includes native integration with Kong Konnect. After the 8.0 release in 2023, 8.3 brought back local-only projects (see the accounts section above). Kong publishes its own "Insomnia vs Postman" comparison, which we treat as a vendor claim.
+Kong Inc. announced that it acquired Insomnia on 2 October 2019. Insomnia's source code is on GitHub at [Kong/insomnia](https://github.com/Kong/insomnia) under the Apache-2.0 licence. The latest stable release is Insomnia 13.5.0 (25 Nov 2026). The Enterprise plan includes native integration with Kong Konnect. After the 8.0 release in 2023, 8.3 brought back local-only projects (see the accounts section above). Kong publishes its own "Insomnia vs Postman" comparison, which we treat as a vendor claim.
 
 ## Close relatives of REST Client: httpYac and the JetBrains HTTP Client
 
@@ -203,14 +203,14 @@ For the VS Code REST Client itself, the Marketplace release is 0.25.1 (August 20
 
 Both use the same `.http` / `.rest` files as the VS Code REST Client:
 
-- **[httpYac](https://httpyac.github.io/)** (MIT) has a VS Code extension and a CLI. It adds Node.js pre-request and post-request scripts and short `??` assertions such as `?? status == 200`, plus GraphQL, WebSocket and gRPC.
+- **[httpYac](https://httpyac.github.io/)** (MIT; latest npm release 6.16.7, 30 Mar 2025; repository last pushed 4 Mar 2026) has a VS Code extension and a CLI. It adds Node.js pre-request and post-request scripts and short `??` assertions such as `?? status == 200`, plus GraphQL, WebSocket and gRPC.
 - **JetBrains HTTP Client** is a plugin for IntelliJ-based IDEs. It has JavaScript pre-request and response-handler scripts with `client.test` and `client.assert`, and a CLI (`ijhttp`) that can write JUnit XML reports. JetBrains says the CLI doesn't need an Ultimate licence.
 
 Separately, **Postman has its own VS Code extension** (Postman.postman-for-vscode). Its docs say to install it and "sign in to your Postman account", and it works with Postman collections, environments and workspaces. It is not the same thing as the VS Code REST Client.
 
 ## Verdict: when to choose Postman, Insomnia or REST Client
 
-**Choose Postman if** you need hosted mock servers, scheduled monitors, published docs, shared workspaces for teammates who don't use Git, or enterprise governance. It covers the most of the API lifecycle of the three. The trade-off is that collections and most features need an account, and multi-user collaboration starts on the Team plan.
+**Choose Postman if** you need hosted mock servers, scheduled monitors, published docs, shared workspaces for teammates who don't use Git, or enterprise governance. Of the three, it covers the widest part of the API lifecycle. The trade-off is that collections and most features need an account, and multi-user collaboration starts on the Team plan.
 
 **Choose Insomnia if** you want a desktop API client that is open source, with a choice of local, Git or cloud storage per project, and broad protocol support. The trade-off is that only the Scratch Pad works without an account, mocks are metered on the lower plans, and organizations are on Pro and above.
 

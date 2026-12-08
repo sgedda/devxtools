@@ -68,6 +68,14 @@ const jsonLd = {
             "@type": "Answer",
             "text": "Yes, in beta. Bruno can run local mock servers from saved examples or an OpenAPI spec while the app is open. For shared or CI mocks, use Mockoon, WireMock or Prism."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Bruno vs Insomnia: which is the better Postman alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bruno is the purer local-files option and needs no account. Insomnia lets you choose Local Vault, Git Sync or cloud storage per project. It lists more protocols (including WebSocket, Socket.IO and SSE), but most features need a free account. See also Hoppscotch and our Postman alternatives guide, or the head-to-head Postman vs Insomnia vs REST Client."
+          }
         }
       ]
     }
@@ -432,7 +440,7 @@ tests {
         <li>Postman pricing and plan comparison: https://www.postman.com/pricing/</li>
         <li>Postman Native Git: https://learning.postman.com/docs/use/native-git/sync.md</li>
         <li>Postman Collection schema v3 (Newman can't run v3): https://learning.postman.com/docs/use/use-collections/collections-schemas.md</li>
-        <li>Postman CLI <code>collection run</code> (v3 reporter limitation, <code>--mock</code>): https://learning.postman.com/docs/postman-cli/postman-cli-collections.mdx</li>
+        <li>Postman CLI <code>collection run</code> (v3 reporter limitation, <code>--use-mock</code>): https://learning.postman.com/docs/postman-cli/postman-cli-collections.mdx</li>
         <li>npm weekly downloads: https://api.npmjs.org/downloads/point/last-week/newman and /@usebruno/cli</li>
         <li>Our CI runs: Bru CLI 4.3.0 on Node 20.20.2 and Node 22.23.4, Linux, 2026-11-11; Newman 6.2.3, Node 20.19.2, Linux, 2026-10-15</li>
       </ul>
