@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T07:18:42.515Z",
+  "lastUpdated": "2026-12-08T17:59:07.925Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -204,7 +204,7 @@
     "mockifyer": {
       "version": "1.13.0",
       "releaseDate": "2026-12-08T07:32:03.793Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.13.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.13.0",
       "source": "npm",
       "summary": "Bug-fix release: in 1.12.0, `ignoreQueryParams` regexes with the `g` or `y` flag could skip every other query param; browser dashboard reports of 60 KiB or more sent with `keepalive` could be lost.",
       "status": "reviewed"
@@ -212,7 +212,7 @@
     "mockoon": {
       "version": "9.11.0",
       "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
       "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
@@ -329,28 +329,26 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.87.0",
-      "releaseDate": "2026-12-02T15:58:54.673Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.87.0",
+      "version": "2.88.0",
+      "releaseDate": "2026-12-08T09:24:29.979Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.88.0",
       "source": "npm",
-      "summary": "Adds lint rules for invalid `additionalOperations`, parameter and XML combinations, and tighter `querystring` checks, and fixes lint, score/join/split parse errors, boolean schemas and Respect tokens.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.0",
       "releaseDate": "2026-11-24T13:44:37.134Z",
-      "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.0",
+      "releaseUrl": "https://github.com/callstackincubator/rozenite/releases/tag/v2.8.0",
       "source": "npm",
       "summary": "The 2.8.0 changelog for the `rozenite` package lists only dependency version bumps and no user-facing notes. There is no GitHub release or tag for 2.8.0.",
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.87.0",
-      "releaseDate": "2026-12-04T13:13:56.816Z",
+      "version": "1.87.1",
+      "releaseDate": "2026-12-08T14:07:45.999Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Minor: plugins can add named themes via a `themes` slot (an unknown `theme` now falls back to the default with a warning). Colliding endpoint slugs get stable suffixes, so old bookmarks to them break.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "schemathesis": {
       "version": "4.35.2",
