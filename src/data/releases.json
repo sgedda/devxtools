@@ -165,7 +165,7 @@
       "releaseDate": "2026-12-05T07:50:52Z",
       "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.2",
       "source": "github",
-      "summary": "Breaking: 3.8.0 prints `keploy --version` as `3.8.0+oss` and bad header-noise entries match nothing; 3.8.2 makes `keploy mock record`/`replay` reject stray args. Fixes `Expect: 100-continue`.",
+      "summary": "Breaking: 3.8.0 prints `keploy --version` as `3.8.0+oss`, bad header-noise entries match nothing, and non-localhost gRPC cleartext fallback is opt-in; 3.8.2 rejects stray `mock record`/`replay` args.",
       "breaking": true,
       "status": "reviewed"
     },
@@ -202,11 +202,11 @@
       "status": "draft"
     },
     "mockifyer": {
-      "version": "1.12.0",
-      "releaseDate": "2026-12-08T05:36:37.491Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.12.0",
+      "version": "1.13.0",
+      "releaseDate": "2026-12-08T07:32:03.793Z",
+      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.13.0",
       "source": "npm",
-      "summary": "1.11.0–1.12.0: Behavior change: `useSimilarMatch` is query-aware by default (`{ queryParams: 'ignore' }` restores the old behavior). Adds browser scenario fixtures and dashboard reporting.",
+      "summary": "Bug-fix release: in 1.12.0, `ignoreQueryParams` regexes with the `g` or `y` flag could skip every other query param; browser dashboard reports of 60 KiB or more sent with `keepalive` could be lost.",
       "status": "reviewed"
     },
     "mockoon": {

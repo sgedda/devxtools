@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.12.0",
+    "releaseDate": "2026-12-08T05:36:37.491Z",
+    "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.12.0",
+    "source": "npm",
+    "summary": "1.11.0–1.12.0: Behavior change: `useSimilarMatch` is query-aware by default (`{ queryParams: 'ignore' }` restores the old behavior). Adds browser scenario fixtures and dashboard reporting.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.10.199",
     "releaseDate": "2026-11-23T11:12:52.855Z",
     "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.10.199",
