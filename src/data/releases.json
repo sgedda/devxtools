@@ -206,8 +206,7 @@
       "releaseDate": "2026-12-08T05:36:37.491Z",
       "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.12.0",
       "source": "npm",
-      "summary": "Behavior change: `useSimilarMatch` is query-aware by default (`{ queryParams: 'ignore' }` restores the old behavior). Adds browser scenario fixtures and dashboard reporting.",
-      "breaking": true,
+      "summary": "1.11.0–1.12.0: Behavior change: `useSimilarMatch` is query-aware by default (`{ queryParams: 'ignore' }` restores the old behavior). Adds browser scenario fixtures and dashboard reporting.",
       "status": "reviewed"
     },
     "mockoon": {
