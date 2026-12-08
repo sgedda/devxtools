@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.35.0",
+    "releaseDate": "2026-12-04T11:26:33Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.0",
+    "source": "github",
+    "summary": "Adds `--report gitlab`, `classify_call_outcome`, `ctx.send` and TOML 1.1 config. Fuzzing now ends an operation after 30 responses in a row with nothing new. Many false-positive fixes.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.34.4",
     "releaseDate": "2026-11-27T12:09:12Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.34.4",
