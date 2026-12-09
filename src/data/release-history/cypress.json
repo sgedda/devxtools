@@ -1,5 +1,13 @@
 [
   {
+    "version": "16.5.0",
+    "releaseDate": "2026-12-01T15:09:25.427Z",
+    "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-5-0",
+    "source": "npm",
+    "summary": "Finds `cypress.config.mts` and `.cts` without `--config-file`, fixes 16.4.0 regressions (console errors, service workers, bundled reporters), and drops transitive deps flagged for CVEs.",
+    "status": "reviewed"
+  },
+  {
     "version": "16.4.0",
     "releaseDate": "2026-11-25T16:55:02.350Z",
     "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-4-0",

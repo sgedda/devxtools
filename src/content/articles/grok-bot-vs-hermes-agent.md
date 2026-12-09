@@ -9,7 +9,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Comparisons", url: "/comparis
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevXTools"
 datePublished: "2026-11-30"
-dateModified: "2026-12-02"
+dateModified: "2026-12-09"
 affiliation: "**Editorial note:** devxtools.dev is independent: no vendor paid for placement or reviewed this page, and we use no affiliate links."
 ---
 
@@ -28,7 +28,7 @@ Search results mix up four products, so to be clear:
 
 ## What each one is
 
-**Hermes Agent.** Nous Research calls it "an autonomous agent that gets more capable the longer it runs" ([docs](https://hermes-agent.nousresearch.com/docs)). It runs from a CLI, a terminal UI or the Hermes Desktop app, keeps memory in `MEMORY.md` and `USER.md`, writes its own skills, runs cron jobs and spawns subagents ([features overview](https://hermes-agent.nousresearch.com/docs/user-guide/features/overview)). The repo was created on 22 Jul 2025, is [MIT-licensed](https://github.com/NousResearch/hermes-agent/blob/main/LICENSE), and the latest stable release is [v0.23.6](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6) (release notes dated 1 Dec 2026, published on GitHub 2 Dec 2026). See [Hermes Agent's memory and scheduled runs in practice](/guides/hermes-agent-tutorial/#why-use-hermes-agent-instead-of-a-coding-cli).
+**Hermes Agent.** Nous Research calls it "an autonomous agent that gets more capable the longer it runs" ([docs](https://hermes-agent.nousresearch.com/docs)). It runs from a CLI, a terminal UI or the Hermes Desktop app, keeps memory in `MEMORY.md` and `USER.md`, writes its own skills, runs cron jobs and spawns subagents ([features overview](https://hermes-agent.nousresearch.com/docs/user-guide/features/overview)). The repo was created on 22 Jul 2025, is [MIT-licensed](https://github.com/NousResearch/hermes-agent/blob/main/LICENSE), and the latest stable release is [v1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) (published on GitHub 8 Dec 2026; the previous stable release was v0.23.6, release notes dated 1 Dec 2026, published on GitHub 2 Dec 2026). Its upgrade notes list breaking points: the old body-only `X-Webhook-Signature` header is now rejected with a 401, `/reload-mcp` and `/reload-skills` became `/reload mcp` and `/reload skills`, and some messaging platforms and the ByteRover and RetainDB memory providers moved to plugins. See [Hermes Agent's memory and scheduled runs in practice](/guides/hermes-agent-tutorial/#why-use-hermes-agent-instead-of-a-coding-cli).
 
 **Grok Bot.** SpaceXSI describes it as an AI teammate "with access to a real computer in the cloud" ([overview](https://docs.x.ai/grok-bot/overview)). All your Bots share one persistent cloud computer with a browser, terminal and files, keep their own memory, learn skills and run routines, and keep working when your laptop is closed ([how it works](https://docs.x.ai/grok-bot/how-grok-bot-works)). It launched in beta on 11 Aug 2026 ([SpaceXSI](https://x.ai/news/grok-bot-more-plans)).
 
