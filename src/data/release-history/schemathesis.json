@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.35.2",
+    "releaseDate": "2026-12-07T18:51:40Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.2",
+    "source": "github",
+    "summary": "4.35.1–4.35.2 fix `${VAR}` placeholders in dictionaries and parameters, GraphQL schema loading, OpenAPI 3.2 tag parents and security URI references, and `allowReserved` query encoding.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.35.0",
     "releaseDate": "2026-12-04T11:26:33Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.0",
