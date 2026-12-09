@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.242.0",
+    "releaseDate": "2026-12-07T18:08:27.827Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.242.0",
+    "source": "npm",
+    "summary": "5.242.0 adds a `subscribe` option to changelog items in docs.yml, so the changelog's RSS button can link to a custom URL and label.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.241.0",
     "releaseDate": "2026-12-04T20:08:31.437Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.241.0",

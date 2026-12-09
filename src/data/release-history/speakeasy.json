@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.813.4",
+    "releaseDate": "2026-12-03T14:03:35Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.4",
+    "source": "github",
+    "summary": "Breaking: 1.813.2–1.813.4 remove `speakeasy ask`, `speakeasy suggest` and `ci suggest`/`ci finalize` (the CI stubs exit 1). Generated MCP servers now require patched cross-spawn and minimatch.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "1.813.1",
     "releaseDate": "2026-11-29T13:54:41Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.1",
