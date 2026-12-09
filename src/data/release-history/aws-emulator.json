@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1111",
+    "releaseDate": "2026-12-07T13:55:06Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1111",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1111 lists only per-service emulation fixes (for example ACM PCA, API Gateway, EC2, Step Functions); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1108",
     "releaseDate": "2026-12-07T06:42:51Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1108",

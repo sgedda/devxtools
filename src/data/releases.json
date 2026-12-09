@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T07:18:42.515Z",
+  "lastUpdated": "2026-12-09T07:17:58.187Z",
   "tools": {
     "appium": {
       "version": "4.0.2",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1111",
-      "releaseDate": "2026-12-07T13:55:06Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1111",
+      "version": "1.0.1164",
+      "releaseDate": "2026-12-09T07:02:22Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1164",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1111 lists only per-service emulation fixes (for example ACM PCA, API Gateway, EC2, Step Functions); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1164 lists only per-service emulation fixes (for example EC2, Glue, STS, Pipes, CloudFormation); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -49,11 +49,11 @@
       "status": "reviewed"
     },
     "cypress": {
-      "version": "16.5.0",
-      "releaseDate": "2026-12-01T15:09:25.427Z",
-      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-5-0",
+      "version": "16.5.1",
+      "releaseDate": "2026-12-08T17:43:19.049Z",
+      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-5-1",
       "source": "npm",
-      "summary": "Finds `cypress.config.mts` and `.cts` without `--config-file`, fixes 16.4.0 regressions (console errors, service workers, bundled reporters), and drops transitive deps flagged for CVEs.",
+      "summary": "Patch: faster spec start and page loads, a pnpm 12.24 install fix, other fixes. Dependency upgrades address CVEs in cross-spawn (CVE-2026-137199), tar, engine.io and bundled webpack-dev-server deps.",
       "status": "reviewed"
     },
     "detox": {
@@ -329,11 +329,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.87.0",
-      "releaseDate": "2026-12-02T15:58:54.673Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.87.0",
+      "version": "2.88.0",
+      "releaseDate": "2026-12-08T09:24:29.979Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.88.0",
       "source": "npm",
-      "summary": "Adds lint rules for invalid `additionalOperations`, parameter and XML combinations, and tighter `querystring` checks, and fixes lint, score/join/split parse errors, boolean schemas and Respect tokens.",
+      "summary": "Minor: two Arazzo rules in the `recommended` ruleset, `no-step-requestBody-with-workflowId` and `outputs-defined`, go from warn to error, so `lint` now fails on them. Also fixes for lint and bundle.",
       "status": "reviewed"
     },
     "rozenite": {
@@ -345,11 +345,11 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.87.0",
-      "releaseDate": "2026-12-04T13:13:56.816Z",
+      "version": "1.87.1",
+      "releaseDate": "2026-12-08T14:07:45.999Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Minor: plugins can add named themes via a `themes` slot (an unknown `theme` now falls back to the default with a warning). Colliding endpoint slugs get stable suffixes, so old bookmarks to them break.",
+      "summary": "Patch: code blocks move to `ScalarCodeBlock`, so embedders should replace `ScalarVirtualCodeBlock` imports. Adds an Operation block for embedding an OpenAPI operation.",
       "status": "reviewed"
     },
     "schemathesis": {

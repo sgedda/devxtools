@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.87.0",
+    "releaseDate": "2026-12-04T13:13:56.816Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Minor: plugins can add named themes via a `themes` slot (an unknown `theme` now falls back to the default with a warning). Colliding endpoint slugs get stable suffixes, so old bookmarks to them break.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.86.2",
     "releaseDate": "2026-12-03T14:02:50.472Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
