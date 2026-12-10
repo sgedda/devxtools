@@ -1,13 +1,12 @@
 {
-  "lastUpdated": "2026-12-09T07:17:58.187Z",
+  "lastUpdated": "2026-12-10T22:17:39.799Z",
   "tools": {
     "appium": {
-      "version": "4.0.2",
-      "releaseDate": "2026-11-27T07:35:18.584Z",
-      "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.0.2",
+      "version": "4.1.0",
+      "releaseDate": "2026-12-09T10:57:28.586Z",
+      "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.1.0",
       "source": "npm",
-      "summary": "Cleans up sessions when a createSession plugin fails.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "artillery": {
       "version": "2.0.34",
@@ -17,12 +16,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1164",
-      "releaseDate": "2026-12-09T07:02:22Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1164",
+      "version": "1.0.1172",
+      "releaseDate": "2026-12-10T02:01:46Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1172",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1164 lists only per-service emulation fixes (for example EC2, Glue, STS, Pipes, CloudFormation); no new features or breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -71,12 +69,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.242.0",
-      "releaseDate": "2026-12-07T18:08:27.827Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.242.0",
+      "version": "5.247.0",
+      "releaseDate": "2026-12-10T21:36:11.592Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.247.0",
       "source": "npm",
-      "summary": "5.242.0 adds a `subscribe` option to changelog items in docs.yml, so the changelog's RSS button can link to a custom URL and label.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "fishery": {
       "version": "2.4.0",
@@ -204,7 +201,7 @@
     "mockifyer": {
       "version": "1.13.0",
       "releaseDate": "2026-12-08T07:32:03.793Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.13.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.13.0",
       "source": "npm",
       "summary": "Bug-fix release: in 1.12.0, `ignoreQueryParams` regexes with the `g` or `y` flag could skip every other query param; browser dashboard reports of 60 KiB or more sent with `keepalive` could be lost.",
       "status": "reviewed"
@@ -212,7 +209,7 @@
     "mockoon": {
       "version": "9.11.0",
       "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
       "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
@@ -291,12 +288,11 @@
       "status": "draft"
     },
     "playwright": {
-      "version": "1.65.2",
-      "releaseDate": "2026-12-01T17:53:45.463Z",
-      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.2",
+      "version": "1.66.0",
+      "releaseDate": "2026-12-10T19:53:14.919Z",
+      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
       "source": "npm",
-      "summary": "Patch with no feature changes. Bumps the bundled `cross-spawn` from 7.0.6 to 7.1.0 for GHSA-ghv9-86vm-4v8m (CVE-2026-137199), a Windows batch-file command injection in `cross-spawn`.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "pollyjs": {
       "version": "6.0.6",
@@ -329,36 +325,33 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.88.0",
-      "releaseDate": "2026-12-08T09:24:29.979Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.88.0",
+      "version": "2.90.0",
+      "releaseDate": "2026-12-10T12:43:42.679Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.90.0",
       "source": "npm",
-      "summary": "Minor: two Arazzo rules in the `recommended` ruleset, `no-step-requestBody-with-workflowId` and `outputs-defined`, go from warn to error, so `lint` now fails on them. Also fixes for lint and bundle.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.0",
       "releaseDate": "2026-11-24T13:44:37.134Z",
-      "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.0",
+      "releaseUrl": "https://github.com/callstackincubator/rozenite/releases/tag/v2.8.0",
       "source": "npm",
       "summary": "The 2.8.0 changelog for the `rozenite` package lists only dependency version bumps and no user-facing notes. There is no GitHub release or tag for 2.8.0.",
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.87.1",
-      "releaseDate": "2026-12-08T14:07:45.999Z",
+      "version": "1.88.0",
+      "releaseDate": "2026-12-10T12:56:31.167Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: code blocks move to `ScalarCodeBlock`, so embedders should replace `ScalarVirtualCodeBlock` imports. Adds an Operation block for embedding an OpenAPI operation.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "schemathesis": {
-      "version": "4.35.2",
-      "releaseDate": "2026-12-07T18:51:40Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.2",
+      "version": "4.35.3",
+      "releaseDate": "2026-12-09T14:29:43Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.3",
       "source": "github",
-      "summary": "4.35.1–4.35.2 fix `${VAR}` placeholders in dictionaries and parameters, GraphQL schema loading, OpenAPI 3.2 tag parents and security URI references, and `allowReserved` query encoding.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "sentry": {
       "version": "26.11.0",
@@ -371,21 +364,18 @@
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.153.0",
-      "releaseDate": "2026-12-02T06:31:34Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.153.0",
+      "version": "0.154.0",
+      "releaseDate": "2026-12-10T04:30:02Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.154.0",
       "source": "github",
-      "summary": "Adds fine-grained access control for alert rules, planned downtime, routing policies, ingestion keys and auth domains, plus an audit-log source in quick filters and saved views.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "speakeasy": {
-      "version": "1.813.4",
-      "releaseDate": "2026-12-03T14:03:35Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.4",
+      "version": "1.814.2",
+      "releaseDate": "2026-12-09T16:54:52Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.2",
       "source": "github",
-      "summary": "Breaking: 1.813.2–1.813.4 remove `speakeasy ask`, `speakeasy suggest` and `ci suggest`/`ci finalize` (the CI stubs exit 1). Generated MCP servers now require patched cross-spawn and minimatch.",
-      "breaking": true,
-      "status": "reviewed"
+      "status": "draft"
     },
     "spectral": {
       "version": "6.17.1",
