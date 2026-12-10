@@ -105,6 +105,8 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     {cfBeaconToken && <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon={`{"token": "${cfBeaconToken}"}`}></script>}
   </head>
   <body class="bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-300">
+    {/* Cloudflare Email Address Obfuscation rewrites strings like msw@2.15.0 into "[email protected]" links that 404. These markers tell Cloudflare to leave addresses in the page body alone. */}
+    <!--email_off-->
     <header class="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
       <div class="mx-auto flex h-16 max-w-[1200px] items-center gap-4 px-5">
         <a href="/" class="flex items-center gap-2 font-semibold text-zinc-900 dark:text-white" aria-label="DevXTools home">
@@ -501,5 +503,6 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
         });
       })();
     </script>
+    <!--/email_off-->
   </body>
 </html>
