@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.88.0",
+    "releaseDate": "2026-12-08T09:24:29.979Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.88.0",
+    "source": "npm",
+    "summary": "Minor: two Arazzo rules in the `recommended` ruleset, `no-step-requestBody-with-workflowId` and `outputs-defined`, go from warn to error, so `lint` now fails on them. Also fixes for lint and bundle.",
+    "status": "reviewed"
+  },
+  {
     "version": "2.87.0",
     "releaseDate": "2026-12-02T15:58:54.673Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.87.0",

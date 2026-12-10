@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-09T07:17:58.187Z",
+  "lastUpdated": "2026-12-10T07:09:51.831Z",
   "tools": {
     "appium": {
-      "version": "4.0.2",
-      "releaseDate": "2026-11-27T07:35:18.584Z",
-      "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.0.2",
+      "version": "4.1.0",
+      "releaseDate": "2026-12-09T10:57:28.586Z",
+      "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.1.0",
       "source": "npm",
-      "summary": "Cleans up sessions when a createSession plugin fails.",
+      "summary": "Minor: delivers Appium's own BiDi events on forwarded connections, and isolates BiDi subscription retries and handles overlapping responses. No breaking changes are noted.",
       "status": "reviewed"
     },
     "artillery": {
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1164",
-      "releaseDate": "2026-12-09T07:02:22Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1164",
+      "version": "1.0.1172",
+      "releaseDate": "2026-12-10T02:01:46Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1172",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1164 lists only per-service emulation fixes (for example EC2, Glue, STS, Pipes, CloudFormation); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. The 1.0.1172 release body says \"No fixes.\"; earlier builds since 1.0.1164 listed per-service fixes (for example DataBrew, S3, Chime SDK Messaging).",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.242.0",
-      "releaseDate": "2026-12-07T18:08:27.827Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.242.0",
+      "version": "5.245.1",
+      "releaseDate": "2026-12-09T19:34:43.935Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.245.1",
       "source": "npm",
-      "summary": "5.242.0 adds a `subscribe` option to changelog items in docs.yml, so the changelog's RSS button can link to a custom URL and label.",
+      "summary": "5.244.0–5.245.1 add `settings.explorer-proxy-hosts` and a local API Explorer proxy in `fern docs dev`, support the `x-fern-deprecation` extension, and fix `fern check` broken-link checks.",
       "status": "reviewed"
     },
     "fishery": {
@@ -329,11 +329,12 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.88.0",
-      "releaseDate": "2026-12-08T09:24:29.979Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.88.0",
+      "version": "2.89.0",
+      "releaseDate": "2026-12-09T14:36:23.418Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.89.0",
       "source": "npm",
-      "summary": "Minor: two Arazzo rules in the `recommended` ruleset, `no-step-requestBody-with-workflowId` and `outputs-defined`, go from warn to error, so `lint` now fails on them. Also fixes for lint and bundle.",
+      "summary": "Breaking: drops Node.js 20 (needs 22.13.0+) and makes the `api` argument required for `build-docs`, `stats`, `score` and `scorecard-classic`. Adds two Arazzo lint rules.",
+      "breaking": true,
       "status": "reviewed"
     },
     "rozenite": {
@@ -353,11 +354,11 @@
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.35.2",
-      "releaseDate": "2026-12-07T18:51:40Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.2",
+      "version": "4.35.3",
+      "releaseDate": "2026-12-09T14:29:43Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.3",
       "source": "github",
-      "summary": "4.35.1–4.35.2 fix `${VAR}` placeholders in dictionaries and parameters, GraphQL schema loading, OpenAPI 3.2 tag parents and security URI references, and `allowReserved` query encoding.",
+      "summary": "4.35.3 bug fixes: `${VAR}` placeholders in `[auth.wfc]` peers, form encodings with media-type parameters, `--phases` not re-enabling disabled phases, and coverage-phase labelling.",
       "status": "reviewed"
     },
     "sentry": {
@@ -371,20 +372,19 @@
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.153.0",
-      "releaseDate": "2026-12-02T06:31:34Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.153.0",
+      "version": "0.154.0",
+      "releaseDate": "2026-12-10T04:30:02Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.154.0",
       "source": "github",
-      "summary": "Adds fine-grained access control for alert rules, planned downtime, routing policies, ingestion keys and auth domains, plus an audit-log source in quick filters and saved views.",
+      "summary": "Adds an audit-logs explorer with configurable columns, audit logs on dashboards and alerts from audit logs, a distribution panel, and AI Connectors settings for Noz external MCP servers.",
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.813.4",
-      "releaseDate": "2026-12-03T14:03:35Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.4",
+      "version": "1.814.2",
+      "releaseDate": "2026-12-09T16:54:52Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.2",
       "source": "github",
-      "summary": "Breaking: 1.813.2–1.813.4 remove `speakeasy ask`, `speakeasy suggest` and `ci suggest`/`ci finalize` (the CI stubs exit 1). Generated MCP servers now require patched cross-spawn and minimatch.",
-      "breaking": true,
+      "summary": "1.814.0–1.814.2 add alpha Rust SDK generation and enable it in CLI quickstart, fix C# and Java request and timeout behavior, and fix PHP JSON objects in unions and bearer token types.",
       "status": "reviewed"
     },
     "spectral": {

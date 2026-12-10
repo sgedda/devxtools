@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.153.0",
+    "releaseDate": "2026-12-02T06:31:34Z",
+    "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.153.0",
+    "source": "github",
+    "summary": "Adds fine-grained access control for alert rules, planned downtime, routing policies, ingestion keys and auth domains, plus an audit-log source in quick filters and saved views.",
+    "status": "reviewed"
+  },
+  {
     "version": "0.152.0",
     "releaseDate": "2026-11-26T09:28:27Z",
     "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.152.0",
