@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T07:11:10.846Z",
+  "lastUpdated": "2026-12-11T23:09:35.773Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,12 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1172",
-      "releaseDate": "2026-12-10T02:01:46Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1172",
+      "version": "1.0.1203",
+      "releaseDate": "2026-12-11T21:59:21Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1203",
       "source": "github",
-      "summary": "Rolling build with several releases a day. The 1.0.1172 release body says \"No fixes.\"; earlier builds since 1.0.1164 listed per-service fixes (for example DataBrew, S3, Chime SDK Messaging).",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -71,12 +70,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.247.3",
-      "releaseDate": "2026-12-11T02:37:02.667Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.247.3",
+      "version": "5.249.0",
+      "releaseDate": "2026-12-11T21:18:32.833Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.249.0",
       "source": "npm",
-      "summary": "5.246.0–5.247.3 add opt-in `explode-multipart-arrays-with-brackets` and Kafka AsyncAPI protocol detection, fix multipart `contentType` and AsyncAPI type refs, and fall back to legacy Fiddle.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "fishery": {
       "version": "2.4.0",
@@ -204,7 +202,7 @@
     "mockifyer": {
       "version": "1.13.0",
       "releaseDate": "2026-12-08T07:32:03.793Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.13.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.13.0",
       "source": "npm",
       "summary": "Bug-fix release: in 1.12.0, `ignoreQueryParams` regexes with the `g` or `y` flag could skip every other query param; browser dashboard reports of 60 KiB or more sent with `keepalive` could be lost.",
       "status": "reviewed"
@@ -212,7 +210,7 @@
     "mockoon": {
       "version": "9.11.0",
       "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
       "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
@@ -314,13 +312,11 @@
       "status": "draft"
     },
     "prometheus": {
-      "version": "3.16.0",
-      "releaseDate": "2026-11-05T16:06:52Z",
-      "releaseUrl": "https://github.com/prometheus/prometheus/releases/tag/v3.16.0",
+      "version": "3.17.0",
+      "releaseDate": "2026-12-11T09:08:54Z",
+      "releaseUrl": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
       "source": "github",
-      "summary": "PromQL cost limits, stable smoothed/anchored selectors, many TSDB/OTLP fixes. Changes: clamp search `batch_size` to 1000, HTTPS `--web.external-url` with TLS, reject non-unique exemplar labels.",
-      "breaking": true,
-      "status": "reviewed"
+      "status": "draft"
     },
     "reactotron": {
       "version": "5.3.1",
@@ -330,13 +326,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.90.0",
-      "releaseDate": "2026-12-10T12:43:42.679Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.90.0",
+      "version": "2.91.0",
+      "releaseDate": "2026-12-11T14:31:16.778Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.91.0",
       "source": "npm",
-      "summary": "Breaking: 2.89.0 drops Node.js 20 (needs 22.13.0+) and requires the `api` argument for `build-docs`, `stats`, `score` and `scorecard-classic`. 2.90.0 adds Arazzo rules, generates zod 4 schemas only.",
-      "breaking": true,
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.1",
@@ -381,12 +375,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.2",
-      "releaseDate": "2026-12-09T16:54:52Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.2",
+      "version": "1.814.3",
+      "releaseDate": "2026-12-11T15:40:45Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.3",
       "source": "github",
-      "summary": "1.814.0–1.814.2 add alpha Rust SDK generation and enable it in CLI quickstart, fix C# and Java request and timeout behavior, and fix PHP JSON objects in unions and bearer token types.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "spectral": {
       "version": "6.17.1",
