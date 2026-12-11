@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.90.0",
+    "releaseDate": "2026-12-10T12:43:42.679Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.90.0",
+    "source": "npm",
+    "summary": "Breaking: 2.89.0 drops Node.js 20 (needs 22.13.0+) and requires the `api` argument for `build-docs`, `stats`, `score` and `scorecard-classic`. 2.90.0 adds Arazzo rules, generates zod 4 schemas only.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "2.89.0",
     "releaseDate": "2026-12-09T14:36:23.418Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.89.0",

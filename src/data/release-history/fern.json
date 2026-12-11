@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.247.3",
+    "releaseDate": "2026-12-11T02:37:02.667Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.247.3",
+    "source": "npm",
+    "summary": "5.246.0–5.247.3 add opt-in `explode-multipart-arrays-with-brackets` and Kafka AsyncAPI protocol detection, fix multipart `contentType` and AsyncAPI type refs, and fall back to legacy Fiddle.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.245.1",
     "releaseDate": "2026-12-09T19:34:43.935Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.245.1",
