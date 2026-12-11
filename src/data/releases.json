@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T07:09:51.831Z",
+  "lastUpdated": "2026-12-11T07:11:10.846Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.245.1",
-      "releaseDate": "2026-12-09T19:34:43.935Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.245.1",
+      "version": "5.247.3",
+      "releaseDate": "2026-12-11T02:37:02.667Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.247.3",
       "source": "npm",
-      "summary": "5.244.0–5.245.1 add `settings.explorer-proxy-hosts` and a local API Explorer proxy in `fern docs dev`, support the `x-fern-deprecation` extension, and fix `fern check` broken-link checks.",
+      "summary": "5.246.0–5.247.3 add opt-in `explode-multipart-arrays-with-brackets` and Kafka AsyncAPI protocol detection, fix multipart `contentType` and AsyncAPI type refs, and fall back to legacy Fiddle.",
       "status": "reviewed"
     },
     "fishery": {
@@ -291,11 +291,12 @@
       "status": "draft"
     },
     "playwright": {
-      "version": "1.65.2",
-      "releaseDate": "2026-12-01T17:53:45.463Z",
-      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.2",
+      "version": "1.66.0",
+      "releaseDate": "2026-12-10T19:53:14.919Z",
+      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
       "source": "npm",
-      "summary": "Patch with no feature changes. Bumps the bundled `cross-spawn` from 7.0.6 to 7.1.0 for GHSA-ghv9-86vm-4v8m (CVE-2026-137199), a Windows batch-file command injection in `cross-spawn`.",
+      "summary": "Breaking: `locator.waitForFunction()` now waits for a promise from the predicate. Adds retry rules by error message, a `deferred` retry strategy, project-specific web servers and `locateOnlyVisible`.",
+      "breaking": true,
       "status": "reviewed"
     },
     "pollyjs": {
@@ -329,28 +330,28 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.89.0",
-      "releaseDate": "2026-12-09T14:36:23.418Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.89.0",
+      "version": "2.90.0",
+      "releaseDate": "2026-12-10T12:43:42.679Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.90.0",
       "source": "npm",
-      "summary": "Breaking: drops Node.js 20 (needs 22.13.0+) and makes the `api` argument required for `build-docs`, `stats`, `score` and `scorecard-classic`. Adds two Arazzo lint rules.",
+      "summary": "Breaking: 2.89.0 drops Node.js 20 (needs 22.13.0+) and requires the `api` argument for `build-docs`, `stats`, `score` and `scorecard-classic`. 2.90.0 adds Arazzo rules, generates zod 4 schemas only.",
       "breaking": true,
       "status": "reviewed"
     },
     "rozenite": {
-      "version": "2.8.0",
-      "releaseDate": "2026-11-24T13:44:37.134Z",
-      "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.0",
+      "version": "2.8.1",
+      "releaseDate": "2026-12-11T07:00:16.863Z",
+      "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.1",
       "source": "npm",
-      "summary": "The 2.8.0 changelog for the `rozenite` package lists only dependency version bumps and no user-facing notes. There is no GitHub release or tag for 2.8.0.",
+      "summary": "Patch: the 2.8.1 changelog lists only dependency bumps of `@rozenite/agent-sdk`, `@rozenite/agent-shared` and `@rozenite/tools`, and no user-facing notes. No GitHub release for 2.8.1.",
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.87.1",
-      "releaseDate": "2026-12-08T14:07:45.999Z",
+      "version": "1.88.0",
+      "releaseDate": "2026-12-10T12:56:31.167Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: code blocks move to `ScalarCodeBlock`, so embedders should replace `ScalarVirtualCodeBlock` imports. Adds an Operation block for embedding an OpenAPI operation.",
+      "summary": "Minor: the modern layout adds a sticky request bar and an actions row with Open in, Ask AI and Copy as Markdown. Adds Japanese translations, Angular HttpClient examples and response links.",
       "status": "reviewed"
     },
     "schemathesis": {

@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.89.0",
+    "releaseDate": "2026-12-09T14:36:23.418Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.89.0",
+    "source": "npm",
+    "summary": "Breaking: drops Node.js 20 (needs 22.13.0+) and makes the `api` argument required for `build-docs`, `stats`, `score` and `scorecard-classic`. Adds two Arazzo lint rules.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "2.88.0",
     "releaseDate": "2026-12-08T09:24:29.979Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.88.0",

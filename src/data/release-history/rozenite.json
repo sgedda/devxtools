@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.8.0",
+    "releaseDate": "2026-11-24T13:44:37.134Z",
+    "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.8.0",
+    "source": "npm",
+    "summary": "The 2.8.0 changelog for the `rozenite` package lists only dependency version bumps and no user-facing notes. There is no GitHub release or tag for 2.8.0.",
+    "status": "reviewed"
+  },
+  {
     "version": "2.7.0",
     "releaseDate": "2026-11-15T20:36:22.279Z",
     "releaseUrl": "https://www.npmjs.com/package/rozenite/v/2.7.0",

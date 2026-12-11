@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.245.1",
+    "releaseDate": "2026-12-09T19:34:43.935Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.245.1",
+    "source": "npm",
+    "summary": "5.244.0–5.245.1 add `settings.explorer-proxy-hosts` and a local API Explorer proxy in `fern docs dev`, support the `x-fern-deprecation` extension, and fix `fern check` broken-link checks.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.242.0",
     "releaseDate": "2026-12-07T18:08:27.827Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.242.0",
