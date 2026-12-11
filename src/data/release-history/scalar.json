@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.87.1",
+    "releaseDate": "2026-12-08T14:07:45.999Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Patch: code blocks move to `ScalarCodeBlock`, so embedders should replace `ScalarVirtualCodeBlock` imports. Adds an Operation block for embedding an OpenAPI operation.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.87.0",
     "releaseDate": "2026-12-04T13:13:56.816Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
