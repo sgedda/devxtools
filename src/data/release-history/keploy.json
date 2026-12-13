@@ -1,5 +1,14 @@
 [
   {
+    "version": "3.8.2",
+    "releaseDate": "2026-12-05T07:50:52Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.2",
+    "source": "github",
+    "summary": "Breaking: 3.8.0 prints `keploy --version` as `3.8.0+oss`, bad header-noise entries match nothing, and non-localhost gRPC cleartext fallback is opt-in; 3.8.2 rejects stray `mock record`/`replay` args.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "3.7.42",
     "releaseDate": "2026-12-02T01:25:52Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.7.42",
