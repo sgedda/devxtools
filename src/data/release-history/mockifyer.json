@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.13.0",
+    "releaseDate": "2026-12-08T07:32:03.793Z",
+    "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.13.0",
+    "source": "npm",
+    "summary": "Bug-fix release: in 1.12.0, `ignoreQueryParams` regexes with the `g` or `y` flag could skip every other query param; browser dashboard reports of 60 KiB or more sent with `keepalive` could be lost.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.12.0",
     "releaseDate": "2026-12-08T05:36:37.491Z",
     "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.12.0",

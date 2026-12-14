@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.814.2",
+    "releaseDate": "2026-12-09T16:54:52Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.2",
+    "source": "github",
+    "summary": "1.814.0–1.814.2 add alpha Rust SDK generation and enable it in CLI quickstart, fix C# and Java request and timeout behavior, and fix PHP JSON objects in unions and bearer token types.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.813.4",
     "releaseDate": "2026-12-03T14:03:35Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.813.4",
