@@ -317,8 +317,7 @@
       "releaseDate": "2026-12-11T09:08:54Z",
       "releaseUrl": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
       "source": "github",
-      "summary": "Security: Go 1.26.10 (CVE-2026-111943), x/net v0.62.0 (CVE-2026-78661, CVE-2026-97045), `/graph` open redirect. Breaking: experimental `info(v, {})` is rejected. Kubernetes SD load balancer IP revert.",
-      "breaking": true,
+      "summary": "Security: Go 1.26.10 (CVE-2026-111943), x/net v0.62.0 (CVE-2026-78661, CVE-2026-97045), `/graph` open redirect. Change: experimental `info(v, {})` is rejected. Kubernetes SD load balancer IP revert.",
       "status": "reviewed"
     },
     "reactotron": {
