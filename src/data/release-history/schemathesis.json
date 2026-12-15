@@ -1,5 +1,21 @@
 [
   {
+    "version": "4.36.0",
+    "releaseDate": "2026-12-14T00:24:23Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.0",
+    "source": "github",
+    "summary": "Adds `[tool.schemathesis]` config in `pyproject.toml`, class-based checks and error feedback. Fixes false or missed `negative_data_rejection` results and load tracebacks on malformed schemas.",
+    "status": "reviewed"
+  },
+  {
+    "version": "4.35.3",
+    "releaseDate": "2026-12-09T14:29:43Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.3",
+    "source": "github",
+    "summary": "4.35.3 bug fixes: `${VAR}` placeholders in `[auth.wfc]` peers, form encodings with media-type parameters, `--phases` not re-enabling disabled phases, and coverage-phase labelling.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.35.2",
     "releaseDate": "2026-12-07T18:51:40Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.35.2",

@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0.1228",
+    "releaseDate": "2026-12-14T05:48:47Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1228",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1228 lists only per-service emulation fixes (for example Lambda, CloudWatch Logs, API Gateway); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1172",
+    "releaseDate": "2026-12-10T02:01:46Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1172",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. The 1.0.1172 release body says \"No fixes.\"; earlier builds since 1.0.1164 listed per-service fixes (for example DataBrew, S3, Chime SDK Messaging).",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1164",
     "releaseDate": "2026-12-09T07:02:22Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1164",
