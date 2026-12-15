@@ -1,0 +1,11 @@
+[
+  {
+    "version": "0.4.0",
+    "releaseDate": "2026-11-30T15:06:10Z",
+    "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.4.0",
+    "source": "github",
+    "summary": "Adds `forge openapi overlay` for OpenAPI Overlay 1.0–1.2 and unifies CLI logging. Breaking: `forge normalize -v/--verbose` is replaced by `--log-level` or `FORGE_LOG`.",
+    "breaking": true,
+    "status": "reviewed"
+  }
+]

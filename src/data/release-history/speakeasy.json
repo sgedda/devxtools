@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.814.3",
+    "releaseDate": "2026-12-11T15:40:45Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.3",
+    "source": "github",
+    "summary": "Maintenance release: migrates from gopkg.in/yaml.v3 to go.yaml.in/yaml/v3. No features, fixes or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.814.2",
     "releaseDate": "2026-12-09T16:54:52Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.2",

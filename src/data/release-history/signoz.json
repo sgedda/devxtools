@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.154.0",
+    "releaseDate": "2026-12-10T04:30:02Z",
+    "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.154.0",
+    "source": "github",
+    "summary": "Adds an audit-logs explorer with configurable columns, audit logs on dashboards and alerts from audit logs, a distribution panel, and AI Connectors settings for Noz external MCP servers.",
+    "status": "reviewed"
+  },
+  {
     "version": "0.153.0",
     "releaseDate": "2026-12-02T06:31:34Z",
     "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.153.0",

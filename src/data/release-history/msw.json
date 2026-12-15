@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.0.10",
+    "releaseDate": "2026-12-08T01:17:23.343Z",
+    "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.10",
+    "source": "npm",
+    "summary": "Fixes service-worker navigation and `_blank` link handling. No breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.0.9",
     "releaseDate": "2026-12-05T01:22:43.749Z",
     "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.9",

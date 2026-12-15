@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.91.0",
+    "releaseDate": "2026-12-11T14:31:16.778Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.91.0",
+    "source": "npm",
+    "summary": "Minor: adds Arazzo 1.1 rules (`spec-step-action-asyncapi`, `spec-step-channelPath-asyncapi`, `step-dependsOn-unique`), experimental `respect --coverage`, and format warnings on workflow inputs.",
+    "status": "reviewed"
+  },
+  {
     "version": "2.90.0",
     "releaseDate": "2026-12-10T12:43:42.679Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.90.0",

@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.249.0",
+    "releaseDate": "2026-12-11T21:18:32.833Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.249.0",
+    "source": "npm",
+    "summary": "5.248.0–5.249.0 add read-only (viewer) API keys to `fern org token`, with a `--role` flag and a Role column, and enable the API Playground by default for Kafka AsyncAPI channels.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.247.3",
     "releaseDate": "2026-12-11T02:37:02.667Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.247.3",
