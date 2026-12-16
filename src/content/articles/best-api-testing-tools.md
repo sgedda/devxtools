@@ -9,7 +9,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Testing", url: "/testing/" },
 schema: ["TechArticle", "ItemList", "BreadcrumbList", "FAQPage"]
 author: "DevX Tools"
 datePublished: "2026-10-15"
-dateModified: "2026-12-04"
+dateModified: "2026-12-16"
 tested_with: "Newman 6.2.3, Bru CLI 4.3.0, Inso 13.3.1, Hoppscotch CLI 0.31.4, @playwright/test 1.65.0, Vitest 5.0.5 + supertest 7.3.1, Spectral CLI 6.17.0, Prism 5.16.0, Schemathesis 4.33.2, k6 2.3.0, WireMock standalone 4.0.0-beta.40 (Java 21), Mockoon CLI 9.10.0, MSW 3.0.3, Express 5.3.0, Node 22.23.4 (Bruno, Playwright) and Node 24.22.1 (fixture API, Mockoon), Python 3.13.5; Bru, Playwright, Schemathesis and Mockoon re-run 2026-11-11, others 2026-10-15"
 tools: ["postman", "bruno", "insomnia", "hoppscotch", "httpie", "yaak", "playwright", "pact", "prism", "spectral", "msw", "wiremock", "mockoon", "k6", "locust", "gatling", "artillery"]
 ---
@@ -267,7 +267,7 @@ This ran in our Vitest 5 suite, which also covers errors, network failures, dela
 }
 ```
 
-`java -jar wiremock-standalone.jar --port 8089 --root-dir wm` served this stub in our run (Java 21). Maven Central's "release" pointer currently resolves to **4.0.0-beta.40**. The latest stable GitHub release is 3.13.2, so pin explicitly.
+`java -jar wiremock-standalone.jar --port 8089 --root-dir wm` served this stub in our run (Java 21). Maven Central's "release" pointer currently resolves to **4.0.0-beta.40**. The latest stable GitHub release is 3.13.3, so pin explicitly.
 
 ### Mockoon
 

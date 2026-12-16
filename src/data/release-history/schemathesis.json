@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.36.1",
+    "releaseDate": "2026-12-14T15:34:24Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.1",
+    "source": "github",
+    "summary": "Adds `auth=None` in `ctx.send` to send a request without the run's credentials. Fixes internal errors in dictionaries, XML serialization and WSGI calls, and broken URLs for negative path values.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.36.0",
     "releaseDate": "2026-12-14T00:24:23Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.0",

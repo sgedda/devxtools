@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T07:18:31.000Z",
+  "lastUpdated": "2026-12-16T07:27:44.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1237",
-      "releaseDate": "2026-12-15T00:57:36Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1237",
+      "version": "1.0.1285",
+      "releaseDate": "2026-12-16T06:54:30Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1285",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1237 lists only per-service emulation fixes (for example CloudFormation, Bedrock, EC2); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1285 lists 124 fixed issues, all per-service emulation fixes (for example CloudFormation, Chime, EC2); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -49,11 +49,11 @@
       "status": "reviewed"
     },
     "cypress": {
-      "version": "16.5.1",
-      "releaseDate": "2026-12-08T17:43:19.049Z",
-      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-5-1",
+      "version": "16.6.0",
+      "releaseDate": "2026-12-15T16:57:04.389Z",
+      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-6-0",
       "source": "npm",
-      "summary": "Patch: faster spec start and page loads, a pnpm 12.24 install fix, other fixes. Dependency upgrades address CVEs in cross-spawn (CVE-2026-137199), tar, engine.io and bundled webpack-dev-server deps.",
+      "summary": "Faster runs, lower memory, new `testTimeout` option (default 0, no limit). Change: a custom command slower than `defaultCommandTimeout` could pass and now fails. Dependency upgrades address CVEs.",
       "status": "reviewed"
     },
     "detox": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.250.0",
-      "releaseDate": "2026-12-14T15:03:02.039Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.250.0",
+      "version": "5.252.0",
+      "releaseDate": "2026-12-15T21:18:54.163Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.0",
       "source": "npm",
-      "summary": "Adds `--limit none` and `--limit <n>` to `fern docs preview list`, to stream every preview deployment or fetch more than 1,000 across pages; the default stays 100. It reports how many previews remain.",
+      "summary": "5.251.0: the SDK Config cli target accepts newer `@postman/sdk-config` fields instead of failing. 5.252.0 adds `settings.wrap-api-reference-code` to docs.yml to wrap long code lines in API Reference.",
       "status": "reviewed"
     },
     "fishery": {
@@ -93,11 +93,13 @@
       "status": "draft"
     },
     "gatling": {
-      "version": "3.16.1",
-      "releaseDate": "2026-11-16T19:12:20Z",
-      "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.16.1",
+      "version": "3.17.0",
+      "releaseDate": "2026-12-15T20:18:15Z",
+      "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.17.0",
       "source": "github",
-      "status": "draft"
+      "summary": "Adds an SLO DSL and deprecates assertions (still work). Breaking: gatling-browser simulations with assertions no longer start. HTTP cache and JsonPath fixes follow standards and can change results.",
+      "breaking": true,
+      "status": "reviewed"
     },
     "grafana-loki": {
       "version": "3.7.11",
@@ -161,11 +163,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.3",
-      "releaseDate": "2026-12-13T18:39:23Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.3",
+      "version": "3.8.4",
+      "releaseDate": "2026-12-15T13:05:37Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.4",
       "source": "github",
-      "summary": "Security fix for native Windows: Unix CA bundle paths no longer resolve against the drive root, where a local user could place an untrusted CA bundle. Also telemetry privacy and reliability fixes.",
+      "summary": "Builds the Windows CA bundle from machine and user ROOT stores plus Mozilla roots. Fixes proxy exact-serving visibility, skips DNS redirect hooks in observe-only mode, grades schema-less gRPC changes.",
       "status": "reviewed"
     },
     "locust": {
@@ -205,7 +207,7 @@
       "releaseDate": "2026-12-13T11:27:39.543Z",
       "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.16.0",
       "source": "npm",
-      "summary": "Adds a Playwright reporter and HAR import. Behavior changes: on web, explicit `clientId` now wins over `?mockifyerClientId=` and env; `mockifyer try` keeps `./mockifyer-try/`, undone with `--clean`.",
+      "summary": "1.14.0–1.16.0 add a Playwright reporter and HAR import. Behavior changes: web explicit `clientId` wins over `?mockifyerClientId=` and env; `mockifyer try` keeps `./mockifyer-try/`, `--clean` reverts.",
       "status": "reviewed"
     },
     "mockoon": {
@@ -328,11 +330,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.92.0",
-      "releaseDate": "2026-12-14T16:15:46.909Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.92.0",
+      "version": "2.93.0",
+      "releaseDate": "2026-12-15T12:51:45.896Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.93.0",
       "source": "npm",
-      "summary": "Minor: `push` and `push-status` can authenticate with a GitHub Actions OIDC token or a `redocly login` session. Fixes Respect HAR output for multipart bodies, secret masking and parameter encoding.",
+      "summary": "Minor: adds `--allow-additional-properties` to `respect`, so the schema check accepts response properties the schema doesn't describe. Fixes `stats`, `lint`, `bundle` and `generate-client` `$ref`s.",
       "status": "reviewed"
     },
     "rozenite": {
@@ -344,19 +346,19 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.88.0",
-      "releaseDate": "2026-12-10T12:56:31.167Z",
+      "version": "1.88.1",
+      "releaseDate": "2026-12-15T14:23:42.710Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Minor: the modern layout adds a sticky request bar and an actions row with Open in, Ask AI and Copy as Markdown. Adds Japanese translations, Angular HttpClient examples and response links.",
+      "summary": "Patch: rendering fixes for schema names, example pickers and the first tag, conditional schemas in AsyncAPI and OpenAPI 3.1+, deferred search index, and keyboard and page-language accessibility fixes.",
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.36.1",
-      "releaseDate": "2026-12-14T15:34:24Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.1",
+      "version": "4.36.2",
+      "releaseDate": "2026-12-16T00:28:22Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.2",
       "source": "github",
-      "summary": "Adds `auth=None` in `ctx.send` to send a request without the run's credentials. Fixes internal errors in dictionaries, XML serialization and WSGI calls, and broken URLs for negative path values.",
+      "summary": "Bug fix: an internal error on Server-Sent Events responses with urllib3 older than 2.2. No other changes are listed.",
       "status": "reviewed"
     },
     "sentry": {
@@ -370,11 +372,11 @@
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.154.1",
-      "releaseDate": "2026-12-15T03:30:11Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.154.1",
+      "version": "0.155.0",
+      "releaseDate": "2026-12-16T06:31:04Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.155.0",
       "source": "github",
-      "summary": "Lets any page host a dashboard and renders the cost-meter breakdown on the dashboard. Adds an experimental, default-off flag to reject invalid ClickHouse SQL, and removes unused legacy queue APIs.",
+      "summary": "Member invites drop invited rows after partial success; the workspace URL card and role editor use the deployment-host permission. Fixes the logs explorer chart Y-axis and materialized column keys.",
       "status": "reviewed"
     },
     "speakeasy": {
@@ -417,11 +419,13 @@
       "status": "draft"
     },
     "wiremock": {
-      "version": "3.13.2",
-      "releaseDate": "2025-11-14T14:39:57Z",
-      "releaseUrl": "https://github.com/wiremock/wiremock/releases/tag/3.13.2",
+      "version": "3.13.3",
+      "releaseDate": "2026-12-15T09:19:16Z",
+      "releaseUrl": "https://github.com/wiremock/wiremock/releases/tag/3.13.3",
       "source": "github",
-      "status": "draft"
+      "summary": "Security release: fixes bypasses of proxy and admin security controls and credential leaks. Breaking: a host-name-only proxy allow list now denies IP literals; `Proxy-Authorization` is not forwarded.",
+      "breaking": true,
+      "status": "reviewed"
     },
     "yaak": {
       "version": "2026.9.1",

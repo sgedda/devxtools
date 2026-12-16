@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.250.0",
+    "releaseDate": "2026-12-14T15:03:02.039Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.250.0",
+    "source": "npm",
+    "summary": "Adds `--limit none` and `--limit <n>` to `fern docs preview list`, to stream every preview deployment or fetch more than 1,000 across pages; the default stays 100. It reports how many previews remain.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.249.0",
     "releaseDate": "2026-12-11T21:18:32.833Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.249.0",
