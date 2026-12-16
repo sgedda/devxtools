@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T07:18:31.000Z",
+  "lastUpdated": "2026-12-16T02:08:25.757Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,12 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1237",
-      "releaseDate": "2026-12-15T00:57:36Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1237",
+      "version": "1.0.1246",
+      "releaseDate": "2026-12-15T20:02:01Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1246",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1237 lists only per-service emulation fixes (for example CloudFormation, Bedrock, EC2); no new features or breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -49,12 +48,11 @@
       "status": "reviewed"
     },
     "cypress": {
-      "version": "16.5.1",
-      "releaseDate": "2026-12-08T17:43:19.049Z",
-      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-5-1",
+      "version": "16.6.0",
+      "releaseDate": "2026-12-15T16:57:04.389Z",
+      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-6-0",
       "source": "npm",
-      "summary": "Patch: faster spec start and page loads, a pnpm 12.24 install fix, other fixes. Dependency upgrades address CVEs in cross-spawn (CVE-2026-137199), tar, engine.io and bundled webpack-dev-server deps.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "detox": {
       "version": "20.51.4",
@@ -71,12 +69,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.250.0",
-      "releaseDate": "2026-12-14T15:03:02.039Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.250.0",
+      "version": "5.252.0",
+      "releaseDate": "2026-12-15T21:18:54.163Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.0",
       "source": "npm",
-      "summary": "Adds `--limit none` and `--limit <n>` to `fern docs preview list`, to stream every preview deployment or fetch more than 1,000 across pages; the default stays 100. It reports how many previews remain.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "fishery": {
       "version": "2.4.0",
@@ -93,9 +90,9 @@
       "status": "draft"
     },
     "gatling": {
-      "version": "3.16.1",
-      "releaseDate": "2026-11-16T19:12:20Z",
-      "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.16.1",
+      "version": "3.17.0",
+      "releaseDate": "2026-12-15T20:18:15Z",
+      "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.17.0",
       "source": "github",
       "status": "draft"
     },
@@ -161,12 +158,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.3",
-      "releaseDate": "2026-12-13T18:39:23Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.3",
+      "version": "3.8.4",
+      "releaseDate": "2026-12-15T13:05:37Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.4",
       "source": "github",
-      "summary": "Security fix for native Windows: Unix CA bundle paths no longer resolve against the drive root, where a local user could place an untrusted CA bundle. Also telemetry privacy and reliability fixes.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "locust": {
       "version": "2.48.0",
@@ -203,7 +199,7 @@
     "mockifyer": {
       "version": "1.16.0",
       "releaseDate": "2026-12-13T11:27:39.543Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.16.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.16.0",
       "source": "npm",
       "summary": "Adds a Playwright reporter and HAR import. Behavior changes: on web, explicit `clientId` now wins over `?mockifyerClientId=` and env; `mockifyer try` keeps `./mockifyer-try/`, undone with `--clean`.",
       "status": "reviewed"
@@ -211,7 +207,7 @@
     "mockoon": {
       "version": "9.11.0",
       "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
       "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
@@ -328,12 +324,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.92.0",
-      "releaseDate": "2026-12-14T16:15:46.909Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.92.0",
+      "version": "2.93.0",
+      "releaseDate": "2026-12-15T12:51:45.896Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.93.0",
       "source": "npm",
-      "summary": "Minor: `push` and `push-status` can authenticate with a GitHub Actions OIDC token or a `redocly login` session. Fixes Respect HAR output for multipart bodies, secret masking and parameter encoding.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.1",
@@ -344,20 +339,18 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.88.0",
-      "releaseDate": "2026-12-10T12:56:31.167Z",
+      "version": "1.88.1",
+      "releaseDate": "2026-12-15T14:23:42.710Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Minor: the modern layout adds a sticky request bar and an actions row with Open in, Ask AI and Copy as Markdown. Adds Japanese translations, Angular HttpClient examples and response links.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "schemathesis": {
-      "version": "4.36.1",
-      "releaseDate": "2026-12-14T15:34:24Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.1",
+      "version": "4.36.2",
+      "releaseDate": "2026-12-16T00:28:22Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.2",
       "source": "github",
-      "summary": "Adds `auth=None` in `ctx.send` to send a request without the run's credentials. Fixes internal errors in dictionaries, XML serialization and WSGI calls, and broken URLs for negative path values.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "sentry": {
       "version": "26.11.0",
@@ -417,9 +410,9 @@
       "status": "draft"
     },
     "wiremock": {
-      "version": "3.13.2",
-      "releaseDate": "2025-11-14T14:39:57Z",
-      "releaseUrl": "https://github.com/wiremock/wiremock/releases/tag/3.13.2",
+      "version": "3.13.3",
+      "releaseDate": "2026-12-15T09:19:16Z",
+      "releaseUrl": "https://github.com/wiremock/wiremock/releases/tag/3.13.3",
       "source": "github",
       "status": "draft"
     },

@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.8.3",
+    "releaseDate": "2026-12-13T18:39:23Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.3",
+    "source": "github",
+    "summary": "Security fix for native Windows: Unix CA bundle paths no longer resolve against the drive root, where a local user could place an untrusted CA bundle. Also telemetry privacy and reliability fixes.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.8.2",
     "releaseDate": "2026-12-05T07:50:52Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.2",
