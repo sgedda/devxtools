@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.154.1",
+    "releaseDate": "2026-12-15T03:30:11Z",
+    "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.154.1",
+    "source": "github",
+    "summary": "Lets any page host a dashboard and renders the cost-meter breakdown on the dashboard. Adds an experimental, default-off flag to reject invalid ClickHouse SQL, and removes unused legacy queue APIs.",
+    "status": "reviewed"
+  },
+  {
     "version": "0.154.0",
     "releaseDate": "2026-12-10T04:30:02Z",
     "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.154.0",

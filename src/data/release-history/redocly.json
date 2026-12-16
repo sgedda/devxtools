@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.92.0",
+    "releaseDate": "2026-12-14T16:15:46.909Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.92.0",
+    "source": "npm",
+    "summary": "Minor: `push` and `push-status` can authenticate with a GitHub Actions OIDC token or a `redocly login` session. Fixes Respect HAR output for multipart bodies, secret masking and parameter encoding.",
+    "status": "reviewed"
+  },
+  {
     "version": "2.91.0",
     "releaseDate": "2026-12-11T14:31:16.778Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.91.0",

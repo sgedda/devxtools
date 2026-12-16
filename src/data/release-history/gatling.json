@@ -1,5 +1,12 @@
 [
   {
+    "version": "3.16.1",
+    "releaseDate": "2026-11-16T19:12:20Z",
+    "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.16.1",
+    "source": "github",
+    "status": "draft"
+  },
+  {
     "version": "3.16.0",
     "releaseDate": "2026-09-29T12:21:15Z",
     "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.16.0",
