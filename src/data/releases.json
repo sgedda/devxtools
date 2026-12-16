@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T07:27:44.000Z",
+  "lastUpdated": "2026-12-16T16:57:47.020Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,12 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1285",
-      "releaseDate": "2026-12-16T06:54:30Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1285",
+      "version": "1.0.1288",
+      "releaseDate": "2026-12-16T14:57:59Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1288",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1285 lists 124 fixed issues, all per-service emulation fixes (for example CloudFormation, Chime, EC2); no new features or breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -71,12 +70,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.252.0",
-      "releaseDate": "2026-12-15T21:18:54.163Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.0",
+      "version": "5.252.1",
+      "releaseDate": "2026-12-16T16:49:35.352Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.1",
       "source": "npm",
-      "summary": "5.251.0: the SDK Config cli target accepts newer `@postman/sdk-config` fields instead of failing. 5.252.0 adds `settings.wrap-api-reference-code` to docs.yml to wrap long code lines in API Reference.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "fishery": {
       "version": "2.4.0",
@@ -205,7 +203,7 @@
     "mockifyer": {
       "version": "1.16.0",
       "releaseDate": "2026-12-13T11:27:39.543Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.16.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.16.0",
       "source": "npm",
       "summary": "1.14.0–1.16.0 add a Playwright reporter and HAR import. Behavior changes: web explicit `clientId` wins over `?mockifyerClientId=` and env; `mockifyer try` keeps `./mockifyer-try/`, `--clean` reverts.",
       "status": "reviewed"
@@ -213,7 +211,7 @@
     "mockoon": {
       "version": "9.11.0",
       "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
       "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
@@ -330,12 +328,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.93.0",
-      "releaseDate": "2026-12-15T12:51:45.896Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.93.0",
+      "version": "2.94.0",
+      "releaseDate": "2026-12-16T08:07:26.886Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.94.0",
       "source": "npm",
-      "summary": "Minor: adds `--allow-additional-properties` to `respect`, so the schema check accepts response properties the schema doesn't describe. Fixes `stats`, `lint`, `bundle` and `generate-client` `$ref`s.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.1",
@@ -346,12 +343,11 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.88.1",
-      "releaseDate": "2026-12-15T14:23:42.710Z",
+      "version": "1.88.2",
+      "releaseDate": "2026-12-16T13:07:31.126Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: rendering fixes for schema names, example pickers and the first tag, conditional schemas in AsyncAPI and OpenAPI 3.1+, deferred search index, and keyboard and page-language accessibility fixes.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "schemathesis": {
       "version": "4.36.2",

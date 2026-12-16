@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1285",
+    "releaseDate": "2026-12-16T06:54:30Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1285",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1285 lists 124 fixed issues, all per-service emulation fixes (for example CloudFormation, Chime, EC2); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1237",
     "releaseDate": "2026-12-15T00:57:36Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1237",

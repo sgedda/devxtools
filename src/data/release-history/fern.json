@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.252.0",
+    "releaseDate": "2026-12-15T21:18:54.163Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.0",
+    "source": "npm",
+    "summary": "5.251.0: the SDK Config cli target accepts newer `@postman/sdk-config` fields instead of failing. 5.252.0 adds `settings.wrap-api-reference-code` to docs.yml to wrap long code lines in API Reference.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.250.0",
     "releaseDate": "2026-12-14T15:03:02.039Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.250.0",
