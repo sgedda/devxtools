@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.8.4",
+    "releaseDate": "2026-12-15T13:05:37Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.4",
+    "source": "github",
+    "summary": "Builds the Windows CA bundle from machine and user ROOT stores plus Mozilla roots. Fixes proxy exact-serving visibility, skips DNS redirect hooks in observe-only mode, grades schema-less gRPC changes.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.8.3",
     "releaseDate": "2026-12-13T18:39:23Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.3",
