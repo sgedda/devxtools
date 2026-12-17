@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.88.1",
+    "releaseDate": "2026-12-15T14:23:42.710Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Patch: rendering fixes for schema names, example pickers and the first tag, conditional schemas in AsyncAPI and OpenAPI 3.1+, deferred search index, and keyboard and page-language accessibility fixes.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.88.0",
     "releaseDate": "2026-12-10T12:56:31.167Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",

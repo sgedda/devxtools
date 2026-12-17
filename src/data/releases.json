@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T07:27:44.000Z",
+  "lastUpdated": "2026-12-17T07:31:32.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1285",
-      "releaseDate": "2026-12-16T06:54:30Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1285",
+      "version": "1.0.1295",
+      "releaseDate": "2026-12-17T06:50:26Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1295",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1285 lists 124 fixed issues, all per-service emulation fixes (for example CloudFormation, Chime, EC2); no new features or breaking changes are noted.",
+      "summary": "Rolling build with several releases a day. 1.0.1295 lists 44 fixed issues, all per-service emulation fixes (for example Bedrock, SageMaker, Route 53); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.252.0",
-      "releaseDate": "2026-12-15T21:18:54.163Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.0",
+      "version": "5.252.2",
+      "releaseDate": "2026-12-16T18:59:37.650Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.2",
       "source": "npm",
-      "summary": "5.251.0: the SDK Config cli target accepts newer `@postman/sdk-config` fields instead of failing. 5.252.0 adds `settings.wrap-api-reference-code` to docs.yml to wrap long code lines in API Reference.",
+      "summary": "5.252.1 keeps Poetry packaging when migrating a Python generator to sdk-config.yml. 5.252.2 makes `fern sdk migrate` keep a global header's wire name and client-default instead of the SDK alias.",
       "status": "reviewed"
     },
     "fishery": {
@@ -97,7 +97,7 @@
       "releaseDate": "2026-12-15T20:18:15Z",
       "releaseUrl": "https://github.com/gatling/gatling/releases/tag/v3.17.0",
       "source": "github",
-      "summary": "Adds an SLO DSL and deprecates assertions (still work). Breaking: gatling-browser simulations with assertions no longer start. HTTP cache and JsonPath fixes follow standards and can change results.",
+      "summary": "Adds an SLO DSL, deprecates assertions (still work). Breaking: gatling-browser simulations with assertions no longer start. HTTP cache and JsonPath fixes follow standards; can change results or fail.",
       "breaking": true,
       "status": "reviewed"
     },
@@ -163,11 +163,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.4",
-      "releaseDate": "2026-12-15T13:05:37Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.4",
+      "version": "3.8.5",
+      "releaseDate": "2026-12-17T04:16:19Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.5",
       "source": "github",
-      "summary": "Builds the Windows CA bundle from machine and user ROOT stores plus Mozilla roots. Fixes proxy exact-serving visibility, skips DNS redirect hooks in observe-only mode, grades schema-less gRPC changes.",
+      "summary": "Fixes replay and proxy handling of large HTTP/1 responses and bounds replay memory for large Mongo mocks. Adds an OnPrune hook to syncMock and pairs reordered list items by content for noise learning.",
       "status": "reviewed"
     },
     "locust": {
@@ -270,11 +270,11 @@
       "status": "reviewed"
     },
     "opentelemetry": {
-      "version": "3.1.2",
-      "releaseDate": "2026-12-02T19:56:57.908Z",
-      "releaseUrl": "https://github.com/open-telemetry/opentelemetry-js/releases/tag/v3.1.2",
+      "version": "3.2.0",
+      "releaseDate": "2026-12-16T18:19:04.503Z",
+      "releaseUrl": "https://github.com/open-telemetry/opentelemetry-js/releases/tag/v3.2.0",
       "source": "npm",
-      "summary": "Patch: stops a warning when a resource attribute is undefined, and speeds up span and log creation by using named imports from `@opentelemetry/api`. No feature or breaking changes.",
+      "summary": "Adds experimental `TracerConfigurator` and `viewMatchingMode`. Stricter parsing: baggage limits count all entries, oversized traceparent/tracestate rejected, attributes over 64 levels deep nulled.",
       "status": "reviewed"
     },
     "pact": {
@@ -330,11 +330,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.93.0",
-      "releaseDate": "2026-12-15T12:51:45.896Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.93.0",
+      "version": "2.94.0",
+      "releaseDate": "2026-12-16T08:07:26.886Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.94.0",
       "source": "npm",
-      "summary": "Minor: adds `--allow-additional-properties` to `respect`, so the schema check accepts response properties the schema doesn't describe. Fixes `stats`, `lint`, `bundle` and `generate-client` `$ref`s.",
+      "summary": "Fixes login refresh across processes and `drift`/`proxy` schema checks, including boolean `exclusiveMinimum` in OpenAPI 3.0. An OpenAPI 3.0 description using the numeric form now fails the check.",
       "status": "reviewed"
     },
     "rozenite": {
@@ -346,11 +346,11 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.88.1",
-      "releaseDate": "2026-12-15T14:23:42.710Z",
+      "version": "1.88.2",
+      "releaseDate": "2026-12-16T13:07:31.126Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: rendering fixes for schema names, example pickers and the first tag, conditional schemas in AsyncAPI and OpenAPI 3.1+, deferred search index, and keyboard and page-language accessibility fixes.",
+      "summary": "Patch: OpenAPI response links use workspace navigation events, schema reads are reused to speed up the first search, and the search index builds in small batches so the dialog stays responsive.",
       "status": "reviewed"
     },
     "schemathesis": {
@@ -380,11 +380,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.4",
-      "releaseDate": "2026-12-14T15:21:26Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.4",
+      "version": "1.814.5",
+      "releaseDate": "2026-12-16T17:27:08Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.5",
       "source": "github",
-      "summary": "Bumps the PHP laravel/pint dev dependency to 1.32.3, and stops Ruby cursor pagination on an empty next cursor. No breaking changes are noted.",
+      "summary": "Maintenance release: the changelog only lists a chore that drops gomod updates and the private registry from the Dependabot config. No features, fixes or breaking changes are noted.",
       "status": "reviewed"
     },
     "spectral": {
@@ -423,7 +423,7 @@
       "releaseDate": "2026-12-15T09:19:16Z",
       "releaseUrl": "https://github.com/wiremock/wiremock/releases/tag/3.13.3",
       "source": "github",
-      "summary": "Security release: fixes bypasses of proxy and admin security controls and credential leaks. Breaking: a host-name-only proxy allow list now denies IP literals; `Proxy-Authorization` is not forwarded.",
+      "summary": "Security release: fixes bypasses of proxy/admin security controls and credential leaks. Breaking: allow lists of only host names or only IPs deny the other kind; `Proxy-Authorization` not forwarded.",
       "breaking": true,
       "status": "reviewed"
     },

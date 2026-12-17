@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.814.4",
+    "releaseDate": "2026-12-14T15:21:26Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.4",
+    "source": "github",
+    "summary": "Bumps the PHP laravel/pint dev dependency to 1.32.3, and stops Ruby cursor pagination on an empty next cursor. No breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.814.3",
     "releaseDate": "2026-12-11T15:40:45Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.3",
