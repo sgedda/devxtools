@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T07:31:32.000Z",
+  "lastUpdated": "2026-12-17T12:44:47.853Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,12 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1295",
-      "releaseDate": "2026-12-17T06:50:26Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1295",
+      "version": "1.0.1296",
+      "releaseDate": "2026-12-17T09:18:56Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1296",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1295 lists 44 fixed issues, all per-service emulation fixes (for example Bedrock, SageMaker, Route 53); no new features or breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -40,13 +39,11 @@
       "status": "draft"
     },
     "cloudflare-forge": {
-      "version": "0.5.0",
-      "releaseDate": "2026-12-14T19:37:30Z",
-      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.5.0",
+      "version": "0.3.0",
+      "releaseDate": "2026-12-16T22:41:47Z",
+      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/redocly-plugin-forge%400.3.0",
       "source": "github",
-      "summary": "Adds YAML 1.2, extension access on model types and optional overlay checks. Breaking: WASM plugins need a rebuild against `forge:plugin@0.6.0`; generate, inspect, normalize need .json/.yaml/.yml.",
-      "breaking": true,
-      "status": "reviewed"
+      "status": "draft"
     },
     "cypress": {
       "version": "16.6.0",
@@ -205,7 +202,7 @@
     "mockifyer": {
       "version": "1.16.0",
       "releaseDate": "2026-12-13T11:27:39.543Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.16.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.16.0",
       "source": "npm",
       "summary": "1.14.0–1.16.0 add a Playwright reporter and HAR import. Behavior changes: web explicit `clientId` wins over `?mockifyerClientId=` and env; `mockifyer try` keeps `./mockifyer-try/`, `--clean` reverts.",
       "status": "reviewed"
@@ -213,7 +210,7 @@
     "mockoon": {
       "version": "9.11.0",
       "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.11.0",
       "source": "npm",
       "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
       "status": "reviewed"
@@ -330,12 +327,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.94.0",
-      "releaseDate": "2026-12-16T08:07:26.886Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.94.0",
+      "version": "2.95.0",
+      "releaseDate": "2026-12-17T11:10:46.036Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.95.0",
       "source": "npm",
-      "summary": "Fixes login refresh across processes and `drift`/`proxy` schema checks, including boolean `exclusiveMinimum` in OpenAPI 3.0. An OpenAPI 3.0 description using the numeric form now fails the check.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "rozenite": {
       "version": "2.8.1",
@@ -354,12 +350,11 @@
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.36.2",
-      "releaseDate": "2026-12-16T00:28:22Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.2",
+      "version": "4.36.3",
+      "releaseDate": "2026-12-17T10:59:04Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.3",
       "source": "github",
-      "summary": "Bug fix: an internal error on Server-Sent Events responses with urllib3 older than 2.2. No other changes are listed.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "sentry": {
       "version": "26.11.0",
@@ -380,12 +375,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.5",
-      "releaseDate": "2026-12-16T17:27:08Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.5",
+      "version": "1.814.6",
+      "releaseDate": "2026-12-17T11:27:16Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.6",
       "source": "github",
-      "summary": "Maintenance release: the changelog only lists a chore that drops gomod updates and the private registry from the Dependabot config. No features, fixes or breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "spectral": {
       "version": "6.17.1",

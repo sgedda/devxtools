@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.94.0",
+    "releaseDate": "2026-12-16T08:07:26.886Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.94.0",
+    "source": "npm",
+    "summary": "Fixes login refresh across processes and `drift`/`proxy` schema checks, including boolean `exclusiveMinimum` in OpenAPI 3.0. An OpenAPI 3.0 description using the numeric form now fails the check.",
+    "status": "reviewed"
+  },
+  {
     "version": "2.93.0",
     "releaseDate": "2026-12-15T12:51:45.896Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.93.0",

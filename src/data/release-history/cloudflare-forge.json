@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.5.0",
+    "releaseDate": "2026-12-14T19:37:30Z",
+    "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.5.0",
+    "source": "github",
+    "summary": "Adds YAML 1.2, extension access on model types and optional overlay checks. Breaking: WASM plugins need a rebuild against `forge:plugin@0.6.0`; generate, inspect, normalize need .json/.yaml/.yml.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "0.4.0",
     "releaseDate": "2026-11-30T15:06:10Z",
     "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.4.0",
