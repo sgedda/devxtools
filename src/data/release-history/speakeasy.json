@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.814.5",
+    "releaseDate": "2026-12-16T17:27:08Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.5",
+    "source": "github",
+    "summary": "Maintenance release: the changelog only lists a chore that drops gomod updates and the private registry from the Dependabot config. No features, fixes or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.814.4",
     "releaseDate": "2026-12-14T15:21:26Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.4",

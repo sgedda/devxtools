@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.66.0",
+    "releaseDate": "2026-12-10T19:53:14.919Z",
+    "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+    "source": "npm",
+    "summary": "Breaking: `locator.waitForFunction()` now waits for a promise from the predicate. Adds retry rules by error message, a `deferred` retry strategy, project-specific web servers and `locateOnlyVisible`.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "1.65.2",
     "releaseDate": "2026-12-01T17:53:45.463Z",
     "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.65.2",

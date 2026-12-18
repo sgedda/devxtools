@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T07:31:32.000Z",
+  "lastUpdated": "2026-12-18T07:20:57.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1295",
-      "releaseDate": "2026-12-17T06:50:26Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1295",
+      "version": "1.0.1312",
+      "releaseDate": "2026-12-18T02:52:32Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1312",
       "source": "github",
-      "summary": "Rolling build with several releases a day. 1.0.1295 lists 44 fixed issues, all per-service emulation fixes (for example Bedrock, SageMaker, Route 53); no new features or breaking changes are noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1312 lists 13 fixed issues, all per-service emulation fixes (for example Athena, API Gateway v2, AppConfig); no new features or breaking changes are noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -71,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.252.2",
-      "releaseDate": "2026-12-16T18:59:37.650Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.2",
+      "version": "5.252.5",
+      "releaseDate": "2026-12-17T20:53:11.401Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.5",
       "source": "npm",
-      "summary": "5.252.1 keeps Poetry packaging when migrating a Python generator to sdk-config.yml. 5.252.2 makes `fern sdk migrate` keep a global header's wire name and client-default instead of the SDK alias.",
+      "summary": "5.252.3: `fern sdk migrate` keeps `webhook-signature`. 5.252.4 keeps OAuth client credentials with environment-based token URLs. 5.252.5 accepts `trustedPublishing` on any target with GitHub delivery.",
       "status": "reviewed"
     },
     "fishery": {
@@ -292,12 +292,11 @@
       "status": "draft"
     },
     "playwright": {
-      "version": "1.66.0",
-      "releaseDate": "2026-12-10T19:53:14.919Z",
-      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+      "version": "1.66.1",
+      "releaseDate": "2026-12-17T23:42:38.333Z",
+      "releaseUrl": "https://github.com/microsoft/playwright/releases/tag/v1.66.1",
       "source": "npm",
-      "summary": "Breaking: `locator.waitForFunction()` now waits for a promise from the predicate. Adds retry rules by error message, a `deferred` retry strategy, project-specific web servers and `locateOnlyVisible`.",
-      "breaking": true,
+      "summary": "Patch: fixes WebKit on macOS reporting the wrong `navigator.language` for some locales (ja-JP became ja). Rolls browsers to Chromium 161.0.8219.4, Firefox 162.0.1 and WebKit 27.2.",
       "status": "reviewed"
     },
     "pollyjs": {
@@ -330,11 +329,12 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.94.0",
-      "releaseDate": "2026-12-16T08:07:26.886Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.94.0",
+      "version": "2.95.1",
+      "releaseDate": "2026-12-17T15:32:31.685Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.95.1",
       "source": "npm",
-      "summary": "Fixes login refresh across processes and `drift`/`proxy` schema checks, including boolean `exclusiveMinimum` in OpenAPI 3.0. An OpenAPI 3.0 description using the numeric form now fails the check.",
+      "summary": "Breaking: `$ref`, `extends` and `externalValue` paths are case-sensitive on every OS, and `Redocly.yaml` is ignored. Fixes Respect request bodies, the `preview` binary and schema checks.",
+      "breaking": true,
       "status": "reviewed"
     },
     "rozenite": {
@@ -354,37 +354,37 @@
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.36.2",
-      "releaseDate": "2026-12-16T00:28:22Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.2",
+      "version": "4.36.3",
+      "releaseDate": "2026-12-17T10:59:04Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.3",
       "source": "github",
-      "summary": "Bug fix: an internal error on Server-Sent Events responses with urllib3 older than 2.2. No other changes are listed.",
+      "summary": "Bug fixes: a false positive `unsupported_method` when a templated path with a typed parameter declares the method, and an internal error in link inference on malformed strings or `Location` headers.",
       "status": "reviewed"
     },
     "sentry": {
-      "version": "26.11.0",
-      "releaseDate": "2026-11-18T00:29:50Z",
-      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.11.0",
+      "version": "26.12.0",
+      "releaseDate": "2026-12-17T14:52:13Z",
+      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.0",
       "source": "github",
       "label": "Sentry self-hosted",
-      "summary": "Bumps ClickHouse to 26.8 to address CVE-2026-116366 (unauthenticated RCE). ClickHouse 26.8 requires AVX1/AVX2, so hosts without those instruction sets cannot upgrade.",
-      "breaking": true,
+      "summary": "Maintenance release of bug fixes and cleanup. Launchpad now defaults to Distroless images; no configuration changes are required. Fixes ClickHouse upgrade steps and bumps nginx and PostgreSQL images.",
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.155.0",
-      "releaseDate": "2026-12-16T06:31:04Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.155.0",
+      "version": "0.156.0",
+      "releaseDate": "2026-12-17T14:08:00Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.156.0",
       "source": "github",
-      "summary": "Member invites drop invited rows after partial success; the workspace URL card and role editor use the deployment-host permission. Fixes the logs explorer chart Y-axis and materialized column keys.",
+      "summary": "Breaking: removes deprecated v1 endpoints; legacy query and v1 channel APIs are off by default (restorable by flag). Invalid ClickHouse SQL is rejected; channels stop following redirects.",
+      "breaking": true,
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.5",
-      "releaseDate": "2026-12-16T17:27:08Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.5",
+      "version": "1.814.6",
+      "releaseDate": "2026-12-17T11:27:16Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.6",
       "source": "github",
-      "summary": "Maintenance release: the changelog only lists a chore that drops gomod updates and the private registry from the Dependabot config. No features, fixes or breaking changes are noted.",
+      "summary": "Fixes the PHP generator: retries, falsy global parameters, union scalar matching, empty maps and objects, and path parameter encoding. No breaking changes are noted.",
       "status": "reviewed"
     },
     "spectral": {
