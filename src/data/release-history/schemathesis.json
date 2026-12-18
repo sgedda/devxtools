@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.36.2",
+    "releaseDate": "2026-12-16T00:28:22Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.2",
+    "source": "github",
+    "summary": "Bug fix: an internal error on Server-Sent Events responses with urllib3 older than 2.2. No other changes are listed.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.36.1",
     "releaseDate": "2026-12-14T15:34:24Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.1",

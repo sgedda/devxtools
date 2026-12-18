@@ -1,5 +1,15 @@
 [
   {
+    "version": "26.11.0",
+    "releaseDate": "2026-11-18T00:29:50Z",
+    "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.11.0",
+    "source": "github",
+    "label": "Sentry self-hosted",
+    "summary": "Bumps ClickHouse to 26.8 to address CVE-2026-116366 (unauthenticated RCE). ClickHouse 26.8 requires AVX1/AVX2, so hosts without those instruction sets cannot upgrade.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "26.10.1",
     "releaseDate": "2026-10-29T00:46:59Z",
     "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.10.1",

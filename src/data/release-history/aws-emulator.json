@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1295",
+    "releaseDate": "2026-12-17T06:50:26Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1295",
+    "source": "github",
+    "summary": "Rolling build with several releases a day. 1.0.1295 lists 44 fixed issues, all per-service emulation fixes (for example Bedrock, SageMaker, Route 53); no new features or breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1285",
     "releaseDate": "2026-12-16T06:54:30Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1285",

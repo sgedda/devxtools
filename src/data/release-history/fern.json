@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.252.2",
+    "releaseDate": "2026-12-16T18:59:37.650Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.2",
+    "source": "npm",
+    "summary": "5.252.1 keeps Poetry packaging when migrating a Python generator to sdk-config.yml. 5.252.2 makes `fern sdk migrate` keep a global header's wire name and client-default instead of the SDK alias.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.252.0",
     "releaseDate": "2026-12-15T21:18:54.163Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.0",
