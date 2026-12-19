@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.88.2",
+    "releaseDate": "2026-12-16T13:07:31.126Z",
+    "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
+    "source": "npm",
+    "summary": "Patch: OpenAPI response links use workspace navigation events, schema reads are reused to speed up the first search, and the search index builds in small batches so the dialog stays responsive.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.88.1",
     "releaseDate": "2026-12-15T14:23:42.710Z",
     "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
