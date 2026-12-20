@@ -1,5 +1,14 @@
 [
   {
+    "version": "26.12.0",
+    "releaseDate": "2026-12-17T14:52:13Z",
+    "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.0",
+    "source": "github",
+    "label": "Sentry self-hosted",
+    "summary": "Maintenance release of bug fixes and cleanup. Launchpad now defaults to Distroless images; no configuration changes are required. Fixes ClickHouse upgrade steps and bumps nginx and PostgreSQL images.",
+    "status": "reviewed"
+  },
+  {
     "version": "26.11.0",
     "releaseDate": "2026-11-18T00:29:50Z",
     "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.11.0",
