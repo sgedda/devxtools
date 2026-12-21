@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.36.3",
+    "releaseDate": "2026-12-17T10:59:04Z",
+    "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.3",
+    "source": "github",
+    "summary": "Bug fixes: a false positive `unsupported_method` when a templated path with a typed parameter declares the method, and an internal error in link inference on malformed strings or `Location` headers.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.36.2",
     "releaseDate": "2026-12-16T00:28:22Z",
     "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.2",

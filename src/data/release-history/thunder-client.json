@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.2.7",
+    "releaseDate": "2026-11-23T12:37:09Z",
+    "releaseUrl": "https://github.com/thunderclient/thunder-client-support/releases/tag/v3.2.7",
+    "source": "github",
+    "summary": "Makes AWS Signature authentication and custom multipart form content types available on the Free plan. Fixes History-added collection requests disappearing after a reload on the v4 database format.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.2.6",
     "releaseDate": "2026-11-18T17:21:09Z",
     "releaseUrl": "https://github.com/thunderclient/thunder-client-support/releases/tag/v3.2.6",

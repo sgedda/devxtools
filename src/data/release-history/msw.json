@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.0.11",
+    "releaseDate": "2026-12-15T01:20:05.376Z",
+    "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.11",
+    "source": "npm",
+    "summary": "Bug fixes: the worker resolves navigations initiated by nested clients, and subscribes to worker messages on enable. No breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.0.10",
     "releaseDate": "2026-12-08T01:17:23.343Z",
     "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.10",

@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.814.6",
+    "releaseDate": "2026-12-17T11:27:16Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.6",
+    "source": "github",
+    "summary": "Fixes the PHP generator: retries, falsy global parameters, union scalar matching, empty maps and objects, and path parameter encoding. No breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.814.5",
     "releaseDate": "2026-12-16T17:27:08Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.5",
