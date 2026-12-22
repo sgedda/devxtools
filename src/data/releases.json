@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T07:24:10.000Z",
+  "lastUpdated": "2026-12-22T07:18:32.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1345",
-      "releaseDate": "2026-12-21T04:20:11Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1345",
+      "version": "1.0.1356",
+      "releaseDate": "2026-12-22T07:14:04Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1356",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1345 lists 53 fixed issues, all per-service emulation fixes (for example API Gateway, ECS, RDS, CodePipeline); no new features or breaking changes are noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1356 fixes S3 read responses that dropped headers and re-encoded bodies (plus hundreds of per-service fixes since 1.0.1312); nothing breaking noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -40,12 +40,11 @@
       "status": "draft"
     },
     "cloudflare-forge": {
-      "version": "0.5.0",
-      "releaseDate": "2026-12-14T19:37:30Z",
-      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.5.0",
+      "version": "0.5.1",
+      "releaseDate": "2026-12-21T16:38:22Z",
+      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.5.1",
       "source": "github",
-      "summary": "Adds YAML 1.2, extension access on model types and optional overlay checks. Breaking: WASM plugins need a rebuild against `forge:plugin@0.6.0`; generate, inspect, normalize need .json/.yaml/.yml.",
-      "breaking": true,
+      "summary": "Additive patch: `forge inspect methods` now includes each method's `parameters` array (resolved kebab-case `name`, `required`, and `positional` settings), or `null` when ambiguous.",
       "status": "reviewed"
     },
     "cypress": {
@@ -71,11 +70,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.255.0",
-      "releaseDate": "2026-12-21T05:02:38.286Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.255.0",
+      "version": "5.257.0",
+      "releaseDate": "2026-12-21T19:49:35.583Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.257.0",
       "source": "npm",
-      "summary": "5.252.6 and 5.252.7 keep explicit-auth and `error-responses` settings in `fern sdk migrate`. 5.253.0 and 5.255.0 add `fern check` docs rules; 5.254.0 adds offset pagination total and start paths.",
+      "summary": "5.256.0 adds `fern beta docs add-domain` and `fern beta feedback`, and narrows the `ai-search.location` deprecation warning. 5.257.0 adds `fern docs theme rebuild` (org admin required).",
       "status": "reviewed"
     },
     "fishery": {
@@ -212,11 +211,11 @@
       "status": "reviewed"
     },
     "mockoon": {
-      "version": "9.11.0",
-      "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "version": "9.12.0",
+      "releaseDate": "2026-12-21T12:32:53.032Z",
+      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.12.0",
       "source": "npm",
-      "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
+      "summary": "Security fixes: GHSA-jpvq-q826-25qq (Range FD leak) and GHSA-8p32-976c-h892 (WebSocket crashes). Adds HAR log export, Mockoon Pro Automation API, direct CLI pulls, 2FA and automatic backups.",
       "status": "reviewed"
     },
     "mockserver": {
@@ -279,11 +278,11 @@
       "status": "reviewed"
     },
     "pact": {
-      "version": "17.1.5",
-      "releaseDate": "2026-12-18T15:10:34Z",
-      "releaseUrl": "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.5",
+      "version": "17.1.6",
+      "releaseDate": "2026-12-22T04:58:27Z",
+      "releaseUrl": "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.6",
       "source": "github",
-      "summary": "The verifier now rejects verification without a pact source instead of passing without verifying a contract. Fixes form-urlencoded verifier bodies, tightens matcher regexes, removes Scarf analytics.",
+      "summary": "Updates `pact-core` to 20.3.0 (adding `fallbackBranch` consumer version selector support) and implements `withCompleteRequest` and `withCompleteResponse` for V4 HTTP interactions.",
       "status": "reviewed"
     },
     "pino": {
@@ -331,11 +330,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.97.0",
-      "releaseDate": "2026-12-18T15:10:24.325Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.97.0",
+      "version": "2.98.0",
+      "releaseDate": "2026-12-21T13:50:51.027Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.98.0",
       "source": "npm",
-      "summary": "Breaking: relative paths in a config file included with `$ref` now resolve from that file, not the root `redocly.yaml`. 2.96.0 adds gRPC support to `build-docs` and fixes schema checks.",
+      "summary": "Security fix & breaking: `$file()` now fails in URL-loaded Arazzo descriptions (run a local copy instead). Adds workflow/step I/O to `respect` JSON logs and installs full `skills` folders.",
       "breaking": true,
       "status": "reviewed"
     },
@@ -356,11 +355,11 @@
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.36.4",
-      "releaseDate": "2026-12-19T11:34:44Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.4",
+      "version": "4.36.5",
+      "releaseDate": "2026-12-22T00:43:48Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.5",
       "source": "github",
-      "summary": "Bug fix: a false positive `negative_data_rejection` in stateful tests when links pass numbers to `string` parameters. No other changes are listed.",
+      "summary": "Bug fixes: reproducible `--seed` runs when APIs return collections in varying order, HTML report duration rounding, surrogate-escape regex patterns, and clearer v3 removal errors.",
       "status": "reviewed"
     },
     "sentry": {

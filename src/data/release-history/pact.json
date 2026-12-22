@@ -1,5 +1,13 @@
 [
   {
+    "version": "17.1.5",
+    "releaseDate": "2026-12-18T15:10:34Z",
+    "releaseUrl": "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.5",
+    "source": "github",
+    "summary": "The verifier now rejects verification without a pact source instead of passing without verifying a contract. Fixes form-urlencoded verifier bodies, tightens matcher regexes, removes Scarf analytics.",
+    "status": "reviewed"
+  },
+  {
     "version": "17.1.4",
     "releaseDate": "2026-09-07T07:08:51Z",
     "releaseUrl": "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.4",
