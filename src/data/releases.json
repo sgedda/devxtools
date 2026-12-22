@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T07:18:32.000Z",
+  "lastUpdated": "2026-12-22T13:47:08.380Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,12 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1356",
-      "releaseDate": "2026-12-22T07:14:04Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1356",
+      "version": "1.0.1358",
+      "releaseDate": "2026-12-22T12:15:23Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1358",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1356 fixes S3 read responses that dropped headers and re-encoded bodies (plus hundreds of per-service fixes since 1.0.1312); nothing breaking noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "bruno": {
       "version": "4.4.0",
@@ -162,13 +161,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.6",
-      "releaseDate": "2026-12-20T19:26:38Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.6",
+      "version": "3.8.8",
+      "releaseDate": "2026-12-22T12:41:25Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.8",
       "source": "github",
-      "summary": "Breaking: native runs bind internal proxy, DNS and agent ports to loopback only, so remote access needs Docker port publishing or the Kubernetes settings. Fixes replay serving one test's reads to all.",
-      "breaking": true,
-      "status": "reviewed"
+      "status": "draft"
     },
     "locust": {
       "version": "2.48.0",
@@ -205,7 +202,7 @@
     "mockifyer": {
       "version": "1.16.0",
       "releaseDate": "2026-12-13T11:27:39.543Z",
-      "releaseUrl": "https://github.com/sgedda/mockifyer/releases/tag/core-v1.16.0",
+      "releaseUrl": "https://www.npmjs.com/package/@sgedda/mockifyer-core/v/1.16.0",
       "source": "npm",
       "summary": "1.14.0–1.16.0 add a Playwright reporter and HAR import. Behavior changes: web explicit `clientId` wins over `?mockifyerClientId=` and env; `mockifyer try` keeps `./mockifyer-try/`, `--clean` reverts.",
       "status": "reviewed"
@@ -213,7 +210,7 @@
     "mockoon": {
       "version": "9.12.0",
       "releaseDate": "2026-12-21T12:32:53.032Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.12.0",
+      "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.12.0",
       "source": "npm",
       "summary": "Security fixes: GHSA-jpvq-q826-25qq (Range FD leak) and GHSA-8p32-976c-h892 (WebSocket crashes). Adds HAR log export, Mockoon Pro Automation API, direct CLI pulls, 2FA and automatic backups.",
       "status": "reviewed"
@@ -382,12 +379,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.7",
-      "releaseDate": "2026-12-18T20:44:32Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.7",
+      "version": "1.814.8",
+      "releaseDate": "2026-12-22T13:34:45Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.8",
       "source": "github",
-      "summary": "Drops roave/security-advisories from the PHP generator's dev dependencies and resolves enum declaration collisions in the Go, Terraform and mock server generators. No breaking changes are noted.",
-      "status": "reviewed"
+      "status": "draft"
     },
     "spectral": {
       "version": "6.17.1",
