@@ -1,5 +1,21 @@
 [
   {
+    "version": "5.255.0",
+    "releaseDate": "2026-12-21T05:02:38.286Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.255.0",
+    "source": "npm",
+    "summary": "5.252.6 and 5.252.7 keep explicit-auth and `error-responses` settings in `fern sdk migrate`. 5.253.0 and 5.255.0 add `fern check` docs rules; 5.254.0 adds offset pagination total and start paths.",
+    "status": "reviewed"
+  },
+  {
+    "version": "5.252.5",
+    "releaseDate": "2026-12-17T20:53:11.401Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.5",
+    "source": "npm",
+    "summary": "5.252.3: `fern sdk migrate` keeps `webhook-signature`. 5.252.4 keeps OAuth client credentials with environment-based token URLs. 5.252.5 accepts `trustedPublishing` on any target with GitHub delivery.",
+    "status": "reviewed"
+  },
+  {
     "version": "5.252.2",
     "releaseDate": "2026-12-16T18:59:37.650Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.2",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T07:20:57.000Z",
+  "lastUpdated": "2026-12-22T07:18:32.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1312",
-      "releaseDate": "2026-12-18T02:52:32Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1312",
+      "version": "1.0.1356",
+      "releaseDate": "2026-12-22T07:14:04Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1356",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1312 lists 13 fixed issues, all per-service emulation fixes (for example Athena, API Gateway v2, AppConfig); no new features or breaking changes are noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1356 fixes S3 read responses that dropped headers and re-encoded bodies (plus hundreds of per-service fixes since 1.0.1312); nothing breaking noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -40,12 +40,11 @@
       "status": "draft"
     },
     "cloudflare-forge": {
-      "version": "0.5.0",
-      "releaseDate": "2026-12-14T19:37:30Z",
-      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.5.0",
+      "version": "0.5.1",
+      "releaseDate": "2026-12-21T16:38:22Z",
+      "releaseUrl": "https://github.com/cloudflare/forge/releases/tag/forge%400.5.1",
       "source": "github",
-      "summary": "Adds YAML 1.2, extension access on model types and optional overlay checks. Breaking: WASM plugins need a rebuild against `forge:plugin@0.6.0`; generate, inspect, normalize need .json/.yaml/.yml.",
-      "breaking": true,
+      "summary": "Additive patch: `forge inspect methods` now includes each method's `parameters` array (resolved kebab-case `name`, `required`, and `positional` settings), or `null` when ambiguous.",
       "status": "reviewed"
     },
     "cypress": {
@@ -71,11 +70,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.252.5",
-      "releaseDate": "2026-12-17T20:53:11.401Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.252.5",
+      "version": "5.257.0",
+      "releaseDate": "2026-12-21T19:49:35.583Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.257.0",
       "source": "npm",
-      "summary": "5.252.3: `fern sdk migrate` keeps `webhook-signature`. 5.252.4 keeps OAuth client credentials with environment-based token URLs. 5.252.5 accepts `trustedPublishing` on any target with GitHub delivery.",
+      "summary": "5.256.0 adds `fern beta docs add-domain` and `fern beta feedback`, and narrows the `ai-search.location` deprecation warning. 5.257.0 adds `fern docs theme rebuild` (org admin required).",
       "status": "reviewed"
     },
     "fishery": {
@@ -163,11 +162,12 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.5",
-      "releaseDate": "2026-12-17T04:16:19Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.5",
+      "version": "3.8.6",
+      "releaseDate": "2026-12-20T19:26:38Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.6",
       "source": "github",
-      "summary": "Fixes replay and proxy handling of large HTTP/1 responses and bounds replay memory for large Mongo mocks. Adds an OnPrune hook to syncMock and pairs reordered list items by content for noise learning.",
+      "summary": "Breaking: native runs bind internal proxy, DNS and agent ports to loopback only, so remote access needs Docker port publishing or the Kubernetes settings. Fixes replay serving one test's reads to all.",
+      "breaking": true,
       "status": "reviewed"
     },
     "locust": {
@@ -211,11 +211,11 @@
       "status": "reviewed"
     },
     "mockoon": {
-      "version": "9.11.0",
-      "releaseDate": "2026-12-03T10:23:23.127Z",
-      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+      "version": "9.12.0",
+      "releaseDate": "2026-12-21T12:32:53.032Z",
+      "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.12.0",
       "source": "npm",
-      "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
+      "summary": "Security fixes: GHSA-jpvq-q826-25qq (Range FD leak) and GHSA-8p32-976c-h892 (WebSocket crashes). Adds HAR log export, Mockoon Pro Automation API, direct CLI pulls, 2FA and automatic backups.",
       "status": "reviewed"
     },
     "mockserver": {
@@ -237,11 +237,11 @@
       "status": "reviewed"
     },
     "msw": {
-      "version": "3.0.11",
-      "releaseDate": "2026-12-15T01:20:05.376Z",
-      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.11",
+      "version": "3.0.13",
+      "releaseDate": "2026-12-21T01:19:02.793Z",
+      "releaseUrl": "https://github.com/mswjs/msw/releases/tag/v3.0.13",
       "source": "npm",
-      "summary": "Bug fixes: the worker resolves navigations initiated by nested clients, and subscribes to worker messages on enable. No breaking changes are noted.",
+      "summary": "Bug fixes: 3.0.12 removes closed WebSocket clients to prevent a memory leak. 3.0.13 makes `setupWorker` handle worker update failures and skip the hard reload for pages outside the worker scope.",
       "status": "reviewed"
     },
     "nock": {
@@ -278,11 +278,12 @@
       "status": "reviewed"
     },
     "pact": {
-      "version": "17.1.4",
-      "releaseDate": "2026-09-07T07:08:51Z",
-      "releaseUrl": "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.4",
+      "version": "17.1.6",
+      "releaseDate": "2026-12-22T04:58:27Z",
+      "releaseUrl": "https://github.com/pact-foundation/pact-js/releases/tag/v17.1.6",
       "source": "github",
-      "status": "draft"
+      "summary": "Updates `pact-core` to 20.3.0 (adding `fallbackBranch` consumer version selector support) and implements `withCompleteRequest` and `withCompleteResponse` for V4 HTTP interactions.",
+      "status": "reviewed"
     },
     "pino": {
       "version": "10.4.0",
@@ -329,11 +330,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.95.1",
-      "releaseDate": "2026-12-17T15:32:31.685Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.95.1",
+      "version": "2.98.0",
+      "releaseDate": "2026-12-21T13:50:51.027Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.98.0",
       "source": "npm",
-      "summary": "Breaking: `$ref`, `extends` and `externalValue` paths are case-sensitive on every OS, and `Redocly.yaml` is ignored. Fixes Respect request bodies, the `preview` binary and schema checks.",
+      "summary": "Security fix & breaking: `$file()` now fails in URL-loaded Arazzo descriptions (run a local copy instead). Adds workflow/step I/O to `respect` JSON logs and installs full `skills` folders.",
       "breaking": true,
       "status": "reviewed"
     },
@@ -346,28 +347,29 @@
       "status": "reviewed"
     },
     "scalar": {
-      "version": "1.88.2",
-      "releaseDate": "2026-12-16T13:07:31.126Z",
+      "version": "1.89.0",
+      "releaseDate": "2026-12-18T13:11:04.992Z",
       "releaseUrl": "https://github.com/scalar/scalar/blob/main/packages/api-reference/CHANGELOG.md",
       "source": "npm",
-      "summary": "Patch: OpenAPI response links use workspace navigation events, schema reads are reused to speed up the first search, and the search index builds in small batches so the dialog stays responsive.",
+      "summary": "Adds `hideOpenInAiLinks` to hide third-party AI links in the operation menu. Shows SDK install instructions in Markdown exports, shows example descriptions, and fixes search on narrow screens.",
       "status": "reviewed"
     },
     "schemathesis": {
-      "version": "4.36.3",
-      "releaseDate": "2026-12-17T10:59:04Z",
-      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.3",
+      "version": "4.36.5",
+      "releaseDate": "2026-12-22T00:43:48Z",
+      "releaseUrl": "https://github.com/schemathesis/schemathesis/releases/tag/v4.36.5",
       "source": "github",
-      "summary": "Bug fixes: a false positive `unsupported_method` when a templated path with a typed parameter declares the method, and an internal error in link inference on malformed strings or `Location` headers.",
+      "summary": "Bug fixes: reproducible `--seed` runs when APIs return collections in varying order, HTML report duration rounding, surrogate-escape regex patterns, and clearer v3 removal errors.",
       "status": "reviewed"
     },
     "sentry": {
-      "version": "26.12.0",
-      "releaseDate": "2026-12-17T14:52:13Z",
-      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.0",
+      "version": "26.12.1",
+      "releaseDate": "2026-12-18T16:13:15Z",
+      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.1",
       "source": "github",
       "label": "Sentry self-hosted",
-      "summary": "Maintenance release of bug fixes and cleanup. Launchpad now defaults to Distroless images; no configuration changes are required. Fixes ClickHouse upgrade steps and bumps nginx and PostgreSQL images.",
+      "summary": "Security patch for GHSA-x792-wfg4-r4jr (SSRF in Symbolicator). Breaking: `install.sh` now requires Docker 23.0 or later, on fresh installs and upgrades alike. Also fixes replay storage, bumps nginx.",
+      "breaking": true,
       "status": "reviewed"
     },
     "signoz": {
@@ -380,11 +382,11 @@
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.6",
-      "releaseDate": "2026-12-17T11:27:16Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.6",
+      "version": "1.814.7",
+      "releaseDate": "2026-12-18T20:44:32Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.7",
       "source": "github",
-      "summary": "Fixes the PHP generator: retries, falsy global parameters, union scalar matching, empty maps and objects, and path parameter encoding. No breaking changes are noted.",
+      "summary": "Drops roave/security-advisories from the PHP generator's dev dependencies and resolves enum declaration collisions in the Go, Terraform and mock server generators. No breaking changes are noted.",
       "status": "reviewed"
     },
     "spectral": {
@@ -404,11 +406,11 @@
       "status": "reviewed"
     },
     "thunder-client": {
-      "version": "3.2.7",
-      "releaseDate": "2026-11-23T12:37:09Z",
-      "releaseUrl": "https://github.com/thunderclient/thunder-client-support/releases/tag/v3.2.7",
+      "version": "3.3.0",
+      "releaseDate": "2026-12-20T08:49:19Z",
+      "releaseUrl": "https://github.com/thunderclient/thunder-client-support/releases/tag/v3.3.0",
       "source": "github",
-      "summary": "Makes AWS Signature authentication and custom multipart form content types available on the Free plan. Fixes History-added collection requests disappearing after a reload on the v4 database format.",
+      "summary": "Adds `tc load` performance testing to the CLI on all plans, including Free, with fixed or ramp-up load, live metrics and HTML/JSON reports. Fixes cURL import, Cancel and WebSocket Send.",
       "status": "reviewed"
     },
     "winston": {

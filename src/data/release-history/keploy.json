@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.8.5",
+    "releaseDate": "2026-12-17T04:16:19Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.5",
+    "source": "github",
+    "summary": "Fixes replay and proxy handling of large HTTP/1 responses and bounds replay memory for large Mongo mocks. Adds an OnPrune hook to syncMock and pairs reordered list items by content for noise learning.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.8.4",
     "releaseDate": "2026-12-15T13:05:37Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.4",

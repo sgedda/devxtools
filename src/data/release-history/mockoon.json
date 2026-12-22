@@ -1,5 +1,13 @@
 [
   {
+    "version": "9.11.0",
+    "releaseDate": "2026-12-03T10:23:23.127Z",
+    "releaseUrl": "https://www.npmjs.com/package/@mockoon/cli/v/9.11.0",
+    "source": "npm",
+    "summary": "Escapes regex in CRUD `_like`/`_start`/`_end` filters (now literal text) and lets repeated filters act as OR. Fixes the `urlParams` helper; the `dockerize` template moves to Node 26.",
+    "status": "reviewed"
+  },
+  {
     "version": "9.10.0",
     "releaseDate": "2026-10-29T13:20:20.079Z",
     "releaseUrl": "https://github.com/mockoon/mockoon/releases/tag/v9.10.0",
