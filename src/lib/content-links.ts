@@ -82,6 +82,11 @@ const guides: Array<{ title: string; url: string; tools: string[] }> = [
     title: "Keploy and Mockifyer: When to Use Which",
     url: "/guides/keploy-and-mockifyer/",
     tools: ["keploy", "mockifyer"]
+  },
+  {
+    title: "React Native E2E Tests with Maestro and Playwright on Expo",
+    url: "/guides/react-native-e2e-maestro-playwright/",
+    tools: ["maestro", "playwright", "detox"]
   }
 ];
 
