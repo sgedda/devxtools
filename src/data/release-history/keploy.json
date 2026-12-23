@@ -1,5 +1,14 @@
 [
   {
+    "version": "3.8.6",
+    "releaseDate": "2026-12-20T19:26:38Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.6",
+    "source": "github",
+    "summary": "Breaking: native runs bind internal proxy, DNS and agent ports to loopback only, so remote access needs Docker port publishing or the Kubernetes settings. Fixes replay serving one test's reads to all.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "3.8.5",
     "releaseDate": "2026-12-17T04:16:19Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.5",
