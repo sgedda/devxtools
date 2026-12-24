@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T07:19:57.000Z",
+  "lastUpdated": "2026-12-24T07:22:32.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1366",
-      "releaseDate": "2026-12-23T04:57:36Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1366",
+      "version": "1.0.1377",
+      "releaseDate": "2026-12-24T06:09:48Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1377",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1366 and the builds since 1.0.1356 (1.0.1357, 1.0.1358, 1.0.1364) list 320 fixed issues, all per-service emulation fixes; nothing breaking noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1377 and the five builds since 1.0.1366 list 353 fixed issues, all per-service emulation fixes; nothing breaking noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -253,11 +253,11 @@
       "status": "reviewed"
     },
     "openapi-generator": {
-      "version": "7.28.0",
-      "releaseDate": "2026-11-26T14:25:34Z",
-      "releaseUrl": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.28.0",
+      "version": "7.29.0",
+      "releaseDate": "2026-12-24T06:03:08Z",
+      "releaseUrl": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.29.0",
       "source": "github",
-      "summary": "Keeps enum var names unique after renaming duplicates, maps unknown C# enums to a default, keeps Go credentials on same-origin redirects, and fixes path, query and JSON encoding in several generators.",
+      "summary": "Adds an n8n community node generator and moves Kotlin builds to 2.4.20. Beta scala-sttp4-jsoniter renames style enums to `ParamStyle` and moves inline enums to model companions.",
       "status": "reviewed"
     },
     "openobserve": {
@@ -362,21 +362,20 @@
       "status": "reviewed"
     },
     "sentry": {
-      "version": "26.12.1",
-      "releaseDate": "2026-12-18T16:13:15Z",
-      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.1",
+      "version": "26.12.2",
+      "releaseDate": "2026-12-23T11:30:59Z",
+      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.2",
       "source": "github",
       "label": "Sentry self-hosted",
-      "summary": "Security patch for GHSA-x792-wfg4-r4jr (SSRF in Symbolicator). Breaking: `install.sh` now requires Docker 23.0 or later, on fresh installs and upgrades alike. Also fixes replay storage, bumps nginx.",
-      "breaking": true,
+      "summary": "Security patch for GHSA-x4jw-r9rx-mjqh (SAML SSO file disclosure and DoS); SAML users should upgrade and are advised to rotate `system.secret-key`. Reverts `install.sh` to Docker 19.03.6.",
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.157.0",
-      "releaseDate": "2026-12-22T18:22:27Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.157.0",
+      "version": "0.157.2",
+      "releaseDate": "2026-12-23T13:34:17Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.157.2",
       "source": "github",
-      "summary": "Moves log bodies to native JSON storage; logs are dual-ingested, needing extra collector, ClickHouse and disk capacity. Existing dashboards and alerts keep reading `body`. Nothing breaking noted.",
+      "summary": "0.157.1 restores log pipeline grants lost by custom roles in 0.157.0. 0.157.2 fixes that migration corrupting role selectors and validates redirect URIs of experimental auth clients (off by default).",
       "status": "reviewed"
     },
     "speakeasy": {
