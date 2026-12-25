@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T07:22:32.000Z",
+  "lastUpdated": "2026-12-25T07:23:25.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1377",
-      "releaseDate": "2026-12-24T06:09:48Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1377",
+      "version": "1.0.1386",
+      "releaseDate": "2026-12-25T04:48:39Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1386",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1377 and the five builds since 1.0.1366 list 353 fixed issues, all per-service emulation fixes; nothing breaking noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1386 and the six builds since 1.0.1377 list 599 fixed issues, all per-service emulation fixes; nothing breaking or security-related noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -329,11 +329,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.98.0",
-      "releaseDate": "2026-12-21T13:50:51.027Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.98.0",
+      "version": "2.99.0",
+      "releaseDate": "2026-12-24T09:43:05.977Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.99.0",
       "source": "npm",
-      "summary": "Security fix & breaking: `$file()` now fails in URL-loaded Arazzo descriptions (run a local copy instead). Adds workflow/step I/O to `respect` JSON logs and installs full `skills` folders.",
+      "summary": "Breaking: Respect fails unsupported criterion types and counts workflow-calling steps toward `--max-steps`; workflow actions and `env` inputs change. Adds `--lint-config` to `generate-client`.",
       "breaking": true,
       "status": "reviewed"
     },
