@@ -1,5 +1,15 @@
 [
   {
+    "version": "26.12.1",
+    "releaseDate": "2026-12-18T16:13:15Z",
+    "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.1",
+    "source": "github",
+    "label": "Sentry self-hosted",
+    "summary": "Security patch for GHSA-x792-wfg4-r4jr (SSRF in Symbolicator). Breaking: `install.sh` now requires Docker 23.0 or later, on fresh installs and upgrades alike. Also fixes replay storage, bumps nginx.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "26.12.0",
     "releaseDate": "2026-12-17T14:52:13Z",
     "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.0",
