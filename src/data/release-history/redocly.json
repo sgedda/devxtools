@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.98.0",
+    "releaseDate": "2026-12-21T13:50:51.027Z",
+    "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.98.0",
+    "source": "npm",
+    "summary": "Security fix & breaking: `$file()` now fails in URL-loaded Arazzo descriptions (run a local copy instead). Adds workflow/step I/O to `respect` JSON logs and installs full `skills` folders.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "2.97.0",
     "releaseDate": "2026-12-18T15:10:24.325Z",
     "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.97.0",

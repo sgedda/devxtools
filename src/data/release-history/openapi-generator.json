@@ -1,5 +1,13 @@
 [
   {
+    "version": "7.28.0",
+    "releaseDate": "2026-11-26T14:25:34Z",
+    "releaseUrl": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.28.0",
+    "source": "github",
+    "summary": "Keeps enum var names unique after renaming duplicates, maps unknown C# enums to a default, keeps Go credentials on same-origin redirects, and fixes path, query and JSON encoding in several generators.",
+    "status": "reviewed"
+  },
+  {
     "version": "7.27.0",
     "releaseDate": "2026-11-02T05:17:40Z",
     "releaseUrl": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.27.0",
