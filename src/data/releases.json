@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T07:18:32.000Z",
+  "lastUpdated": "2026-12-25T07:23:25.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1356",
-      "releaseDate": "2026-12-22T07:14:04Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1356",
+      "version": "1.0.1386",
+      "releaseDate": "2026-12-25T04:48:39Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1386",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1356 fixes S3 read responses that dropped headers and re-encoded bodies (plus hundreds of per-service fixes since 1.0.1312); nothing breaking noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1386 and the six builds since 1.0.1377 list 599 fixed issues, all per-service emulation fixes; nothing breaking or security-related noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -48,11 +48,12 @@
       "status": "reviewed"
     },
     "cypress": {
-      "version": "16.6.0",
-      "releaseDate": "2026-12-15T16:57:04.389Z",
-      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-6-0",
+      "version": "16.7.0",
+      "releaseDate": "2026-12-22T23:32:02.070Z",
+      "releaseUrl": "https://docs.cypress.io/app/references/changelog#16-7-0",
       "source": "npm",
-      "summary": "Faster runs, lower memory, new `testTimeout` option (default 0, no limit). Change: a custom command slower than `defaultCommandTimeout` could pass and now fails. Dependency upgrades address CVEs.",
+      "summary": "Breaking: built-in `cy.getByText()`/`cy.getByLabelText()`, so a project defining its own command of either name fails until it renames or removes it. Adds `--workers`/`--shard` without Cypress Cloud.",
+      "breaking": true,
       "status": "reviewed"
     },
     "detox": {
@@ -70,11 +71,11 @@
       "status": "draft"
     },
     "fern": {
-      "version": "5.257.0",
-      "releaseDate": "2026-12-21T19:49:35.583Z",
-      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.257.0",
+      "version": "5.258.0",
+      "releaseDate": "2026-12-22T16:06:24.082Z",
+      "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.258.0",
       "source": "npm",
-      "summary": "5.256.0 adds `fern beta docs add-domain` and `fern beta feedback`, and narrows the `ai-search.location` deprecation warning. 5.257.0 adds `fern docs theme rebuild` (org admin required).",
+      "summary": "Compiles custom header and footer components into global theme ledger fragments, so themes using them merge server-side and rebuild via `fern docs theme rebuild`. No breaking changes are noted.",
       "status": "reviewed"
     },
     "fishery": {
@@ -162,12 +163,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.6",
-      "releaseDate": "2026-12-20T19:26:38Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.6",
+      "version": "3.8.9",
+      "releaseDate": "2026-12-23T07:01:49Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.9",
       "source": "github",
-      "summary": "Breaking: native runs bind internal proxy, DNS and agent ports to loopback only, so remote access needs Docker port publishing or the Kubernetes settings. Fixes replay serving one test's reads to all.",
-      "breaking": true,
+      "summary": "3.8.7-3.8.9 fix record client identity, binary request bodies and empty BSON fields; stream large HTTP/1 replay answers and resolve Postman variables on import. Nothing breaking noted.",
       "status": "reviewed"
     },
     "locust": {
@@ -253,20 +253,19 @@
       "status": "reviewed"
     },
     "openapi-generator": {
-      "version": "7.28.0",
-      "releaseDate": "2026-11-26T14:25:34Z",
-      "releaseUrl": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.28.0",
+      "version": "7.29.0",
+      "releaseDate": "2026-12-24T06:03:08Z",
+      "releaseUrl": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.29.0",
       "source": "github",
-      "summary": "Keeps enum var names unique after renaming duplicates, maps unknown C# enums to a default, keeps Go credentials on same-origin redirects, and fixes path, query and JSON encoding in several generators.",
+      "summary": "Adds an n8n community node generator and moves Kotlin builds to 2.4.20. Beta scala-sttp4-jsoniter renames style enums to `ParamStyle` and moves inline enums to model companions.",
       "status": "reviewed"
     },
     "openobserve": {
-      "version": "1.2.0",
-      "releaseDate": "2026-11-24T12:39:41Z",
-      "releaseUrl": "https://github.com/openobserve/openobserve/releases/tag/v1.2.0",
+      "version": "1.3.0",
+      "releaseDate": "2026-12-23T07:01:19Z",
+      "releaseUrl": "https://github.com/openobserve/openobserve/releases/tag/v1.3.0",
       "source": "github",
-      "summary": "Rebuilt dashboards, metrics explorer v2, Product Analytics and Continuous Profiling on by default. Removes settings and search `query_type` and needs a PromQL staleness-marker rolling upgrade.",
-      "breaking": true,
+      "summary": "Home Overview v2, Datadog Agent ingestion, per-org retention defaults, a shared node memory budget and AI toolsets. Deprecated memory settings still work; some removed cache-size settings are ignored.",
       "status": "reviewed"
     },
     "opentelemetry": {
@@ -330,11 +329,11 @@
       "status": "draft"
     },
     "redocly": {
-      "version": "2.98.0",
-      "releaseDate": "2026-12-21T13:50:51.027Z",
-      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.98.0",
+      "version": "2.99.0",
+      "releaseDate": "2026-12-24T09:43:05.977Z",
+      "releaseUrl": "https://github.com/Redocly/redocly-cli/releases/tag/%40redocly/cli%402.99.0",
       "source": "npm",
-      "summary": "Security fix & breaking: `$file()` now fails in URL-loaded Arazzo descriptions (run a local copy instead). Adds workflow/step I/O to `respect` JSON logs and installs full `skills` folders.",
+      "summary": "Breaking: Respect fails unsupported criterion types and counts workflow-calling steps toward `--max-steps`; workflow actions and `env` inputs change. Adds `--lint-config` to `generate-client`.",
       "breaking": true,
       "status": "reviewed"
     },
@@ -363,30 +362,28 @@
       "status": "reviewed"
     },
     "sentry": {
-      "version": "26.12.1",
-      "releaseDate": "2026-12-18T16:13:15Z",
-      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.1",
+      "version": "26.12.2",
+      "releaseDate": "2026-12-23T11:30:59Z",
+      "releaseUrl": "https://github.com/getsentry/self-hosted/releases/tag/26.12.2",
       "source": "github",
       "label": "Sentry self-hosted",
-      "summary": "Security patch for GHSA-x792-wfg4-r4jr (SSRF in Symbolicator). Breaking: `install.sh` now requires Docker 23.0 or later, on fresh installs and upgrades alike. Also fixes replay storage, bumps nginx.",
-      "breaking": true,
+      "summary": "Security patch for GHSA-x4jw-r9rx-mjqh (SAML SSO file disclosure and DoS); SAML users should upgrade and are advised to rotate `system.secret-key`. Reverts `install.sh` to Docker 19.03.6.",
       "status": "reviewed"
     },
     "signoz": {
-      "version": "0.156.0",
-      "releaseDate": "2026-12-17T14:08:00Z",
-      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.156.0",
+      "version": "0.157.2",
+      "releaseDate": "2026-12-23T13:34:17Z",
+      "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.157.2",
       "source": "github",
-      "summary": "Breaking: removes deprecated v1 endpoints; legacy query and v1 channel APIs are off by default (restorable by flag). Invalid ClickHouse SQL is rejected; channels stop following redirects.",
-      "breaking": true,
+      "summary": "0.157.1 restores log pipeline grants lost by custom roles in 0.157.0. 0.157.2 fixes that migration corrupting role selectors and validates redirect URIs of experimental auth clients (off by default).",
       "status": "reviewed"
     },
     "speakeasy": {
-      "version": "1.814.7",
-      "releaseDate": "2026-12-18T20:44:32Z",
-      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.7",
+      "version": "1.814.8",
+      "releaseDate": "2026-12-22T13:34:45Z",
+      "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.8",
       "source": "github",
-      "summary": "Drops roave/security-advisories from the PHP generator's dev dependencies and resolves enum declaration collisions in the Go, Terraform and mock server generators. No breaking changes are noted.",
+      "summary": "Raises the bun and golang.org/x/net dependency floors in the TypeScript and Terraform generators to patched releases. No breaking changes are noted.",
       "status": "reviewed"
     },
     "spectral": {

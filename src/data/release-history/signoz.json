@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.157.0",
+    "releaseDate": "2026-12-22T18:22:27Z",
+    "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.157.0",
+    "source": "github",
+    "summary": "Moves log bodies to native JSON storage; logs are dual-ingested, needing extra collector, ClickHouse and disk capacity. Existing dashboards and alerts keep reading `body`. Nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "0.156.0",
+    "releaseDate": "2026-12-17T14:08:00Z",
+    "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.156.0",
+    "source": "github",
+    "summary": "Breaking: removes deprecated v1 endpoints; legacy query and v1 channel APIs are off by default (restorable by flag). Invalid ClickHouse SQL is rejected; channels stop following redirects.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "0.155.0",
     "releaseDate": "2026-12-16T06:31:04Z",
     "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.155.0",
