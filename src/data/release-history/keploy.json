@@ -1,5 +1,13 @@
 [
   {
+    "version": "3.8.9",
+    "releaseDate": "2026-12-23T07:01:49Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.9",
+    "source": "github",
+    "summary": "3.8.7-3.8.9 fix record client identity, binary request bodies and empty BSON fields; stream large HTTP/1 replay answers and resolve Postman variables on import. Nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "3.8.6",
     "releaseDate": "2026-12-20T19:26:38Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.6",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T07:23:25.000Z",
+  "lastUpdated": "2026-12-28T07:16:53.000Z",
   "tools": {
     "appium": {
       "version": "4.1.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1386",
-      "releaseDate": "2026-12-25T04:48:39Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1386",
+      "version": "1.0.1418",
+      "releaseDate": "2026-12-28T06:26:23Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1418",
       "source": "github",
-      "summary": "Rolling build, several releases a day. 1.0.1386 and the six builds since 1.0.1377 list 599 fixed issues, all per-service emulation fixes; nothing breaking or security-related noted.",
+      "summary": "Rolling build, several releases a day. 1.0.1418 and the 20 builds since 1.0.1386 list 1,403 fixed issues, all per-service emulation fixes; nothing breaking or security-related noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -163,11 +163,11 @@
       "status": "reviewed"
     },
     "keploy": {
-      "version": "3.8.9",
-      "releaseDate": "2026-12-23T07:01:49Z",
-      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.9",
+      "version": "3.8.10",
+      "releaseDate": "2026-12-27T09:19:37Z",
+      "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.10",
       "source": "github",
-      "summary": "3.8.7-3.8.9 fix record client identity, binary request bodies and empty BSON fields; stream large HTTP/1 replay answers and resolve Postman variables on import. Nothing breaking noted.",
+      "summary": "Caps HTTP/1 headers at 1 MiB (Go's default, configurable), avoids cold-cache startup pauses and silent startup mock drops, and compares plain-HTTP protobuf responses by field. Nothing breaking noted.",
       "status": "reviewed"
     },
     "locust": {
