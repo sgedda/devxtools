@@ -1,0 +1,22 @@
+name: SuperCI
+slug: superci
+website: https://superci.dev/
+repo: https://github.com/supercorp-ai/superci
+license: MIT
+languages:
+  - Rust
+runtimes:
+  - Self-hosted
+  - macOS
+  - Linux
+  - Windows
+sections:
+  - observability
+categories:
+  - metrics
+bestFor: Comparing CI queue times and compute costs across runners
+description: SuperCI routes GitHub Actions and GitLab CI jobs to local or cloud runners. Its dashboard compares job counts, machine time, median queue time and estimated spend by provider or repository.
+whenToUse: When a test suite slows down, compare how long jobs waited for a runner with how long they took to run. Use the provider breakdown to see which runners handled the jobs and compare their estimated costs.
+seeAlso: 'Explore the [usage dashboard](https://superci.dev/demo/usage) with sample data.'
+lastChecked: 2026-12-29
+isOpenSource: true
