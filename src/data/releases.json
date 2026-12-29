@@ -377,7 +377,8 @@
       "releaseDate": "2026-12-29T06:28:41Z",
       "releaseUrl": "https://github.com/SigNoz/signoz/releases/tag/v0.158.0",
       "source": "github",
-      "summary": "Adds field permissions to the role editor, an OAuth consent page, v2 log pipeline storage, and flame graph/waterfall views in the span drawer. License activation now returns 202 instead of 201.",
+      "summary": "Breaking: license activation (`POST /api/v4/licenses`) returns 202 instead of 201. Adds role editor field permissions, an OAuth consent page, v2 log pipeline storage and span drawer flame graph.",
+      "breaking": true,
       "status": "reviewed"
     },
     "speakeasy": {
