@@ -1,5 +1,13 @@
 [
   {
+    "version": "4.1.0",
+    "releaseDate": "2026-12-09T10:57:28.586Z",
+    "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.1.0",
+    "source": "npm",
+    "summary": "Minor: delivers Appium's own BiDi events on forwarded connections, and isolates BiDi subscription retries and handles overlapping responses. No breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "4.0.2",
     "releaseDate": "2026-11-27T07:35:18.584Z",
     "releaseUrl": "https://github.com/appium/appium/releases/tag/appium%404.0.2",
