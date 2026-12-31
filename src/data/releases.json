@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T07:15:21.000Z",
+  "lastUpdated": "2026-12-31T07:18:42.000Z",
   "tools": {
     "appium": {
       "version": "4.2.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1511",
-      "releaseDate": "2026-12-30T06:14:12Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1511",
+      "version": "1.0.1522",
+      "releaseDate": "2026-12-31T05:21:31Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1522",
       "source": "github",
-      "summary": "Rolling build, several releases a day. The seven builds from 1.0.1502 to 1.0.1511 list 299 fixed issues since 1.0.1425, all per-service emulation fixes; nothing breaking or security-related noted.",
+      "summary": "Rolling build, several releases a day. Builds 1.0.1516–1.0.1522 list 396 fixed issues since 1.0.1511, all per-service emulation fixes; nothing breaking or security-related noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -110,11 +110,11 @@
       "status": "reviewed"
     },
     "hoppscotch": {
-      "version": "2026.11.1",
-      "releaseDate": "2026-11-30T11:15:27Z",
-      "releaseUrl": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.11.1",
+      "version": "2026.12.0",
+      "releaseDate": "2026-12-30T14:31:04Z",
+      "releaseUrl": "https://github.com/hoppscotch/hoppscotch/releases/tag/2026.12.0",
       "source": "github",
-      "summary": "Patch: restores the self-hosted web app's SPA fallback (broke with Caddy 2.11.9) and includes desktop stability fixes. No new features.",
+      "summary": "Bug fixes for collection imports, requests, and the desktop app and agent. Keeps URL-encoded Postman variables and trusts macOS MDM root certificates marked always trust. No new features.",
       "status": "reviewed"
     },
     "hoverfly": {
@@ -175,7 +175,7 @@
       "releaseDate": "2026-12-29T11:48:03",
       "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.49.0",
       "source": "pypi",
-      "summary": "Web UI rejects cross-origin state-changing requests; downloaded locustfiles go into a private directory. Adds `--web-allowed-hosts` for custom host names, plus many fixes.",
+      "summary": "Web UI rejects cross-origin writes; custom host names are also rejected by default unless listed in `--web-allowed-hosts`. Stores downloaded locustfiles privately, plus many fixes.",
       "status": "reviewed"
     },
     "maestro": {
@@ -322,12 +322,11 @@
       "status": "reviewed"
     },
     "reactotron": {
-      "version": "6.0.0",
-      "releaseDate": "2026-12-29T02:22:52Z",
-      "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.0",
+      "version": "6.0.2",
+      "releaseDate": "2026-12-31T04:49:34Z",
+      "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.2",
       "source": "github",
-      "summary": "Breaking: removes the Storybook export, `useReactNative` Storybook option and `storybookSwitcher` wrapper. Adds AsyncStorage regex ignores, placeholder and sensitive options for custom commands.",
-      "breaking": true,
+      "summary": "Fixes published type declarations and error reporting. 6.0.1 prevents duplicate logs and errors on reconnect and fixes networking bugs. 6.0.0 removed Storybook.",
       "status": "reviewed"
     },
     "redocly": {
