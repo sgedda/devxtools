@@ -1,5 +1,13 @@
 [
   {
+    "version": "5.257.0",
+    "releaseDate": "2026-12-21T19:49:35.583Z",
+    "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.257.0",
+    "source": "npm",
+    "summary": "5.256.0 adds `fern beta docs add-domain` and `fern beta feedback`, and narrows the `ai-search.location` deprecation warning. 5.257.0 adds `fern docs theme rebuild` (org admin required).",
+    "status": "reviewed"
+  },
+  {
     "version": "5.255.0",
     "releaseDate": "2026-12-21T05:02:38.286Z",
     "releaseUrl": "https://www.npmjs.com/package/fern-api/v/5.255.0",
