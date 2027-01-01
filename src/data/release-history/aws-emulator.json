@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.1522",
+    "releaseDate": "2026-12-31T05:21:31Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1522",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. Builds 1.0.1516–1.0.1522 list 396 fixed issues since 1.0.1511, all per-service emulation fixes; nothing breaking or security-related noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1511",
     "releaseDate": "2026-12-30T06:14:12Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1511",

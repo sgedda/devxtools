@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T07:18:42.000Z",
+  "lastUpdated": "2027-01-01T07:23:14.000Z",
   "tools": {
     "appium": {
       "version": "4.2.0",
@@ -17,11 +17,11 @@
       "status": "draft"
     },
     "aws-emulator": {
-      "version": "1.0.1522",
-      "releaseDate": "2026-12-31T05:21:31Z",
-      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1522",
+      "version": "1.0.1534",
+      "releaseDate": "2027-01-01T06:53:19Z",
+      "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1534",
       "source": "github",
-      "summary": "Rolling build, several releases a day. Builds 1.0.1516–1.0.1522 list 396 fixed issues since 1.0.1511, all per-service emulation fixes; nothing breaking or security-related noted.",
+      "summary": "Rolling build, several releases a day. The eight builds from 1.0.1523 to 1.0.1534 list 428 fixed issues since 1.0.1522, all per-service emulation fixes; nothing breaking or security-related noted.",
       "status": "reviewed"
     },
     "bruno": {
@@ -322,11 +322,11 @@
       "status": "reviewed"
     },
     "reactotron": {
-      "version": "6.0.2",
-      "releaseDate": "2026-12-31T04:49:34Z",
-      "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.2",
+      "version": "6.0.3",
+      "releaseDate": "2026-12-31T15:33:34Z",
+      "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.3",
       "source": "github",
-      "summary": "Fixes published type declarations and error reporting. 6.0.1 prevents duplicate logs and errors on reconnect and fixes networking bugs. 6.0.0 removed Storybook.",
+      "summary": "Patch: updates to reactotron-core-client 2.12.1, which limits messages held while disconnected and fixes reconnects and bad input handling. Documents reportError. 6.0.0 removed Storybook.",
       "status": "reviewed"
     },
     "redocly": {

@@ -1,5 +1,13 @@
 [
   {
+    "version": "6.0.2",
+    "releaseDate": "2026-12-31T04:49:34Z",
+    "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.2",
+    "source": "github",
+    "summary": "Fixes published type declarations and error reporting. 6.0.1 prevents duplicate logs and errors on reconnect and fixes networking bugs. 6.0.0 removed Storybook.",
+    "status": "reviewed"
+  },
+  {
     "version": "6.0.0",
     "releaseDate": "2026-12-29T02:22:52Z",
     "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.0",
