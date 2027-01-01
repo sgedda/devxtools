@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.48.0",
+    "releaseDate": "2026-12-02T11:07:26",
+    "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.48.0",
+    "source": "pypi",
+    "summary": "Fixes FastHttpUser form encoding and decompression, CSV UTF-8 writes and MQTT 5 SUBACK failures. Requires certifi 2026.10.19+ and urllib3 2.8.0+ after the eMudhra CA compromise (GHSA-6q48-6c7w-9gw2).",
+    "status": "reviewed"
+  },
+  {
     "version": "2.47.0",
     "releaseDate": "2026-10-21T20:30:45",
     "releaseUrl": "https://github.com/locustio/locust/releases/tag/2.47.0",
