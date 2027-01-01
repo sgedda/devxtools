@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.814.7",
+    "releaseDate": "2026-12-18T20:44:32Z",
+    "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.7",
+    "source": "github",
+    "summary": "Drops roave/security-advisories from the PHP generator's dev dependencies and resolves enum declaration collisions in the Go, Terraform and mock server generators. No breaking changes are noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.814.6",
     "releaseDate": "2026-12-17T11:27:16Z",
     "releaseUrl": "https://github.com/speakeasy-api/speakeasy/releases/tag/v1.814.6",

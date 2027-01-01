@@ -1,0 +1,26 @@
+[
+  {
+    "version": "6.0.2",
+    "releaseDate": "2026-12-31T04:49:34Z",
+    "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.2",
+    "source": "github",
+    "summary": "Fixes published type declarations and error reporting. 6.0.1 prevents duplicate logs and errors on reconnect and fixes networking bugs. 6.0.0 removed Storybook.",
+    "status": "reviewed"
+  },
+  {
+    "version": "6.0.0",
+    "releaseDate": "2026-12-29T02:22:52Z",
+    "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%406.0.0",
+    "source": "github",
+    "summary": "Breaking: removes the Storybook export, `useReactNative` Storybook option and `storybookSwitcher` wrapper. Adds AsyncStorage regex ignores, placeholder and sensitive options for custom commands.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
+    "version": "5.3.1",
+    "releaseDate": "2026-08-13T22:52:37Z",
+    "releaseUrl": "https://github.com/infinitered/reactotron/releases/tag/reactotron-react-native%405.3.1",
+    "source": "github",
+    "status": "draft"
+  }
+]

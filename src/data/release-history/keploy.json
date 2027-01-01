@@ -1,5 +1,30 @@
 [
   {
+    "version": "3.8.10",
+    "releaseDate": "2026-12-27T09:19:37Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.10",
+    "source": "github",
+    "summary": "Caps HTTP/1 headers at 1 MiB (Go's default, configurable), avoids cold-cache startup pauses and silent startup mock drops, and compares plain-HTTP protobuf responses by field. Nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "3.8.9",
+    "releaseDate": "2026-12-23T07:01:49Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.9",
+    "source": "github",
+    "summary": "3.8.7-3.8.9 fix record client identity, binary request bodies and empty BSON fields; stream large HTTP/1 replay answers and resolve Postman variables on import. Nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "3.8.6",
+    "releaseDate": "2026-12-20T19:26:38Z",
+    "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.6",
+    "source": "github",
+    "summary": "Breaking: native runs bind internal proxy, DNS and agent ports to loopback only, so remote access needs Docker port publishing or the Kubernetes settings. Fixes replay serving one test's reads to all.",
+    "breaking": true,
+    "status": "reviewed"
+  },
+  {
     "version": "3.8.5",
     "releaseDate": "2026-12-17T04:16:19Z",
     "releaseUrl": "https://github.com/keploy/keploy/releases/tag/v3.8.5",

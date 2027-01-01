@@ -10,7 +10,7 @@ breadcrumbs: [{ name: "Home", url: "/" }, { name: "Guides", url: "/guides/" }, {
 schema: ["TechArticle", "BreadcrumbList", "FAQPage"]
 author: "DevXTools"
 datePublished: "2026-10-14"
-dateModified: "2026-11-30"
+dateModified: "2027-01-01"
 tested_with: "React Native 0.88.0, React 19.3.1, Jest 30.5.2 with @react-native/jest-preset 0.88.0, @testing-library/react-native 14.1.0, msw 2.15.0; npm registry checks for msw 3.0.3 and @msw/react-native; Node 22.23.3; 2026-10-15. Not run on a simulator or device."
 affiliation: "devxtools.dev is run by Sebastian Gedda, who also builds and maintains **Mockifyer**, one of the tools in this guide. We've tried to keep the comparison fair: MSW and Mirage get at least as much space, and Mockifyer is never ranked first. Mockifyer details come from its README and docs unless we say we tested them."
 tools: ["msw", "miragejs", "mockoon", "prism", "wiremock", "mockifyer", "pollyjs", "detox", "maestro", "reactotron", "flipper", "proxyman", "charles"]
@@ -297,7 +297,7 @@ In the app, read them with `react-native-launch-arguments` (4.1.1) and select ha
 
 ## Debugging requests
 
-- **[Reactotron](/tools/reactotron/)** (`reactotron-react-native` 5.3.1) shows API requests and responses from the JS side, alongside state and logs.
+- **[Reactotron](/tools/reactotron/)** (`reactotron-react-native` 6.0.3) shows API requests and responses from the JS side, alongside state and logs. Version 6.0.0 removed its Storybook integration.
 - **[Flipper](/tools/flipper/)**: React Native 0.74 **removed** the native Flipper integration, and the release notes say using Flipper for network inspection and other React Native plugin features "is now unsupported". Don't build new workflows on it.
 - **[Proxyman](/tools/proxyman/)** and **[Charles](/tools/charles/)** are system-level HTTP(S) proxies. They see real device or simulator traffic, including native SDK calls that JS-level tools miss. HTTPS needs their root certificate installed on the simulator or device.
 

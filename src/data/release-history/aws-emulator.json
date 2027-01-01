@@ -1,5 +1,69 @@
 [
   {
+    "version": "1.0.1522",
+    "releaseDate": "2026-12-31T05:21:31Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1522",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. Builds 1.0.1516–1.0.1522 list 396 fixed issues since 1.0.1511, all per-service emulation fixes; nothing breaking or security-related noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1511",
+    "releaseDate": "2026-12-30T06:14:12Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1511",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. The seven builds from 1.0.1502 to 1.0.1511 list 299 fixed issues since 1.0.1425, all per-service emulation fixes; nothing breaking or security-related noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1425",
+    "releaseDate": "2026-12-28T23:32:52Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1425",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. 1.0.1421, 1.0.1422, 1.0.1423 and 1.0.1425 list 311 fixed issues since 1.0.1418, all per-service emulation fixes; nothing breaking or security-related noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1418",
+    "releaseDate": "2026-12-28T06:26:23Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1418",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. 1.0.1418 and the 20 builds since 1.0.1386 list 1,370 fixed issues, all per-service emulation fixes; nothing breaking or security-related noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1386",
+    "releaseDate": "2026-12-25T04:48:39Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1386",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. 1.0.1386 and the six builds since 1.0.1377 list 599 fixed issues, all per-service emulation fixes; nothing breaking or security-related noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1377",
+    "releaseDate": "2026-12-24T06:09:48Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1377",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. 1.0.1377 and the five builds since 1.0.1366 list 353 fixed issues, all per-service emulation fixes; nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1366",
+    "releaseDate": "2026-12-23T04:57:36Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1366",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. 1.0.1366 and the builds since 1.0.1356 (1.0.1357, 1.0.1358, 1.0.1364) list 320 fixed issues, all per-service emulation fixes; nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
+    "version": "1.0.1356",
+    "releaseDate": "2026-12-22T07:14:04Z",
+    "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1356",
+    "source": "github",
+    "summary": "Rolling build, several releases a day. 1.0.1356 fixes S3 read responses that dropped headers and re-encoded bodies (plus hundreds of per-service fixes since 1.0.1312); nothing breaking noted.",
+    "status": "reviewed"
+  },
+  {
     "version": "1.0.1312",
     "releaseDate": "2026-12-18T02:52:32Z",
     "releaseUrl": "https://github.com/aws/aws-emulator/releases/tag/v1.0.1312",
